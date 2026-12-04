@@ -158,8 +158,8 @@
 .link-icon img[src*="artstation.svg"],
 .link-icon img[src*="deviantart.svg"],
 .link-icon img[src*="github.svg"],
-.link-icon img[src*="vgen.svg"],
-.link-icon img[src*="kofi.svg"] {
+.link-icon img[src*="kofi.svg"],
+.link-icon img[src*="patreon.svg"] {
   width: 28px;
   height: 28px;
 }

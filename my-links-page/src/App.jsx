@@ -9,7 +9,7 @@ import discordIcon from "./svg/discord.svg";
 import githubIcon from "./svg/github.svg";
 import instagramIcon from "./svg/instagram.svg";
 import koFiIcon from "./svg/kofi.svg";
-import vGenIcon from "./svg/vgen.svg";
+import patreonIcon from "./svg/patreon.svg";
 import youTubeIcon from "./svg/youtube.svg";
 
 const sections = [
@@ -84,19 +84,19 @@ const sections = [
     rune: "◇",
     links: [
       {
-        name: "VGen",
-        description: "Details, pricing, and requests",
-        href: "https://vgen.co/Bloderyn",
-        color: "#7aaa9a",
-        icon: vGenIcon,
-        badge: "Opens mid-December",
-      },
-      {
         name: "Ko-fi",
-        description: "Support my work",
+        description: "Details, pricing, and requests",
         href: "https://ko-fi.com/bloderyn",
         color: "#aa7a7a",
         icon: koFiIcon,
+        disabled: true,
+        badge: "Opens mid-December",
+      },
+      {
+        name: "Patreon",
+        description: "Subscriptions",
+        color: "#b5846a",
+        icon: patreonIcon,
         disabled: true,
         badge: "Coming soon",
       },
@@ -325,10 +325,7 @@ export default function App() {
                     </Button>
                     <Button
                       className="hero-action hero-action--secondary"
-                      component="a"
-                      href="https://vgen.co/Bloderyn"
-                      rel="noopener noreferrer"
-                      target="_blank"
+                      disabled
                       variant="default"
                     >
                       Commission info
