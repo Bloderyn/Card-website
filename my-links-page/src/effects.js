@@ -1,3 +1,34 @@
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Used as a ref callback: the avatar is remounted each time Home is reopened.
+export function attachAvatarTilt(avatar) {
+  if (!avatar || prefersReducedMotion()) return undefined;
+
+  function tiltAvatar(event) {
+    const { left, top, width, height } = avatar.getBoundingClientRect();
+    const x = (event.clientX - left) / width - 0.5;
+    const y = (event.clientY - top) / height - 0.5;
+
+    avatar.style.transition = "none";
+    avatar.style.transform = `perspective(500px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) scale(1.02)`;
+  }
+
+  function resetAvatar() {
+    avatar.style.transition = "transform 0.4s cubic-bezier(0.2, 0, 0.2, 1)";
+    avatar.getBoundingClientRect();
+    avatar.style.transform = "";
+  }
+
+  avatar.addEventListener("mousemove", tiltAvatar);
+  avatar.addEventListener("mouseleave", resetAvatar);
+
+  return () => {
+    avatar.removeEventListener("mousemove", tiltAvatar);
+    avatar.removeEventListener("mouseleave", resetAvatar);
+  };
+}
+
 export function initializeEffects() {
   const canvas = document.getElementById("particles");
   if (!canvas) return undefined;
@@ -16,9 +47,7 @@ export function initializeEffects() {
   let rafId;
 
   const random = (min, max) => Math.random() * (max - min) + min;
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  const reducedMotion = prefersReducedMotion();
   const sprites = colors.map(([red, green, blue]) => {
     const sprite = document.createElement("canvas");
     sprite.width = sprite.height = 32;
@@ -92,32 +121,6 @@ export function initializeEffects() {
     rafId = requestAnimationFrame(drawFrame);
   }
 
-  const avatar = canvas.closest(".page")?.querySelector(".avatar-frame");
-  function tiltAvatar(event) {
-    const {
-      left,
-      top,
-      width: avatarWidth,
-      height: avatarHeight,
-    } = avatar.getBoundingClientRect();
-    const x = (event.clientX - left) / avatarWidth - 0.5;
-    const y = (event.clientY - top) / avatarHeight - 0.5;
-
-    avatar.style.transition = "none";
-    avatar.style.transform = `perspective(500px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) scale(1.02)`;
-  }
-
-  function resetAvatar() {
-    avatar.style.transition = "transform 0.4s cubic-bezier(0.2, 0, 0.2, 1)";
-    avatar.getBoundingClientRect();
-    avatar.style.transform = "";
-  }
-
-  if (avatar && !reducedMotion) {
-    avatar.addEventListener("mousemove", tiltAvatar);
-    avatar.addEventListener("mouseleave", resetAvatar);
-  }
-
   function onVisibilityChange() {
     if (document.hidden) cancelAnimationFrame(rafId);
     else rafId = requestAnimationFrame(drawFrame);
@@ -137,7 +140,5 @@ export function initializeEffects() {
     cancelAnimationFrame(rafId);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     window.removeEventListener("resize", resize);
-    avatar?.removeEventListener("mousemove", tiltAvatar);
-    avatar?.removeEventListener("mouseleave", resetAvatar);
   };
 }
