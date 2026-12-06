@@ -5522,7 +5522,8 @@ const licenceTiers = [
 ];
 
 const usageGroupTitle = "Usage Rights";
-const usageRightsIcon = "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4";
+const usageRightsIcon =
+  "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4";
 const usageTierNames = licenceTiers.map((licence) => licence.name);
 // Commissions whose price already covers standard content creator use
 const creatorUseIncluded = ["Emotes", "Stickers", "Twitch badges", "PNGTuber"];
@@ -5598,6 +5599,130 @@ const drawingScope = {
   },
 };
 
+// The full journey, shown on the page and in every commission dialog.
+const productionSteps = [
+  {
+    title: "Find your fit",
+    text: "Choose a commission type and see what’s included.",
+  },
+  {
+    title: "Make it yours",
+    text: "Explore finishes and extras to build your estimate. Copy your commission summary to keep your choices for later.",
+  },
+  {
+    title: "Request on Ko-fi",
+    text: "When commissions open, share your idea on Ko-fi. Your final quote is confirmed before payment.",
+  },
+  {
+    title: "Order and payment",
+    text: "Once your request is accepted and payment is completed, I’ll begin working on your commission.",
+  },
+  {
+    title: "Rough sketch",
+    summary: "Review your character’s pose and composition before I move on.",
+    detailsLabel: "Sketch approval & revisions",
+    approval: true,
+    text: "I’ll send you the rough sketch to approve the pose and composition. You may request up to 2 rounds of revisions at this stage. Please group your requested changes into one message per round.",
+  },
+  {
+    title: "Clean line art",
+    summary: "I’ll refine the approved sketch into clean line art.",
+    detailsLabel: "Changes after sketch approval",
+    text: "Once the sketch is approved, I’ll clean up the drawing and complete the line art. Only minor adjustments can be requested at this stage. Major changes may require an additional fee.",
+  },
+  {
+    title: "Flat colours",
+    summary: "Check the main colours before rendering begins.",
+    detailsLabel: "Colour approval & adjustments",
+    approval: true,
+    text: "I’ll send you the artwork with flat colours so you can check the main colour choices. Minor colour adjustments can be requested before I begin rendering.",
+  },
+  {
+    title: "Final rendering and delivery",
+    summary: "I’ll complete the rendering and send you the finished artwork.",
+    detailsLabel: "Delivery & corrections",
+    text: "I’ll complete the rendering and send you the finished artwork. Only small corrections can be made at this stage.",
+  },
+];
+
+const commissionPhases = [
+  {
+    title: "Choose & request",
+    caption: "Before drawing begins",
+    steps: productionSteps.slice(0, 4),
+  },
+  {
+    title: "Create & review",
+    caption: "Feedback & approvals",
+    steps: productionSteps.slice(4, 7),
+  },
+  {
+    title: "Finish & delivery",
+    caption: "Your finished artwork",
+    steps: productionSteps.slice(7),
+  },
+];
+
+const productionNote =
+  "Changes requested after you approve a stage may require an additional fee or may not be possible. Corrections needed because of a mistake on my part won’t count as a revision.";
+
+const termsOfService = [
+  {
+    label: "Payment",
+    text: "Full payment is required before I begin working on your commission.",
+  },
+  {
+    label: "Revisions",
+    text: "You may request up to 2 rounds of revisions at the rough sketch stage. Minor adjustments can be requested at the flat-colours stage. Changes requested after a stage has been approved may require an additional fee. Corrections for mistakes on my part are always free.",
+  },
+  {
+    label: "Cancellations and refunds",
+    text: "If you need to cancel, please contact me as soon as possible. Any refund will depend on the stage of work and applicable consumer rights.",
+  },
+  {
+    label: "Personal use",
+    text: "You may use the finished artwork for personal purposes and share it on your personal social media with credit. This does not include commercial use.",
+  },
+  {
+    label: "Commercial use",
+    text: "Commercial rights must be discussed and agreed upon before ordering. Additional fees may apply.",
+  },
+  {
+    label: "Copyright",
+    text: "I retain the copyright to the artwork. You retain ownership of your character and may not claim the artwork as your own.",
+  },
+  {
+    label: "AI use",
+    text: "Commissioned artwork is drawn by hand and is not generated with AI.",
+  },
+];
+
+const commissionPolicyGroups = [
+  {
+    title: "Payment & cancellations",
+    summary:
+      "Payment is required before work starts; refunds depend on the stage of work.",
+    labels: ["Payment", "Cancellations and refunds"],
+  },
+  {
+    title: "Revisions",
+    summary:
+      "Up to two sketch revision rounds, with limited changes at later stages.",
+    labels: ["Revisions"],
+  },
+  {
+    title: "Usage & copyright",
+    summary:
+      "Personal use is included; commercial rights require prior agreement.",
+    labels: ["Personal use", "Commercial use", "Copyright"],
+  },
+  {
+    title: "How the artwork is made",
+    summary: "Artwork is drawn by hand without AI generation.",
+    labels: ["AI use"],
+  },
+];
+
 // Terms shown at the bottom of every commission pop-up
 const generalTerms = [
   {
@@ -5633,11 +5758,21 @@ const generalTerms = [
     ],
   },
   {
+    title: "Commission Process",
+    paragraphs: [
+      ...productionSteps.map(
+        (step, index) => `${index + 1}. ${step.title}: ${step.text}`,
+      ),
+      productionNote,
+    ],
+  },
+  {
     title: "Content Guidelines",
     paragraphs: [
       "Commissions cover original characters, fan art, fantasy characters and creatures, portraits, outfits, accessories and props, in single characters or small groups. Mild blood and dark themes are welcome.",
       "I do not draw NSFW or explicit sexual content, fetish content, hate symbols or content promoting discrimination, extremely graphic violence or gore, or complex machinery and highly detailed vehicles.",
-      drawingScopeNote,    ],
+      drawingScopeNote,
+    ],
   },
   {
     title: "Usage Rights",
@@ -5653,9 +5788,9 @@ const generalTerms = [
     title: "Terms of Service",
     paragraphs: [
       "Submitting a commission request does not guarantee acceptance or reserve a commission slot.",
-      "By proceeding with an approved commission and submitting payment, you agree to the confirmed project scope, final price and applicable Terms of Service.",
-      "Please review the full Terms of Service before placing your order.",
+      "By proceeding with an approved commission and submitting payment, you agree to the confirmed project scope, final price and the terms below.",
     ],
+    items: termsOfService,
   },
 ];
 
@@ -5675,8 +5810,20 @@ const commissionTerms = {
 
 const tabs = ["home", "portfolio", "commissions"];
 
+const commissionSections = [
+  { id: "commission-types-title", label: "Commissions" },
+  { id: "commission-scope-title", label: "What I draw" },
+  { id: "commission-stages-title", label: "Process" },
+  { id: "commission-tos-title", label: "Terms" },
+  { id: "commission-faq-title", label: "FAQ" },
+  { id: "commission-upcoming-title", label: "Coming later" },
+];
+
 function getTabFromHash() {
   const hash = window.location.hash.slice(1);
+  if (commissionSections.some((section) => section.id === hash)) {
+    return "commissions";
+  }
   return tabs.includes(hash) ? hash : "home";
 }
 
@@ -6203,8 +6350,65 @@ function PackQuantity({ unit, value, onChange, onBlur }) {
   );
 }
 
-function CommissionEstimate({ name, groups, estimate }) {
-  const [finish, setFinish] = useState(estimate.defaultFinish);
+function CommissionSummary({ summary }) {
+  const [copyResult, setCopyResult] = useState(null);
+  const manualCopy = useRef(null);
+  const result = copyResult?.summary === summary ? copyResult.status : null;
+
+  useEffect(() => {
+    if (result === "manual") {
+      manualCopy.current?.focus();
+      manualCopy.current?.select();
+    }
+  }, [result]);
+
+  async function copySummary() {
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopyResult({ summary, status: "copied" });
+    } catch {
+      setCopyResult({ summary, status: "manual" });
+    }
+  }
+
+  return (
+    <div className="commission-summary">
+      <button
+        className="commission-copy-summary"
+        onClick={copySummary}
+        type="button"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+        </svg>
+        Copy my commission summary
+      </button>
+      <p className="commission-copy-feedback" role="status">
+        {result === "copied"
+          ? "Summary copied. Save it for when requests open."
+          : result === "manual"
+            ? "Clipboard unavailable. Copy the selected summary."
+            : "Keep your choices and estimate for later."}
+      </p>
+      {result === "manual" && (
+        <textarea
+          aria-label="Commission summary to copy manually"
+          className="commission-summary-text"
+          onFocus={(event) => event.currentTarget.select()}
+          readOnly
+          ref={manualCopy}
+          rows={5}
+          value={summary}
+        />
+      )}
+    </div>
+  );
+}
+
+function CommissionEstimate({ name, groups, estimate, drafts }) {
+  const saved = drafts.get(name);
+  const [finish, setFinish] = useState(saved?.finish ?? estimate.defaultFinish);
   // Single-choice groups start on their first item
   const initialChoices = () =>
     Object.fromEntries(
@@ -6212,16 +6416,44 @@ function CommissionEstimate({ name, groups, estimate }) {
         .filter((group) => group.single)
         .map((group) => [group.title, group.items[0]]),
     );
-  const [choices, setChoices] = useState(initialChoices);
-  const [extras, setExtras] = useState([]);
+  const [choices, setChoices] = useState(
+    () => saved?.choices ?? initialChoices(),
+  );
+  const [extras, setExtras] = useState(saved?.extras ?? []);
   // Index of the option picked for each add-on that has several
-  const [variants, setVariants] = useState({});
-  const [packIndex, setPackIndex] = useState(0);
-  const [type, setType] = useState(estimate.types?.[0].label);
-  const [format, setFormat] = useState(estimate.formats?.[0].label);
-  const [quantity, setQuantity] = useState("2");
+  const [variants, setVariants] = useState(saved?.variants ?? {});
+  const [packIndex, setPackIndex] = useState(saved?.packIndex ?? 0);
+  const [type, setType] = useState(saved?.type ?? estimate.types?.[0].label);
+  const [format, setFormat] = useState(
+    saved?.format ?? estimate.formats?.[0].label,
+  );
+  const [quantity, setQuantity] = useState(saved?.quantity ?? "2");
   const [breakdownOpened, setBreakdownOpened] = useState(false);
   const breakdownId = useId();
+
+  useEffect(() => {
+    drafts.set(name, {
+      finish,
+      choices,
+      extras,
+      variants,
+      packIndex,
+      type,
+      format,
+      quantity,
+    });
+  }, [
+    drafts,
+    name,
+    finish,
+    choices,
+    extras,
+    variants,
+    packIndex,
+    type,
+    format,
+    quantity,
+  ]);
 
   // Finish prices follow the chosen character format when there is one
   const finishPrices = estimate.formats
@@ -6301,10 +6533,8 @@ function CommissionEstimate({ name, groups, estimate }) {
   const sumAmounts = (items) =>
     items.reduce((sum, item) => sum + getAmount(item), 0);
   const { [backgroundAddOnGroup.title]: background, ...otherChoices } = choices;
-  const addOnItems = [
-    ...Object.values(otherChoices),
-    ...extras.filter(isPicked),
-  ];
+  const pickedExtras = extras.filter(isPicked);
+  const addOnItems = [...Object.values(otherChoices), ...pickedExtras];
   const backgroundPrice = getAmount(background);
   const addOnsPrice = sumAmounts(addOnItems);
   const hasUnpriced = [background, ...addOnItems].some(
@@ -6350,6 +6580,51 @@ function CommissionEstimate({ name, groups, estimate }) {
     if (addOns[item] === 0) return "Included";
     return formatEuros(getAmount(item));
   }
+
+  const estimatedTotal = pack?.custom
+    ? "Custom Quote"
+    : formatEuros(startingPrice + backgroundPrice + addOnsPrice);
+  const selectionSummary = [
+    name,
+    format,
+    type,
+    finish,
+    pack &&
+      (pack.chooseQuantity
+        ? `${packCount} ${estimate.unit}${packCount === 1 ? "" : "s"}`
+        : pack.label),
+    pickedExtras.length === 0
+      ? "No optional extras"
+      : `${pickedExtras.length} optional extra${pickedExtras.length === 1 ? "" : "s"}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const plannedForLaunch = commissionTypes.some((category) =>
+    category.available.includes(name),
+  );
+  const summary = [
+    `Bloderyn commission — ${name}`,
+    plannedForLaunch
+      ? "Planned for launch — requests are not open yet."
+      : "Coming later — preview only; not available to request yet.",
+    `Finish: ${finish}`,
+    format && `Format: ${format}`,
+    type && `Type: ${type}`,
+    pack && `Package: ${pack.label}`,
+    pack && !pack.custom && `Quantity: ${unitCount} × ${estimate.unit}`,
+    `Base price: ${pack?.custom ? "On request" : formatEuros(startingPrice)}`,
+    background && `Background: ${background} — ${getLineValue(background)}`,
+    ...addOnItems.map(
+      (item) =>
+        `${item}${addOns[item]?.options ? ` (${getPrice(item).label})` : ""} — ${getLineValue(item)}`,
+    ),
+    `Estimated starting price: ${estimatedTotal}`,
+    hasUnpriced && "Plus selected extras priced on request.",
+    estimate.note,
+    "Final quote confirmed before payment. This summary does not reserve a slot or submit a request.",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   function resetOptions() {
     setFinish(estimate.defaultFinish);
@@ -6592,6 +6867,7 @@ function CommissionEstimate({ name, groups, estimate }) {
       </CommissionLayout>
 
       <footer className="commission-estimate-bar">
+        <p className="commission-selection-summary">{selectionSummary}</p>
         <div className="commission-estimate-bar-main">
           <div>
             <p className="commission-modal-label">Estimated starting price</p>
@@ -6600,9 +6876,7 @@ function CommissionEstimate({ name, groups, estimate }) {
               aria-live="polite"
               className="commission-estimate-amount"
             >
-              {pack?.custom
-                ? "Custom Quote"
-                : formatEuros(startingPrice + backgroundPrice + addOnsPrice)}
+              {estimatedTotal}
             </p>
           </div>
           <button
@@ -6668,6 +6942,7 @@ function CommissionEstimate({ name, groups, estimate }) {
         <p className="commission-estimate-disclaimer">
           Final quote confirmed before payment.
         </p>
+        <CommissionSummary summary={summary} />
       </footer>
     </>
   );
@@ -6695,6 +6970,11 @@ function CommissionTerms({ terms }) {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {section.items?.map((item) => (
+              <p key={item.label}>
+                <strong>{item.label}:</strong> {item.text}
+              </p>
+            ))}
             {section.licences?.map((licence) => (
               <div className="commission-licence" key={licence.name}>
                 <h5>
@@ -6718,13 +6998,14 @@ function CommissionTerms({ terms }) {
   );
 }
 
-function CommissionOptions({ name }) {
+function CommissionOptions({ name, drafts }) {
   const groups = commissionAddOnGroups[name];
   const estimate = commissionEstimates[name];
 
   if (estimate) {
     return (
       <CommissionEstimate
+        drafts={drafts}
         estimate={estimate}
         groups={groups}
         key={name}
@@ -6812,13 +7093,15 @@ function CommissionLayout({ name, children }) {
   );
 }
 
-function CommissionModal({ name, opened, onClose }) {
+function CommissionModal({ name, opened, onClose, drafts }) {
   const category = commissionTypes.find(
     (type) => type.available.includes(name) || type.later.includes(name),
-  )?.title;
+  );
+  const later = category?.later.includes(name);
   return (
     <Modal.Root
       centered
+      keepMounted
       classNames={{
         content: "commission-modal",
         header: "commission-modal-header",
@@ -6835,8 +7118,21 @@ function CommissionModal({ name, opened, onClose }) {
         <Modal.Header>
           <div className="commission-modal-heading">
             <Modal.Title>
-              <span className="commission-modal-category">{category}</span>{" "}
-              {name}
+              <span className="commission-modal-category">
+                {category?.title}
+              </span>
+              <span className="commission-modal-title-row">
+                <span>{name}</span>
+                {category && (
+                  <span
+                    className={`commission-modal-availability${later ? " commission-modal-availability--later" : ""}`}
+                  >
+                    {later
+                      ? "Coming later · Preview only"
+                      : "Planned for launch"}
+                  </span>
+                )}
+              </span>
             </Modal.Title>
             <p className="commission-modal-intro">
               {commissionDescriptions[name]}
@@ -6844,7 +7140,7 @@ function CommissionModal({ name, opened, onClose }) {
           </div>
           <Modal.CloseButton aria-label="Close" data-autofocus />
         </Modal.Header>
-        <CommissionOptions key={name} name={name} />
+        <CommissionOptions drafts={drafts} key={name} name={name} />
       </Modal.Content>
     </Modal.Root>
   );
@@ -6913,7 +7209,219 @@ function CommissionCatalog({ later = false, onSelect, labelledBy }) {
   );
 }
 
-function CommissionsInfo() {
+function CommissionNavigation() {
+  const navRef = useRef(null);
+  const [activeSection, setActiveSection] = useState(commissionSections[0].id);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const page = nav.closest(".commissions-page");
+    const header = document.querySelector(".site-header");
+    const headings = commissionSections.map(({ id }) =>
+      document.getElementById(id),
+    );
+    let scrollFrame;
+    const updateActiveSection = () => {
+      const navBottom = nav.getBoundingClientRect().bottom;
+      const threshold = navBottom + 40;
+      const current = headings.findLast(
+        (heading) => heading.getBoundingClientRect().top <= threshold,
+      );
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 4;
+      // Anchor jumps near the end can hit the scroll limit before the heading
+      // reaches the navigation. Keep the requested visible section active.
+      const target = atBottom
+        ? headings.find((heading) => `#${heading.id}` === window.location.hash)
+        : null;
+      const targetTop = target?.getBoundingClientRect().top;
+      const targetIsVisible =
+        targetTop >= navBottom && targetTop < window.innerHeight;
+      setActiveSection(
+        targetIsVisible ? target.id : (current?.id ?? headings[0].id),
+      );
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(updateActiveSection);
+    };
+    const updateHeaderHeight = () => {
+      page.style.setProperty(
+        "--commissions-header-height",
+        `${header.offsetHeight}px`,
+      );
+      onScroll();
+    };
+    updateHeaderHeight();
+    const resizeObserver = new ResizeObserver(updateHeaderHeight);
+    resizeObserver.observe(header);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("hashchange", onScroll);
+    const initialFrame = requestAnimationFrame(() => {
+      const target = headings.find(
+        (heading) => `#${heading.id}` === window.location.hash,
+      );
+      target?.scrollIntoView();
+      target?.focus({ preventScroll: true });
+      updateActiveSection();
+    });
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+      cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(initialFrame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav.querySelector(`a[href="#${activeSection}"]`);
+    if (link.offsetLeft < nav.scrollLeft) {
+      nav.scrollLeft = link.offsetLeft;
+    } else if (
+      link.offsetLeft + link.offsetWidth >
+      nav.scrollLeft + nav.clientWidth
+    ) {
+      nav.scrollLeft = link.offsetLeft + link.offsetWidth - nav.clientWidth;
+    }
+  }, [activeSection]);
+
+  return (
+    <nav
+      aria-label="On this page"
+      className="commissions-section-nav"
+      ref={navRef}
+    >
+      {commissionSections.map(({ id, label }) => (
+        <a
+          aria-current={activeSection === id ? "location" : undefined}
+          href={`#${id}`}
+          key={id}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function CommissionProcess() {
+  const id = useId();
+
+  return (
+    <div className="commission-process-content">
+      <ol className="commission-timeline">
+        {commissionPhases.map((phase, index) => (
+          <li className="commission-phase" key={phase.title}>
+            <span aria-hidden="true" className="commission-phase-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <section
+              aria-labelledby={`${id}-phase-${index}`}
+              className="commission-phase-panel"
+            >
+              <header className="commission-phase-heading">
+                <h3 id={`${id}-phase-${index}`}>{phase.title}</h3>
+                <p>{phase.caption}</p>
+              </header>
+              <ol className="commission-phase-steps">
+                {phase.steps.map((step) => (
+                  <li className="commission-phase-step" key={step.title}>
+                    <h4>{step.title}</h4>
+                    {step.approval && (
+                      <span className="commission-approval-label">
+                        Your approval needed
+                      </span>
+                    )}
+                    <p>{step.summary ?? step.text}</p>
+                    {step.summary && (
+                      <details className="commission-stage-details">
+                        <summary>
+                          {step.detailsLabel}
+                          <span aria-hidden="true">+</span>
+                        </summary>
+                        <p>{step.text}</p>
+                      </details>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </li>
+        ))}
+      </ol>
+      <p className="commission-scope-note commission-process-note">
+        <strong>Please note:</strong> {productionNote}
+      </p>
+    </div>
+  );
+}
+
+function CommissionPolicies() {
+  const id = useId();
+
+  return (
+    <div className="commission-policies">
+      <aside
+        aria-labelledby={`${id}-overview`}
+        className="commission-policy-overview"
+      >
+        <h3 id={`${id}-overview`}>At a glance</h3>
+        <ul className="commission-policy-highlights">
+          <li>
+            <span>Payment</span>
+            <strong>Before work begins</strong>
+            <p>Full payment after your final quote is confirmed.</p>
+          </li>
+          <li>
+            <span>Revisions</span>
+            <strong>Up to 2 sketch revision rounds</strong>
+            <p>Minor colour adjustments before rendering.</p>
+          </li>
+          <li>
+            <span>Usage</span>
+            <strong>Choose the right licence</strong>
+            <p>
+              Personal use is included; commercial rights are agreed before
+              ordering.
+            </p>
+          </li>
+        </ul>
+      </aside>
+      <div className="commission-policy-groups">
+        {commissionPolicyGroups.map((group) => (
+          <details className="commission-policy-group" key={group.title}>
+            <summary>
+              <span className="commission-policy-summary">
+                <strong>{group.title}</strong>
+                <span>{group.summary}</span>
+              </span>
+              <span aria-hidden="true" className="commission-policy-toggle">
+                +
+              </span>
+            </summary>
+            <div className="commission-policy-body">
+              {termsOfService
+                .filter((item) => group.labels.includes(item.label))
+                .map((item) => (
+                  <section key={item.label}>
+                    <h3>{item.label}</h3>
+                    <p>{item.text}</p>
+                  </section>
+                ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CommissionsInfo({ drafts }) {
   // The name is kept after closing so the text stays during the exit transition.
   const [selected, setSelected] = useState(null);
   const [opened, setOpened] = useState(false);
@@ -6941,7 +7449,7 @@ function CommissionsInfo() {
         </p>
         <div className="commissions-intro-actions">
           <Anchor
-            className="commissions-primary-link"
+            className="commissions-secondary-link"
             href="https://ko-fi.com/bloderyn"
             rel="noopener noreferrer"
             target="_blank"
@@ -6963,12 +7471,16 @@ function CommissionsInfo() {
         </div>
       </header>
 
+      <CommissionNavigation />
+
       <section
         className="commissions-section"
         aria-labelledby="commission-types-title"
       >
         <div className="commissions-section-heading">
-          <h2 id="commission-types-title">Explore commissions</h2>
+          <h2 id="commission-types-title" tabIndex={-1}>
+            Explore commissions
+          </h2>
           <span className="commissions-section-tag">Planned for launch</span>
         </div>
         <p className="commissions-section-description">
@@ -6981,30 +7493,13 @@ function CommissionsInfo() {
       </section>
 
       <section
-        className="commissions-section commissions-upcoming"
-        aria-labelledby="commission-upcoming-title"
-      >
-        <div className="commissions-section-heading">
-          <h2 id="commission-upcoming-title">Coming later</h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
-        </div>
-        <p className="commissions-section-description">
-          More ways to bring your ideas to life. Preview these future offerings
-          while they take shape.
-        </p>
-        <CommissionCatalog
-          labelledBy="commission-upcoming-title"
-          later
-          onSelect={openItem}
-        />
-      </section>
-
-      <section
         className="commissions-section"
         aria-labelledby="commission-scope-title"
       >
         <div className="commissions-section-heading">
-          <h2 id="commission-scope-title">What I draw</h2>
+          <h2 id="commission-scope-title" tabIndex={-1}>
+            What I draw
+          </h2>
           <span aria-hidden="true" className="commissions-section-rule" />
         </div>
         <div className="commission-scope">
@@ -7025,121 +7520,134 @@ function CommissionsInfo() {
         <p className="commission-scope-note">{drawingScopeNote}</p>
       </section>
 
-      <div className="commissions-details">
-        <section
-          className="commissions-section"
-          aria-labelledby="commission-process-title"
-        >
-          <div className="commissions-section-heading">
-            <h2 id="commission-process-title">How it works</h2>
-            <span aria-hidden="true" className="commissions-section-rule" />
-          </div>
-          <ol className="commission-process">
-            <li>
-              <span className="commission-process-number" aria-hidden="true">
-                01
-              </span>
-              <div>
-                <h3>Find your fit</h3>
-                <p>Choose a commission type and see what’s included.</p>
-              </div>
-            </li>
-            <li>
-              <span className="commission-process-number" aria-hidden="true">
-                02
-              </span>
-              <div>
-                <h3>Make it yours</h3>
-                <p>Explore finishes and extras to build your estimate.</p>
-              </div>
-            </li>
-            <li>
-              <span className="commission-process-number" aria-hidden="true">
-                03
-              </span>
-              <div>
-                <h3>Request on Ko-fi</h3>
-                <p>
-                  When commissions open, share your idea on Ko-fi. Your final
-                  quote is confirmed before payment.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </section>
+      <section
+        className="commissions-section"
+        aria-labelledby="commission-stages-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-stages-title" tabIndex={-1}>
+            How it works
+          </h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <p className="commissions-section-description">
+          From choosing your options to approving your sketch and receiving your
+          artwork.
+        </p>
+        <CommissionProcess />
+      </section>
 
-        <section
-          className="commissions-section"
-          aria-labelledby="commission-faq-title"
-        >
-          <div className="commissions-section-heading">
-            <h2 id="commission-faq-title">A few things to know</h2>
-            <span aria-hidden="true" className="commissions-section-rule" />
-          </div>
-          <div className="commission-faq">
-            <details>
-              <summary>
-                Where can I request a commission?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Requests will be handled through{" "}
-                <a
-                  href="https://ko-fi.com/bloderyn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  my Ko-fi
-                </a>
-                , with commissions planned to open around mid-December. Follow{" "}
-                <a
-                  href="https://discord.gg/EYCjykdHks"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Discord
-                </a>{" "}
-                for announcements.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Is the estimate the final price?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Prices are starting estimates and may vary with complexity and
-                the chosen finish. Extras marked “Price on request” need a
-                custom quote. The final price is confirmed before payment.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What is included in my commission?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Open a commission card to see the included artwork, finish
-                choices, and file details for that type. Optional extras are
-                listed separately so you can explore what suits your idea.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Can I explore the coming-later options?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Yes. Those cards open a preview of the planned options and
-                pricing. They are future offerings and will launch later than
-                the initial selection.
-              </p>
-            </details>
-          </div>
-        </section>
-      </div>
+      <section
+        className="commissions-section"
+        aria-labelledby="commission-tos-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-tos-title" tabIndex={-1}>
+            Terms of Service
+          </h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <p className="commissions-section-description">
+          The essentials at a glance. Open a topic for the full policy.
+        </p>
+        <CommissionPolicies />
+      </section>
+
+      <section
+        className="commissions-section commissions-faq-section"
+        aria-labelledby="commission-faq-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-faq-title" tabIndex={-1}>
+            A few things to know
+          </h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <div className="commission-faq">
+          <details>
+            <summary>
+              Where can I request a commission?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Requests will be handled through{" "}
+              <a
+                href="https://ko-fi.com/bloderyn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                my Ko-fi
+              </a>
+              , with commissions planned to open around mid-December. Follow{" "}
+              <a
+                href="https://discord.gg/EYCjykdHks"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Discord
+              </a>{" "}
+              for announcements.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is the estimate the final price?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Prices are starting estimates and may vary with complexity and the
+              chosen finish. Extras marked “Price on request” need a custom
+              quote. The final price is confirmed before payment.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is included in my commission?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Open a commission card to see the included artwork, finish
+              choices, and file details for that type. Optional extras are
+              listed separately so you can explore what suits your idea.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I explore the coming-later options?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Yes. Those cards open a preview of the planned options and
+              pricing. They are future offerings and will launch later than the
+              initial selection.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section
+        className="commissions-section commissions-upcoming"
+        aria-labelledby="commission-upcoming-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-upcoming-title" tabIndex={-1}>
+            Coming later
+          </h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <p className="commissions-section-description">
+          More ways to bring your ideas to life. Preview these future offerings
+          while they take shape.
+        </p>
+        <CommissionCatalog
+          labelledBy="commission-upcoming-title"
+          later
+          onSelect={openItem}
+        />
+      </section>
 
       <CommissionModal
+        drafts={drafts}
         name={selected}
         onClose={() => setOpened(false)}
         opened={opened}
@@ -7149,6 +7657,8 @@ function CommissionsInfo() {
 }
 
 export default function App() {
+  // Keep each type's draft while browsing cards and site tabs during this visit.
+  const commissionDrafts = useRef(new Map());
   const [activeTab, setActiveTab] = useState(getTabFromHash);
   const [navRoot, setNavRoot] = useState(null);
   const navTabs = useRef({});
@@ -7319,7 +7829,7 @@ export default function App() {
           </Tabs.Panel>
 
           <Tabs.Panel className="site-tab-panel" value="commissions">
-            <CommissionsInfo />
+            <CommissionsInfo drafts={commissionDrafts.current} />
           </Tabs.Panel>
 
           <footer className="footer">
