@@ -216,21 +216,34 @@ const commissionIncludes = {
   ],
   Emotes: [
     "One custom emote per unit",
-    "One expression or reaction",
+    "Custom character, expression or gesture",
+    "Selected art finish",
+    "Small-size optimised design",
     "Transparent background",
+    "High-resolution PNG file",
     "Platform-ready PNG files",
+    "Standard content creator usage rights",
   ],
   Stickers: [
     "One custom digital sticker per unit",
-    "Custom pose or expression",
+    "Custom character, pose and facial expression",
+    "Selected art finish",
+    "Standard sticker outline, if requested",
+    "Simple props and accessories",
+    "Basic text and decorative effects",
     "Transparent background",
     "High-resolution PNG file",
+    "Standard personal and content creator usage rights",
   ],
   "Twitch badges": [
     "One custom badge per unit",
+    "Custom symbol, creature or object",
+    "Selected art finish",
     "Small-size optimised design",
     "Transparent background",
-    "Twitch-compatible PNG files",
+    "High-resolution original PNG",
+    "Twitch-ready PNG files (18 × 18, 36 × 36 and 72 × 72 px)",
+    "Standard content creator usage rights",
   ],
   Avatar: [
     "One character icon",
@@ -240,9 +253,11 @@ const commissionIncludes = {
   ],
   Chibis: [
     "One full-body chibi character",
-    "Custom pose and expression",
-    "Simplified character details",
+    "Custom pose and facial expression",
+    "Simplified character features and outfit",
+    "Selected art finish",
     "Transparent or simple background",
+    "High-resolution digital artwork",
   ],
   PNGTuber: [
     "One custom character avatar",
@@ -318,53 +333,112 @@ const commissionAddOns = {
   ],
   "Half-body": [
     {
-      name: "Additional Character",
-      description: "Include another character in the composition.",
+      name: "Transparent",
+      description: "No background.",
     },
     {
-      name: "Additional Expression",
-      description: "An alternative facial expression.",
+      name: "Solid Colour",
+      description: "A single flat colour.",
+    },
+    {
+      name: "Gradient",
+      description: "A simple colour gradient.",
+    },
+    {
+      name: "Decorative Background",
+      description: "Simple shapes, patterns or symbols.",
+    },
+    {
+      name: "Complex Decorative Background",
+      description: "Elaborate patterns and ornamental elements.",
+    },
+    {
+      name: "Atmospheric Background",
+      description: "Soft lighting, particles or silhouettes.",
+    },
+    {
+      name: "Complex Atmospheric Background",
+      description: "Elaborate lighting and atmospheric effects.",
+    },
+    {
+      name: "Simple Scenery",
+      description: "A simplified, recognisable environment.",
+    },
+    {
+      name: "Semi-detailed Scenery",
+      description: "An environment with several illustrated elements.",
+    },
+    {
+      name: "Detailed Background",
+      description: "A detailed illustrated environment.",
+    },
+    {
+      name: "Highly Detailed Background",
+      description: "An environment with intricate scenery and textures.",
+    },
+    {
+      name: "Complex Background",
+      description: "Elaborate architecture, interiors or landscapes.",
+    },
+    {
+      name: "Additional Character",
+      description:
+        "Include additional characters in the same illustration. Each character can be customised individually.",
+    },
+    {
+      name: "Additional Facial Expressions",
+      description:
+        "Receive additional versions of your commissioned artwork featuring different facial expressions. Your initial expression choice is included.",
     },
     {
       name: "Alternative Pose",
-      description: "An additional version with a different pose.",
+      description:
+        "Receive an additional version of your illustration featuring a different pose or gesture.",
+    },
+    {
+      name: "Alternative Hairstyle",
+      description:
+        "Receive an additional version of your artwork featuring a different hairstyle.",
     },
     {
       name: "Alternative Outfit",
-      description: "An additional version featuring a different outfit.",
+      description:
+        "Receive an additional version of your illustration featuring different clothing or armour.",
     },
     {
       name: "Complex Character Design",
-      description: "Intricate character features, armour, or clothing.",
+      description:
+        "Additional fees for character designs requiring significantly more detail and drawing time than a standard commission.",
+    },
+    {
+      name: "Detailed Accessories",
+      description:
+        "Enhance your character with intricate jewellery, ornaments or decorative accessories.",
     },
     {
       name: "Weapons & Props",
       description:
-        "Elaborate weapons, books, magical artefacts, or other objects.",
+        "Include weapons, magical artefacts or personal belongings in your illustration.",
     },
     {
       name: "Pet or Familiar",
-      description: "Include an animal companion or magical creature.",
-    },
-    {
-      name: "Decorative Background",
-      description: "Custom decorative shapes, symbols, or patterns.",
-    },
-    {
-      name: "Atmospheric Background",
-      description: "Additional atmosphere and environmental lighting.",
-    },
-    {
-      name: "Detailed Background",
-      description: "A more elaborate illustrated setting.",
+      description:
+        "Include an animal companion, magical familiar or fantastical creature alongside your character.",
     },
     {
       name: "Magic & Special Effects",
-      description: "Spells, magical effects, flames, or particles.",
+      description:
+        "Enhance your illustration with additional magical or decorative visual effects.",
     },
     {
       name: "Alternative Colour Palette",
-      description: "An alternative colour scheme for the illustration.",
+      description:
+        "Receive an additional version of your illustration featuring a different colour scheme.",
+    },
+    {
+      name: "Decorative Frame",
+      description:
+        "Surround your illustration with a custom decorative or ornamental frame.",
     },
   ],
   "Full-body": [
@@ -479,20 +553,50 @@ const commissionAddOns = {
   ],
   Avatar: [
     {
-      name: "Additional Expression",
-      description: "An alternative facial expression.",
+      name: "Additional Facial Expressions",
+      description:
+        "Receive additional versions of your commissioned avatar featuring different facial expressions. Your initial expression choice is included.",
     },
     {
       name: "Alternative Hairstyle",
-      description: "An additional hairstyle variation.",
+      description:
+        "Receive an additional version of your avatar featuring a different hairstyle. Your initial hairstyle choice is included.",
     },
     {
-      name: "Matching Avatar",
-      description: "A matching profile picture for another character.",
+      name: "Detailed Accessories",
+      description:
+        "Enhance your avatar with intricate jewellery, ornaments or decorative accessories. Ordinary accessories are included.",
+    },
+    {
+      name: "Complex Character Design",
+      description:
+        "Additional fees for character designs requiring significantly more detail and drawing time than a standard avatar.",
     },
     {
       name: "Decorative Frame",
-      description: "A personalised border surrounding the avatar.",
+      description:
+        "Surround your avatar with a personalised decorative border that complements your character's aesthetic.",
+    },
+    {
+      name: "Magic & Special Effects",
+      description:
+        "Enhance your avatar with additional magical or decorative visual effects.",
+    },
+    {
+      name: "Matching Trio Avatars",
+      description: "Three coordinated avatars.",
+    },
+    {
+      name: "Matching Group Avatars — 4",
+      description: "Four coordinated avatars.",
+    },
+    {
+      name: "Matching Group Avatars — 5",
+      description: "Five coordinated avatars.",
+    },
+    {
+      name: "Matching Group Avatars — 6+",
+      description: "Six or more coordinated avatars.",
     },
     {
       name: "Custom Background",
@@ -503,158 +607,213 @@ const commissionAddOns = {
       description: "An additional colour variation.",
     },
     {
-      name: "Magic & Special Effects",
-      description: "Glowing elements, magical effects, or particles.",
-    },
-    {
       name: "Custom Text",
       description: "A username, initials, or short personalised text.",
     },
   ],
   Chibis: [
     {
-      name: "Additional Character",
-      description: "Include another chibi character.",
+      name: "Transparent",
+      description: "No background.",
     },
     {
-      name: "Additional Expression",
-      description: "An alternative facial expression.",
+      name: "Solid Colour",
+      description: "A single flat colour.",
     },
     {
-      name: "Alternative Pose",
-      description: "An additional playful or expressive pose.",
-    },
-    {
-      name: "Alternative Outfit",
-      description: "An additional costume or outfit variation.",
-    },
-    {
-      name: "Complex Character Design",
-      description: "More intricate clothing, armour, or character features.",
-    },
-    {
-      name: "Props & Accessories",
-      description: "Additional objects, weapons, or decorative accessories.",
-    },
-    {
-      name: "Pet or Familiar",
-      description: "Include a miniature animal or magical companion.",
+      name: "Gradient",
+      description: "A simple colour gradient.",
     },
     {
       name: "Decorative Background",
-      description: "A playful or thematic background.",
+      description: "Simple shapes, patterns or symbols.",
+    },
+    {
+      name: "Complex Decorative Background",
+      description: "More elaborate decorative elements.",
+    },
+    {
+      name: "Simple Themed Background",
+      description: "A background matching the character's aesthetic.",
+    },
+    {
+      name: "Detailed Themed Background",
+      description: "Multiple thematic and decorative elements.",
+    },
+    {
+      name: "Simple Miniature Scenery",
+      description: "A small illustrated environment.",
+    },
+    {
+      name: "Detailed Miniature Scenery",
+      description: "A miniature environment with several detailed elements.",
+    },
+    {
+      name: "Complex Miniature Scenery",
+      description: "An elaborate miniature setting.",
+    },
+    {
+      name: "Custom Background",
+      description: "A specific environment requiring individual assessment.",
+    },
+    {
+      name: "Additional Character",
+      description:
+        "Include additional chibi characters in the same illustration. Each character can be customised individually.",
+    },
+    {
+      name: "Additional Facial Expressions",
+      description:
+        "Receive additional versions of your chibi featuring different facial expressions. Your initial expression choice is included.",
+    },
+    {
+      name: "Alternative Pose",
+      description:
+        "Receive an additional version of your chibi featuring a different pose or gesture.",
+    },
+    {
+      name: "Alternative Outfit",
+      description:
+        "Receive an additional version of your chibi featuring different clothing or accessories.",
+    },
+    {
+      name: "Alternative Hairstyle",
+      description:
+        "Receive an additional version of your chibi featuring a different hairstyle.",
+    },
+    {
+      name: "Complex Character Design",
+      description:
+        "Additional fees for character designs requiring more detail and drawing time than a standard chibi.",
+    },
+    {
+      name: "Props & Accessories",
+      description:
+        "Include additional objects, jewellery or decorative accessories in your chibi illustration.",
+    },
+    {
+      name: "Miniature Weapons",
+      description:
+        "Include a stylised miniature weapon designed to complement your chibi character.",
+    },
+    {
+      name: "Pet or Familiar",
+      description:
+        "Include an adorable animal companion or magical familiar alongside your chibi.",
+    },
+    {
+      name: "Miniature Mount",
+      description: "Include a miniature rideable creature or fantasy mount.",
+    },
+    {
+      name: "Magic & Special Effects",
+      description:
+        "Enhance your chibi with playful magical or decorative visual effects.",
+    },
+    {
+      name: "Alternative Colour Palette",
+      description:
+        "Receive an additional version of your chibi featuring a different colour scheme. Available for colour finishes only.",
+    },
+    {
+      name: "Custom Text",
+      description:
+        "Personalise your illustration with a character name, short phrase or decorative lettering.",
+    },
+    {
+      name: "Decorative Outline",
+      description:
+        "Enhance your chibi with a decorative outline surrounding the character.",
     },
     {
       name: "Sticker Version",
       description: "An additional version with a sticker-style outline.",
     },
-    {
-      name: "Custom Text",
-      description: "A name, short phrase, or decorative lettering.",
-    },
-    {
-      name: "Alternative Colour Palette",
-      description: "An additional colour variation.",
-    },
   ],
   Emotes: [
     {
-      name: "Additional Emote",
-      description: "An extra custom emote added to your order.",
-    },
-    {
-      name: "Expression Variation",
-      description: "An alternative expression based on an existing emote.",
-    },
-    {
       name: "Colour Variation",
-      description: "An alternative colour scheme for an existing emote.",
-    },
-    {
-      name: "Custom Text",
-      description: "Short text or lettering incorporated into the emote.",
+      description:
+        "Receive an additional version of your emote featuring a different colour scheme.",
     },
     {
       name: "Complex Character Design",
-      description: "Additional character details requiring more refinement.",
+      description:
+        "Additional fees for character designs requiring more refinement while maintaining readability at small sizes.",
     },
     {
       name: "Props & Accessories",
-      description: "Small objects or accessories incorporated into the emote.",
+      description:
+        "Include additional objects or accessories that complement your emote's expression or gesture.",
     },
     {
-      name: "Matching Character Variation",
+      name: "Custom Text",
+      description: "Personalise your emote with short, readable lettering.",
+    },
+    {
+      name: "Magic & Special Effects",
       description:
-        "A variation of an existing emote featuring another character.",
+        "Enhance your emote with additional magical or decorative visual effects.",
     },
   ],
   Stickers: [
     {
-      name: "Additional Sticker",
-      description: "An extra custom sticker added to your order.",
-    },
-    {
-      name: "Additional Expression",
-      description: "An alternative facial expression.",
-    },
-    {
-      name: "Alternative Pose",
-      description: "An additional pose or gesture.",
-    },
-    {
       name: "Alternative Colour Palette",
-      description: "An additional colour variation.",
-    },
-    {
-      name: "Custom Text",
-      description: "Personalised text or decorative lettering.",
-    },
-    {
-      name: "Custom Outline",
-      description: "A personalised sticker border or outline.",
-    },
-    {
-      name: "Props & Accessories",
-      description: "Additional objects or decorative elements.",
+      description:
+        "Receive additional versions of an existing sticker featuring different colour schemes. Your initial palette choice is included.",
     },
     {
       name: "Complex Character Design",
-      description: "More intricate character details.",
-    },
-    {
-      name: "Matching Sticker",
-      description: "A complementary sticker featuring another character.",
-    },
-    {
-      name: "Print-Ready Version",
       description:
-        "An additional file prepared according to agreed printing specifications.",
+        "Additional fees for character designs requiring significantly more detail than a standard sticker. Ordinary clothing, hairstyles and character features are included.",
+    },
+    {
+      name: "Props & Accessories",
+      description:
+        "Include elaborate objects or accessories in your sticker design. Hearts, cups, food and small everyday objects are included.",
+    },
+    {
+      name: "Custom Text",
+      description:
+        "Personalise your sticker with custom lettering or decorative typography. A name, short word or simple phrase is included.",
+    },
+    {
+      name: "Print-Ready Sticker",
+      description:
+        "A file prepared according to agreed printing specifications, priced for each sticker in your order.",
+    },
+    {
+      name: "Printable Sticker Sheet",
+      description: "A printable layout featuring your commissioned stickers.",
+    },
+    {
+      name: "Custom Print Layout",
+      description: "A layout prepared for specific printing requirements.",
     },
   ],
   "Twitch badges": [
     {
-      name: "Additional Badge",
-      description: "An extra custom badge added to your order.",
+      name: "Complex Badge Design",
+      description:
+        "Additional fees for badge designs requiring significant refinement while maintaining readability at small sizes. Simple symbols, objects or creatures are included.",
     },
     {
-      name: "Colour Variation",
-      description: "An alternative colour scheme based on an existing badge.",
+      name: "Decorative Elements",
+      description:
+        "Enhance your badge with additional decorative or ornamental elements. Simple stars, sparkles or decorative shapes are included.",
     },
     {
-      name: "Progression Stage",
-      description: "An additional evolution stage of an existing badge design.",
-    },
-    {
-      name: "Unique Badge Design",
-      description: "An entirely different badge concept.",
-    },
-    {
-      name: "Seasonal Variation",
-      description: "A themed variation for holidays or special events.",
+      name: "Magic & Special Effects",
+      description:
+        "Enhance your badge with additional magical or decorative visual effects. Simple sparkles or highlights are included.",
     },
     {
       name: "Matching Emote",
       description: "A custom emote inspired by the badge design.",
+    },
+    {
+      name: "Matching Sticker",
+      description: "A sticker designed to match your artwork.",
     },
     {
       name: "Matching Channel Point Icon",
@@ -910,13 +1069,29 @@ const commissionAddOnGroups = {
     visualAddOnGroup,
   ],
   "Half-body": [
-    backgroundAddOnGroup,
+    {
+      ...backgroundAddOnGroup,
+      items: [
+        "Transparent",
+        "Solid Colour",
+        "Gradient",
+        "Decorative Background",
+        "Complex Decorative Background",
+        "Atmospheric Background",
+        "Complex Atmospheric Background",
+        "Simple Scenery",
+        "Semi-detailed Scenery",
+        "Detailed Background",
+        "Highly Detailed Background",
+        "Complex Background",
+      ],
+    },
     {
       title: "Character Add-ons",
       icon: characterAddOnIcon,
       items: [
         "Additional Character",
-        "Additional Expression",
+        "Additional Facial Expressions",
         "Alternative Pose",
         "Alternative Hairstyle",
         "Alternative Outfit",
@@ -1046,7 +1221,7 @@ const commissionAddOnGroups = {
       title: "Character Add-ons",
       icon: characterAddOnIcon,
       items: [
-        "Additional Expression",
+        "Additional Facial Expressions",
         "Alternative Hairstyle",
         "Detailed Accessories",
         "Complex Character Design",
@@ -1066,11 +1241,16 @@ const commissionAddOnGroups = {
       title: "Matching Avatars",
       icon: peopleAddOnIcon,
       single: true,
+      description:
+        "Receive a coordinated set of individual avatars designed to complement one another through matching colours, poses, themes or decorative elements.",
       items: [
         "Single Avatar",
         "Matching Couple Avatars",
         "Matching Friendship Avatars",
-        "Matching Group Avatars",
+        "Matching Trio Avatars",
+        "Matching Group Avatars — 4",
+        "Matching Group Avatars — 5",
+        "Matching Group Avatars — 6+",
       ],
     },
   ],
@@ -1082,8 +1262,13 @@ const commissionAddOnGroups = {
         "Solid Colour",
         "Gradient",
         "Decorative Background",
-        "Themed Background",
-        "Miniature Scenery",
+        "Complex Decorative Background",
+        "Simple Themed Background",
+        "Detailed Themed Background",
+        "Simple Miniature Scenery",
+        "Detailed Miniature Scenery",
+        "Complex Miniature Scenery",
+        "Custom Background",
       ],
     },
     {
@@ -1091,7 +1276,7 @@ const commissionAddOnGroups = {
       icon: characterAddOnIcon,
       items: [
         "Additional Character",
-        "Additional Expression",
+        "Additional Facial Expressions",
         "Alternative Pose",
         "Alternative Outfit",
         "Alternative Hairstyle",
@@ -1126,26 +1311,9 @@ const commissionAddOnGroups = {
   ],
   Emotes: [
     {
-      title: "Emote Packs",
-      icon: packAddOnIcon,
-      items: [
-        "Single Emote",
-        "Pack of 3",
-        "Pack of 5",
-        "Pack of 10",
-        "Custom Pack",
-      ],
-    },
-    {
       title: "Emote Variations",
       icon: variationAddOnIcon,
-      items: [
-        "Additional Emote",
-        "Expression Variation",
-        "Pose Variation",
-        "Colour Variation",
-        "Matching Character Variation",
-      ],
+      items: ["Colour Variation"],
     },
     {
       title: "Design Enhancements",
@@ -1160,86 +1328,42 @@ const commissionAddOnGroups = {
     {
       title: "Additional Assets",
       icon: stickerAddOnIcon,
-      items: [
-        "Matching Sticker",
-        "Matching Twitch Badge",
-        "High-Resolution Version",
-      ],
+      items: ["High-Resolution Version"],
     },
   ],
   Stickers: [
     {
-      title: "Sticker Packs",
-      icon: packAddOnIcon,
-      items: [
-        "Single Sticker",
-        "Pack of 3",
-        "Pack of 5",
-        "Pack of 10",
-        "Custom Sticker Pack",
-      ],
-    },
-    {
-      title: "Sticker Variations",
+      title: "Colour Variations",
       icon: variationAddOnIcon,
-      items: [
-        "Additional Sticker",
-        "Additional Expression",
-        "Alternative Pose",
-        "Alternative Outfit",
-        "Alternative Colour Palette",
-        "Matching Sticker",
-      ],
+      items: ["Alternative Colour Palette"],
     },
     {
       title: "Design Enhancements",
       icon: visualAddOnGroup.icon,
-      items: [
-        "Complex Character Design",
-        "Props & Accessories",
-        "Custom Text",
-        "Custom Outline",
-        "Decorative Elements",
-      ],
+      items: ["Complex Character Design", "Props & Accessories", "Custom Text"],
     },
     {
-      title: "Additional Formats",
+      title: "Print & File Options",
+      description: "A high-resolution, transparent PNG is already included.",
       icon: "M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z",
       items: [
-        "Print-Ready Version",
+        "Print-Ready Sticker",
         "Printable Sticker Sheet",
-        "Emote Version",
+        "Custom Print Layout",
       ],
     },
   ],
   "Twitch badges": [
     {
-      title: "Badge Packs",
-      icon: packAddOnIcon,
-      items: [
-        "Single Badge",
-        "Pack of 3",
-        "Pack of 6",
-        "Pack of 9",
-        "Pack of 12",
-        "Custom Badge Pack",
-      ],
-    },
-    {
-      title: "Badge Variations",
-      icon: "M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM7 11h.01M10 7h.01M15 7h.01",
-      items: [
-        "Additional Badge",
-        "Colour Variation",
-        "Progression Stage",
-        "Unique Badge Design",
-        "Seasonal Variation",
-      ],
-    },
-    {
       title: "Design Enhancements",
+      description:
+        "Ornaments and effects that form a badge's normal evolution are already included with Evolution Badges. Extra fees only apply to work beyond that.",
       icon: visualAddOnGroup.icon,
-      items: ["Complex Badge Design", "Decorative Elements", "Custom Symbols"],
+      items: [
+        "Complex Badge Design",
+        "Decorative Elements",
+        "Magic & Special Effects",
+      ],
     },
     {
       title: "Matching Assets",
@@ -1477,26 +1601,10 @@ const sharedAddOnDescriptions = {
   "Avatar Version": "A version composed for use as a profile picture.",
   "Emote Version": "A version adapted to stay readable at emote size.",
   "Single Emote": "One custom emote.",
-  "Single Sticker": "One custom sticker.",
-  "Single Badge": "One custom badge.",
-  "Pack of 3": "A set of three designs.",
-  "Pack of 5": "A set of five designs.",
-  "Pack of 6": "A set of six designs.",
-  "Pack of 9": "A set of nine designs.",
-  "Pack of 10": "A set of ten designs.",
-  "Pack of 12": "A set of twelve designs.",
-  "Custom Pack": "A pack size tailored to your needs.",
-  "Custom Sticker Pack": "A sticker pack size tailored to your needs.",
-  "Custom Badge Pack": "A badge pack size tailored to your needs.",
   "Pose Variation":
     "An alternative pose or gesture based on an existing emote.",
   "Matching Sticker": "A sticker designed to match your artwork.",
   "Matching Twitch Badge": "A Twitch badge designed to match your emotes.",
-  "Printable Sticker Sheet":
-    "Your stickers arranged together on a sheet for printing.",
-  "Complex Badge Design":
-    "A more intricate badge concept requiring extra refinement.",
-  "Custom Symbols": "Original symbols designed around your channel's theme.",
   Headshot: "Your PNGTuber framed from the shoulders up.",
   "Half-body": "Your PNGTuber framed from the waist up.",
   "Full-body": "Your PNGTuber shown from head to toe.",
@@ -1542,75 +1650,16 @@ const sharedAddOnDescriptions = {
 };
 
 // Prices are in euros. "from" is shown on the buttons of available commissions;
-// "summary" and "tables" are shown in the pop-up.
+// "summary" is shown in the pop-up.
 const commissionPrices = {
   Headshot: { from: 15, summary: "€15–50" },
   "Half-body": { from: 25, summary: "€25–75" },
   Avatar: { from: 20, summary: "€20–40" },
   "Full-body": { summary: "€35–110" },
   Chibis: { summary: "€20–50" },
-  Emotes: {
-    from: 15,
-    summary: "From €15",
-    tables: [
-      {
-        columns: ["Pack", "Flat colours", "Cel shading"],
-        rows: [
-          ["Single", "€15", "€20"],
-          ["Pack of 3", "€42", "€55"],
-          ["Pack of 5", "€65", "€85"],
-          ["Pack of 10", "€125", "€160"],
-        ],
-      },
-    ],
-  },
-  Stickers: {
-    from: 15,
-    summary: "From €15",
-    tables: [
-      {
-        columns: ["Art finish", "Price"],
-        rows: [
-          ["Line art", "€15"],
-          ["Flat colours", "€20"],
-          ["Cel shading", "€25"],
-          ["Full rendering", "€35"],
-        ],
-      },
-      {
-        columns: ["Pack", "Flat colours", "Cel shading"],
-        rows: [
-          ["Single", "€20", "€25"],
-          ["Pack of 3", "€55", "€70"],
-          ["Pack of 5", "€85", "€110"],
-          ["Pack of 10", "€160", "€200"],
-        ],
-      },
-    ],
-  },
-  "Twitch badges": {
-    from: 10,
-    summary: "From €10",
-    tables: [
-      {
-        columns: ["Art finish", "Price"],
-        rows: [
-          ["Flat colours", "€10"],
-          ["Cel shading", "€12"],
-        ],
-      },
-      {
-        columns: ["Pack", "Colour variations", "Evolution", "Unique designs"],
-        rows: [
-          ["Single", "€10", "€10", "€10"],
-          ["Pack of 3", "€18", "€25", "€28"],
-          ["Pack of 6", "€30", "€45", "€55"],
-          ["Pack of 9", "€40", "€65", "€80"],
-          ["Pack of 12", "€50", "€85", "€100"],
-        ],
-      },
-    ],
-  },
+  Emotes: { from: 15, summary: "From €15" },
+  Stickers: { from: 15, summary: "From €15" },
+  "Twitch badges": { from: 10, summary: "From €10" },
   PNGTuber: { summary: "From €60" },
   "Reference sheet": { summary: "From €80" },
   "Outfit design": { summary: "From €45" },
@@ -1622,12 +1671,79 @@ const artFinishIcon = "M4 20c4 0 6-1 6-4a3 3 0 0 0-6 0zM10 14L20 4M13 11l-3-3";
 const estimateNote =
   "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. Additional character fees are calculated based on the selected art finish. A final quote will be provided before payment.";
 
+const badgeGemPath = "M0-18l12 14-3 18-9 8-9-8-3-18z";
+
+const colourVariationsArt = (
+  <svg aria-hidden="true" className="commission-badge-art" viewBox="0 0 120 52">
+    {["#8f7cb8", "#67a3a4", "#cfa968"].map((colour, index) => (
+      <g key={colour} transform={`translate(${24 + index * 36} 24)`}>
+        <path d={badgeGemPath} fill={colour} stroke="#6f6580" />
+        <path d="M0-18v40M-12-4L0 4l12-8" fill="none" stroke="#ffffff66" />
+      </g>
+    ))}
+  </svg>
+);
+
+const evolutionArt = (
+  <svg aria-hidden="true" className="commission-badge-art" viewBox="0 0 120 52">
+    <path
+      d="M18 12l9 14-9 18-9-18zM56 12l9 14-9 18-9-18zM98 12l9 14-9 18-9-18z"
+      fill="#9d89c2"
+      stroke="#6f6580"
+    />
+    <path
+      d="M45 15q-9 11 0 24M67 15q9 11 0 24M87 15q-9 11 0 24M109 15q9 11 0 24"
+      fill="none"
+      stroke="#cfa968"
+      strokeLinecap="round"
+      strokeWidth="2.5"
+    />
+    <path d="M87 13l-1-10 7 5 5-6 5 6 7-5-1 10z" fill="#cfa968" />
+    <path
+      d="M85 43h.01M111 43h.01"
+      stroke="#cfa968"
+      strokeLinecap="round"
+      strokeWidth="6"
+    />
+  </svg>
+);
+
+const uniqueBadgesArt = (
+  <svg aria-hidden="true" className="commission-badge-art" viewBox="0 0 120 52">
+    <path d="M28 8a18 18 0 1 0 12 30 16 16 0 0 1-12-30z" fill="#b29acb" />
+    <path d="M60 6l5 15 16 5-16 5-5 15-5-15-16-5 16-5z" fill="#cfa968" />
+    <path
+      d="M99 6c1 10 12 17 12 27a12 13 0 0 1-24 0c0-6 3-10 6-13l3 7c4-6 4-13 3-21z"
+      fill="#ac73a3"
+    />
+    <path d="M99 29c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#dcb0c8" />
+  </svg>
+);
+
+// Cel shading costs 20% more than flat colours
+const badgePrices = (flat) => ({
+  "Flat Colours": flat,
+  "Cel Shading": Math.round(flat * 120) / 100,
+});
+
+const badgePack = (label, size, [colours, evolution, unique]) => ({
+  label,
+  size,
+  typePrices: {
+    "Colour Variations": badgePrices(colours),
+    "Evolution Badges": badgePrices(evolution),
+    "Unique Badges": badgePrices(unique),
+  },
+});
+
 // Commissions listed here get a price estimate in their pop-up. Amounts are in
 // euros; 0 means included, and "percent" is a share of the chosen art finish.
 // Add-ons with "options" open a list of sizes once ticked, where "custom" marks
 // a size that needs a personalised quote.
 const commissionEstimates = {
   Headshot: {
+    // Percentage sizes are listed without their euro amount
+    hidePercentAmounts: true,
     finishes: {
       Sketch: 15,
       "Clean Sketch": 20,
@@ -1784,6 +1900,8 @@ const commissionEstimates = {
     note: estimateNote,
   },
   "Half-body": {
+    // Percentage sizes are listed without their euro amount
+    hidePercentAmounts: true,
     finishes: {
       Sketch: 25,
       "Clean Sketch": 30,
@@ -1793,27 +1911,318 @@ const commissionEstimates = {
       "Full Rendering": 75,
     },
     defaultFinish: "Cel Shading",
-    // Add-ons without an amount here are shown as "Price on request"
     addOns: {
       Transparent: 0,
       "Solid Colour": 0,
       Gradient: 0,
       "Decorative Background": 10,
+      "Complex Decorative Background": 20,
       "Atmospheric Background": 15,
+      "Complex Atmospheric Background": 30,
+      "Simple Scenery": 25,
+      "Semi-detailed Scenery": 35,
       "Detailed Background": 40,
-      "Additional Character": { percent: 90 },
-      "Additional Expression": 10,
-      "Alternative Pose": { percent: 80 },
-      "Alternative Hairstyle": 15,
-      "Alternative Outfit": { percent: 50 },
-      "Complex Character Design": 15,
-      "Detailed Accessories": 10,
-      "Weapons & Props": 10,
-      "Pet or Familiar": 15,
+      "Highly Detailed Background": 65,
+      "Complex Background": { custom: true },
+      "Additional Character": {
+        options: [
+          {
+            label: "1 Additional Character",
+            percent: 90,
+          },
+          {
+            label: "2 Additional Characters",
+            percent: 180,
+          },
+          {
+            label: "3 Additional Characters",
+            percent: 270,
+          },
+          {
+            label: "4+ Additional Characters",
+            custom: true,
+          },
+        ],
+      },
+      "Additional Facial Expressions": {
+        options: [
+          {
+            label: "Minor",
+            amount: 10,
+            description: "Small changes to the eyes, eyebrows or mouth.",
+          },
+          {
+            label: "Moderate",
+            amount: 15,
+            description: "A noticeably different facial expression.",
+          },
+          {
+            label: "Complex",
+            amount: 20,
+            description:
+              "Significant facial changes or exaggerated expressions.",
+          },
+          {
+            label: "Expression Pack",
+            amount: 35,
+            description: "Three additional minor or moderate expressions.",
+          },
+        ],
+      },
+      "Alternative Pose": {
+        options: [
+          {
+            label: "Minor Variation",
+            percent: 30,
+            description: "Small changes to hand placement or body posture.",
+          },
+          {
+            label: "Moderate Variation",
+            percent: 60,
+            description: "Partial redrawing of the arms or upper body.",
+          },
+          {
+            label: "Completely New Pose",
+            percent: 90,
+            description:
+              "A substantially different pose requiring extensive redrawing.",
+          },
+          {
+            label: "Complex Pose Variation",
+            custom: true,
+            description: "Elaborate poses or major perspective changes.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Simple",
+            amount: 15,
+            description: "Minor changes to the fringe or existing hairstyle.",
+          },
+          {
+            label: "Moderate",
+            amount: 20,
+            description: "A different hairstyle requiring partial redrawing.",
+          },
+          {
+            label: "Complex",
+            amount: 30,
+            description: "Elaborate braids, curls or intricate hairstyles.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            amount: 35,
+            from: true,
+            description: "A new hairstyle developed from scratch.",
+          },
+        ],
+      },
+      "Alternative Outfit": {
+        options: [
+          {
+            label: "Minor Outfit Variation",
+            percent: 20,
+            description: "Changes to selected clothing pieces or accessories.",
+          },
+          {
+            label: "Moderate Outfit Variation",
+            percent: 35,
+            description: "Partial changes to the character's clothing.",
+          },
+          {
+            label: "Alternative Outfit",
+            percent: 50,
+            description: "A different outfit based on existing references.",
+          },
+          {
+            label: "Complex Alternative Outfit",
+            percent: 80,
+            description:
+              "Elaborate clothing or armour requiring extensive redrawing.",
+          },
+          {
+            label: "Original Outfit Design",
+            custom: true,
+            description: "A completely new outfit designed from scratch.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 15,
+            description:
+              "Layered clothing, distinctive markings or multiple details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 25,
+            description:
+              "Intricate armour, elaborate clothing or complex features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 40,
+            description: "Extensive details or particularly elaborate anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Detailed Accessories": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 10,
+            description: "Elaborate jewellery or decorative accessories.",
+          },
+          {
+            label: "Complex",
+            amount: 20,
+            description:
+              "Intricate crowns, headpieces or multiple accessories.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 30,
+            description: "Extensive ornamental details.",
+          },
+        ],
+      },
+      "Weapons & Props": {
+        options: [
+          {
+            label: "Simple",
+            amount: 5,
+            description: "Books, bottles or small everyday objects.",
+          },
+          {
+            label: "Moderate",
+            amount: 10,
+            description: "Standard weapons, staffs or larger objects.",
+          },
+          {
+            label: "Detailed",
+            amount: 20,
+            description: "Ornamental weapons or elaborate magical artefacts.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 35,
+            description: "Intricate weapons or complex equipment.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Particularly elaborate objects.",
+          },
+        ],
+      },
+      "Pet or Familiar": {
+        options: [
+          {
+            label: "Small & Simple",
+            amount: 15,
+            description: "Small birds, rodents or simplified creatures.",
+          },
+          {
+            label: "Medium",
+            amount: 25,
+            description: "Cats, foxes or similarly sized companions.",
+          },
+          {
+            label: "Large",
+            amount: 35,
+            description: "Larger animals or creatures.",
+          },
+          {
+            label: "Complex Creature",
+            amount: 50,
+            description: "Detailed monsters, dragons or magical creatures.",
+          },
+          {
+            label: "Highly Complex Creature",
+            custom: true,
+            description: "Elaborate creatures requiring extensive work.",
+          },
+        ],
+      },
+      "Decorative Frame": {
+        options: [
+          {
+            label: "Simple Frame",
+            amount: 15,
+            description: "Simple geometric or decorative borders.",
+          },
+          {
+            label: "Detailed Ornamental Frame",
+            amount: 25,
+            description: "Floral, gothic or fantasy-inspired ornaments.",
+          },
+          {
+            label: "Highly Detailed Frame",
+            amount: 35,
+            description: "Elaborate custom frames with intricate decorations.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 8,
+            description: "Small sparks, glowing eyes or magical particles.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 15,
+            description: "Magical auras, smoke or flames.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 25,
+            description: "Elaborate spells and dynamic magical effects.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 40,
+            description:
+              "Extensive effects interacting with lighting and shadows.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 8,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 15,
+            description: "A different colour scheme for the entire character.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 25,
+            description:
+              "A recolour requiring additional shading and lighting adjustments.",
+          },
+        ],
+      },
     },
     note: estimateNote,
   },
   Avatar: {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
     finishes: {
       "Line Art": 20,
       "Flat Colours": 25,
@@ -1827,18 +2236,156 @@ const commissionEstimates = {
       Gradient: 0,
       "Decorative Background": 5,
       "Themed Background": 10,
-      "Additional Expression": 5,
-      "Alternative Hairstyle": 8,
-      "Detailed Accessories": 5,
-      "Complex Character Design": 10,
-      "Decorative Frame": 5,
-      "Magic & Special Effects": 5,
       "Alternative Colour Palette": 5,
       "Custom Text": 3,
-      // null shows no price label
-      "Single Avatar": null,
+      "Additional Facial Expressions": {
+        options: [
+          {
+            label: "Minor",
+            amount: 5,
+            description: "Small changes to the eyes, eyebrows or mouth.",
+          },
+          {
+            label: "Moderate",
+            amount: 8,
+            description: "A noticeably different facial expression.",
+          },
+          {
+            label: "Complex",
+            amount: 12,
+            description:
+              "Exaggerated expressions or significant facial changes.",
+          },
+          {
+            label: "Expression Pack",
+            amount: 20,
+            description: "Three additional minor or moderate expressions.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Simple",
+            amount: 8,
+            description: "Small changes to the fringe or existing hairstyle.",
+          },
+          {
+            label: "Moderate",
+            amount: 12,
+            description: "A different hairstyle requiring partial redrawing.",
+          },
+          {
+            label: "Complex",
+            amount: 18,
+            description: "Elaborate braids, curls or intricate hairstyles.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            amount: 25,
+            from: true,
+            description: "A new hairstyle developed from scratch.",
+          },
+        ],
+      },
+      "Detailed Accessories": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 5,
+            description: "Ornamental jewellery or decorative accessories.",
+          },
+          {
+            label: "Complex",
+            amount: 10,
+            description: "Elaborate crowns, headpieces or decorated horns.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 15,
+            description:
+              "Multiple intricate accessories requiring additional work.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 10,
+            description:
+              "Multiple distinctive details, markings or accessories.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 15,
+            description:
+              "Elaborate hairstyles, armour or complex character features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 25,
+            description:
+              "Extensive details requiring significant additional work.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Decorative Frame": {
+        options: [
+          {
+            label: "Simple Frame",
+            amount: 5,
+            description: "A simple geometric or decorative border.",
+          },
+          {
+            label: "Detailed Frame",
+            amount: 10,
+            description: "Floral, gothic or fantasy-inspired ornaments.",
+          },
+          {
+            label: "Highly Detailed Frame",
+            amount: 15,
+            description:
+              "An elaborate custom frame with intricate decorations.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 5,
+            description: "Glowing eyes, small sparks or magical particles.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 10,
+            description: "Magical auras, smoke or small flames.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 15,
+            description: "More elaborate effects surrounding the character.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 20,
+            description: "Effects requiring additional lighting and shading.",
+          },
+        ],
+      },
+      "Single Avatar": 0,
       "Matching Couple Avatars": { percent: 80 },
       "Matching Friendship Avatars": { percent: 80 },
+      "Matching Trio Avatars": { percent: 160 },
+      "Matching Group Avatars — 4": { percent: 240 },
+      "Matching Group Avatars — 5": { percent: 320 },
+      "Matching Group Avatars — 6+": { custom: true },
     },
     note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. A final quote will be provided before payment.",
   },
@@ -1963,6 +2510,856 @@ const commissionEstimates = {
       },
     },
     note: estimateNote,
+  },
+  Chibis: {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
+    finishes: {
+      Sketch: 20,
+      "Clean Sketch": 25,
+      "Line Art": 30,
+      "Flat Colours": 35,
+      "Cel Shading": 40,
+      "Full Rendering": 50,
+    },
+    defaultFinish: "Cel Shading",
+    // These add-ons can only be picked with one of the colour finishes
+    colourFinishes: ["Flat Colours", "Cel Shading", "Full Rendering"],
+    colourOnly: ["Alternative Colour Palette"],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      Transparent: 0,
+      "Solid Colour": 0,
+      Gradient: 0,
+      "Decorative Background": 5,
+      "Complex Decorative Background": 10,
+      "Simple Themed Background": 10,
+      "Detailed Themed Background": 15,
+      "Simple Miniature Scenery": 15,
+      "Detailed Miniature Scenery": 25,
+      "Complex Miniature Scenery": 40,
+      "Custom Background": { custom: true },
+      "Additional Character": {
+        options: [
+          {
+            label: "1 Additional Character",
+            percent: 90,
+          },
+          {
+            label: "2 Additional Characters",
+            percent: 180,
+          },
+          {
+            label: "3 Additional Characters",
+            percent: 270,
+          },
+          {
+            label: "4+ Additional Characters",
+            custom: true,
+          },
+        ],
+      },
+      "Additional Facial Expressions": {
+        options: [
+          {
+            label: "Minor",
+            amount: 5,
+            description: "Small changes to the eyes, eyebrows or mouth.",
+          },
+          {
+            label: "Moderate",
+            amount: 8,
+            description: "A noticeably different expression.",
+          },
+          {
+            label: "Complex",
+            amount: 12,
+            description:
+              "Exaggerated cartoon expressions requiring partial redrawing.",
+          },
+          {
+            label: "Expression Pack",
+            amount: 20,
+            description: "Three additional minor or moderate expressions.",
+          },
+        ],
+      },
+      "Alternative Pose": {
+        options: [
+          {
+            label: "Minor Variation",
+            percent: 25,
+            description: "Small changes to hand placement or posture.",
+          },
+          {
+            label: "Moderate Variation",
+            percent: 50,
+            description: "Partial redrawing of the arms, legs or body.",
+          },
+          {
+            label: "Completely New Pose",
+            percent: 90,
+            description: "A substantially different full-body pose.",
+          },
+          {
+            label: "Complex Pose Variation",
+            custom: true,
+            description: "Elaborate poses or perspective changes.",
+          },
+        ],
+      },
+      "Alternative Outfit": {
+        options: [
+          {
+            label: "Minor Outfit Variation",
+            percent: 20,
+            description: "Changes to selected clothing pieces.",
+          },
+          {
+            label: "Moderate Outfit Variation",
+            percent: 35,
+            description: "Partial changes to the character's outfit.",
+          },
+          {
+            label: "Alternative Outfit",
+            percent: 50,
+            description: "A different outfit based on existing references.",
+          },
+          {
+            label: "Complex Alternative Outfit",
+            percent: 75,
+            description:
+              "Elaborate clothing or armour requiring significant redrawing.",
+          },
+          {
+            label: "Original Outfit Design",
+            custom: true,
+            description: "A new outfit designed from scratch.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Simple",
+            amount: 8,
+            description: "Small changes to the fringe or existing hairstyle.",
+          },
+          {
+            label: "Moderate",
+            amount: 12,
+            description: "A different hairstyle requiring partial redrawing.",
+          },
+          {
+            label: "Complex",
+            amount: 18,
+            description: "Elaborate braids, curls or intricate hairstyles.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            amount: 25,
+            from: true,
+            description: "A new hairstyle developed from scratch.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 10,
+            description:
+              "Layered clothing, distinctive markings or multiple details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 20,
+            description:
+              "Intricate armour, elaborate clothing or complex features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 30,
+            description: "Extensive details or elaborate non-human anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Props & Accessories": {
+        options: [
+          {
+            label: "Simple Prop",
+            amount: 5,
+            description: "Books, bottles, food or small objects.",
+          },
+          {
+            label: "Detailed Prop",
+            amount: 10,
+            description: "Decorative objects or elaborate accessories.",
+          },
+          {
+            label: "Complex Props",
+            amount: 20,
+            description: "Multiple intricate objects or accessories.",
+          },
+        ],
+      },
+      "Miniature Weapons": {
+        options: [
+          {
+            label: "Simple Weapon",
+            amount: 8,
+            description: "A simplified sword, dagger or staff.",
+          },
+          {
+            label: "Detailed Weapon",
+            amount: 15,
+            description: "An ornamental weapon or magical artefact.",
+          },
+          {
+            label: "Complex Weapon",
+            amount: 25,
+            description: "Intricate weapons or elaborate equipment.",
+          },
+        ],
+      },
+      "Pet or Familiar": {
+        options: [
+          {
+            label: "Small & Simple",
+            amount: 10,
+            description: "Small birds, rodents or simplified creatures.",
+          },
+          {
+            label: "Medium",
+            amount: 15,
+            description: "Cats, foxes or similarly sized companions.",
+          },
+          {
+            label: "Large",
+            amount: 25,
+            description: "Larger stylised animals or creatures.",
+          },
+          {
+            label: "Complex Creature",
+            amount: 35,
+            description: "Detailed monsters, dragons or magical creatures.",
+          },
+          {
+            label: "Highly Complex Creature",
+            custom: true,
+            description: "Creatures requiring extensive additional work.",
+          },
+        ],
+      },
+      "Miniature Mount": {
+        options: [
+          {
+            label: "Simple Mount",
+            amount: 20,
+            description: "A simplified animal or creature.",
+          },
+          {
+            label: "Detailed Mount",
+            amount: 35,
+            description: "A mount featuring additional equipment or details.",
+          },
+          {
+            label: "Complex Fantasy Mount",
+            amount: 50,
+            description: "A detailed fantasy creature with elaborate features.",
+          },
+          {
+            label: "Highly Complex Mount",
+            custom: true,
+            description: "Particularly elaborate creatures or compositions.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 5,
+            description: "Small sparks, glowing eyes or magical particles.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 10,
+            description: "Magical auras, smoke or small flames.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 15,
+            description: "Elaborate magical or cartoon effects.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 25,
+            description: "Effects requiring additional lighting and shading.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 5,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 10,
+            description:
+              "An alternative colour scheme for the entire character.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 15,
+            description:
+              "A recolour requiring shading and lighting adjustments.",
+          },
+        ],
+      },
+      "Custom Text": {
+        options: [
+          {
+            label: "Short Text",
+            amount: 3,
+            description: "A name, short word or initials.",
+          },
+          {
+            label: "Phrase",
+            amount: 5,
+            description: "A short sentence or humorous phrase.",
+          },
+          {
+            label: "Decorative Lettering",
+            amount: 8,
+            description: "Custom stylised lettering.",
+          },
+          {
+            label: "Custom Typography",
+            amount: 12,
+            from: true,
+            description: "More elaborate personalised typography.",
+          },
+        ],
+      },
+      "Decorative Outline": {
+        options: [
+          {
+            label: "Standard Outline",
+            amount: 3,
+            description: "A simple white or coloured sticker-style border.",
+          },
+          {
+            label: "Double Outline",
+            amount: 5,
+            description: "A two-colour decorative border.",
+          },
+          {
+            label: "Themed Outline",
+            amount: 8,
+            description:
+              "A decorative border featuring small thematic elements.",
+          },
+        ],
+      },
+    },
+    note: estimateNote,
+  },
+  Emotes: {
+    unit: "emote",
+    finishes: { "Flat Colours": 15, "Cel Shading": 20 },
+    finishDescriptions: {
+      "Flat Colours": "Clean linework with solid colours.",
+      "Cel Shading": "Defined shadows and highlights with a stylised finish.",
+    },
+    defaultFinish: "Cel Shading",
+    // Pack prices for each art finish; a single emote costs the finish price
+    packs: [
+      {
+        label: "Single Emote",
+        size: 1,
+        prices: { "Flat Colours": 15, "Cel Shading": 20 },
+      },
+      {
+        label: "Pack of 3",
+        size: 3,
+        prices: { "Flat Colours": 42, "Cel Shading": 55 },
+      },
+      {
+        label: "Pack of 5",
+        size: 5,
+        prices: { "Flat Colours": 65, "Cel Shading": 85 },
+      },
+      {
+        label: "Pack of 10",
+        size: 10,
+        prices: { "Flat Colours": 125, "Cel Shading": 160 },
+      },
+      {
+        label: "Pack of 15",
+        size: 15,
+        prices: { "Flat Colours": 185, "Cel Shading": 235 },
+      },
+      {
+        label: "Pack of 20",
+        size: 20,
+        prices: { "Flat Colours": 240, "Cel Shading": 310 },
+      },
+      {
+        label: "Pack of 30",
+        size: 30,
+        prices: { "Flat Colours": 350, "Cel Shading": 450 },
+      },
+      // Any number of emotes, priced between the packs above
+      { label: "Emote Pack", chooseQuantity: true },
+    ],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Colour Variation": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 3,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 5,
+            description: "A different colour scheme for the entire emote.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 8,
+            description: "Colour changes requiring shading adjustments.",
+          },
+          {
+            label: "Colour Variation Pack",
+            amount: 12,
+            description: "Three additional standard recolours.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 5,
+            description:
+              "Additional markings, jewellery or distinctive features.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 8,
+            description: "Elaborate hairstyles, headpieces or accessories.",
+          },
+          {
+            label: "Very Complex",
+            amount: 12,
+            description:
+              "Extensive details requiring significant simplification.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Props & Accessories": {
+        options: [
+          {
+            label: "Simple Prop",
+            amount: 3,
+            description: "Hearts, cups, food or small objects.",
+          },
+          {
+            label: "Detailed Prop",
+            amount: 5,
+            description: "Books, weapons or magical objects.",
+          },
+          {
+            label: "Complex Props",
+            amount: 8,
+            description: "Multiple objects or elaborate accessories.",
+          },
+        ],
+      },
+      "Custom Text": {
+        options: [
+          {
+            label: "Short Text",
+            amount: 3,
+            description: "Short words such as GG, HI or RIP.",
+          },
+          {
+            label: "Custom Lettering",
+            amount: 5,
+            description: "Personalised stylised lettering.",
+          },
+          {
+            label: "Decorative Typography",
+            amount: 8,
+            description: "More elaborate lettering integrated into the design.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 3,
+            description: "Small sparks, hearts or glowing elements.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 5,
+            description: "Flames, smoke or magical particles.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 8,
+            description: "Elaborate magical or cartoon effects.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 12,
+            description:
+              "Effects requiring significant additional drawing and shading.",
+          },
+        ],
+      },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity. A final quote will be provided before payment.",
+  },
+  Stickers: {
+    unit: "sticker",
+    finishes: {
+      "Line Art": 15,
+      "Flat Colours": 20,
+      "Cel Shading": 25,
+      "Full Rendering": 35,
+    },
+    finishDescriptions: {
+      "Line Art": "Clean linework without colours or shading.",
+      "Flat Colours": "Clean linework with solid colours.",
+      "Cel Shading": "Defined shadows and highlights with a stylised finish.",
+      "Full Rendering": "Refined shading, lighting, textures and details.",
+    },
+    defaultFinish: "Cel Shading",
+    // These add-ons can only be picked with one of the colour finishes
+    colourFinishes: ["Flat Colours", "Cel Shading", "Full Rendering"],
+    colourOnly: ["Alternative Colour Palette"],
+    packsDescription:
+      "Each sticker can feature a different character, outfit, expression or pose at no additional cost for standard designs.",
+    // Conditions listed under the extras
+    terms: [
+      "Pack discounts apply to base sticker prices only. Additional customisation fees are calculated individually for each sticker.",
+      "All commissions are delivered digitally. Physical printing, materials and shipping are not included. Merchandise and resale rights require a separate licence.",
+      "All requests are reviewed individually, and the final price will be confirmed before payment.",
+    ],
+    // Pack prices for each art finish; a single sticker costs the finish price
+    packs: [
+      {
+        label: "Single Sticker",
+        size: 1,
+        prices: {
+          "Line Art": 15,
+          "Flat Colours": 20,
+          "Cel Shading": 25,
+          "Full Rendering": 35,
+        },
+      },
+      {
+        label: "Pack of 3",
+        size: 3,
+        prices: {
+          "Line Art": 42,
+          "Flat Colours": 55,
+          "Cel Shading": 70,
+          "Full Rendering": 95,
+        },
+      },
+      {
+        label: "Pack of 5",
+        size: 5,
+        prices: {
+          "Line Art": 65,
+          "Flat Colours": 85,
+          "Cel Shading": 110,
+          "Full Rendering": 150,
+        },
+      },
+      {
+        label: "Pack of 10",
+        size: 10,
+        prices: {
+          "Line Art": 125,
+          "Flat Colours": 160,
+          "Cel Shading": 200,
+          "Full Rendering": 280,
+        },
+      },
+      {
+        label: "Pack of 15",
+        size: 15,
+        prices: {
+          "Line Art": 185,
+          "Flat Colours": 235,
+          "Cel Shading": 295,
+          "Full Rendering": 410,
+        },
+      },
+      {
+        label: "Pack of 20",
+        size: 20,
+        prices: {
+          "Line Art": 240,
+          "Flat Colours": 310,
+          "Cel Shading": 385,
+          "Full Rendering": 540,
+        },
+      },
+      {
+        label: "Pack of 30",
+        size: 30,
+        prices: {
+          "Line Art": 350,
+          "Flat Colours": 450,
+          "Cel Shading": 560,
+          "Full Rendering": 780,
+        },
+      },
+      // Any number of stickers, priced between the packs above
+      { label: "Sticker Pack", chooseQuantity: true },
+    ],
+    addOns: {
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 5,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 8,
+            description: "A different colour scheme for the entire sticker.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 12,
+            description:
+              "Colour changes requiring shading and lighting adjustments.",
+          },
+          {
+            label: "Colour Variation Pack",
+            amount: 20,
+            description: "Three additional standard recolours.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 5,
+            description:
+              "Multiple markings, accessories or decorative details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 10,
+            description:
+              "Intricate outfits, armour or elaborate character features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 15,
+            description: "Extensive details or complex non-human anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Props & Accessories": {
+        options: [
+          {
+            label: "Detailed Props",
+            amount: 5,
+            description: "Detailed weapons, books or magical artefacts.",
+          },
+          {
+            label: "Complex Props",
+            amount: 10,
+            description: "Multiple intricate objects or elaborate equipment.",
+          },
+          {
+            label: "Highly Complex Props",
+            amount: 15,
+            description:
+              "Particularly detailed objects requiring additional work.",
+          },
+        ],
+      },
+      "Custom Text": {
+        options: [
+          {
+            label: "Custom Lettering",
+            amount: 5,
+            description: "Personalised stylised lettering.",
+          },
+          {
+            label: "Decorative Typography",
+            amount: 8,
+            description: "Elaborate lettering integrated into the design.",
+          },
+          {
+            label: "Complex Typography",
+            amount: 12,
+            description:
+              "Intricate lettering requiring significant additional work.",
+          },
+        ],
+      },
+      "Print-Ready Sticker": { amount: 5, perUnit: true },
+      "Printable Sticker Sheet": {
+        options: [
+          {
+            label: "Small",
+            amount: 10,
+            description: "Layout featuring up to 5 commissioned stickers.",
+          },
+          {
+            label: "Medium",
+            amount: 15,
+            description: "Layout featuring up to 10 commissioned stickers.",
+          },
+          {
+            label: "Large",
+            amount: 25,
+            description: "Layout featuring up to 20 commissioned stickers.",
+          },
+        ],
+      },
+      "Custom Print Layout": { custom: true },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity.",
+  },
+  "Twitch badges": {
+    unit: "badge",
+    finishes: { "Flat Colours": 10, "Cel Shading": 12 },
+    finishDescriptions: {
+      "Flat Colours": "Clean, simplified design with solid colours.",
+      "Cel Shading": "Defined shadows and highlights for added depth.",
+    },
+    defaultFinish: "Cel Shading",
+    types: [
+      {
+        label: "Colour Variations",
+        description: "One design, different colours.",
+        art: colourVariationsArt,
+      },
+      {
+        label: "Evolution Badges",
+        description: "One design evolving over time.",
+        art: evolutionArt,
+      },
+      {
+        label: "Unique Badges",
+        description: "A different design for each badge.",
+        art: uniqueBadgesArt,
+      },
+    ],
+    packsDescription:
+      "All badge packs include custom designs based on your chosen theme and visual identity.",
+    // Conditions listed under the extras
+    terms: [
+      "Standard colour variations, evolution stages and individual badge designs are included according to the selected pack type. Additional fees apply only to elements requiring work beyond the standard design.",
+      "All badges are delivered digitally in Twitch-compatible PNG formats. Standard content creator usage rights are included, while merchandise and resale rights require a separate licence.",
+      "All requests are reviewed individually, and the final price will be confirmed before payment.",
+    ],
+    // Pack prices for each badge type and art finish
+    packs: [
+      badgePack("Single Badge", 1, [10, 10, 10]),
+      badgePack("Pack of 3", 3, [18, 25, 28]),
+      badgePack("Pack of 6", 6, [30, 45, 55]),
+      badgePack("Pack of 9", 9, [40, 65, 80]),
+      badgePack("Pack of 12", 12, [50, 85, 100]),
+      {
+        label: "Custom Pack",
+        custom: true,
+        description: "For larger collections.",
+      },
+    ],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Complex Badge Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 3,
+            description: "Additional distinctive or decorative details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 5,
+            description: "Intricate shapes or more elaborate designs.",
+          },
+          {
+            label: "Very Complex",
+            amount: 8,
+            description:
+              "Designs requiring extensive refinement and simplification.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Decorative Elements": {
+        options: [
+          {
+            label: "Detailed Decorations",
+            amount: 3,
+            description: "Small ornaments, floral elements or magical symbols.",
+          },
+          {
+            label: "Complex Decorations",
+            amount: 5,
+            description: "Multiple elaborate decorative elements.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Moderate Effects",
+            amount: 3,
+            description: "Magical flames, auras or glowing elements.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 5,
+            description:
+              "More elaborate visual effects requiring additional drawing.",
+          },
+        ],
+      },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity. A final quote will be provided before payment.",
   },
 };
 
@@ -2132,6 +3529,7 @@ function AddOnGroup({
   collapsible = false,
   selectedCount = 0,
   selection,
+  description,
   children,
 }) {
   const heading = (
@@ -2166,6 +3564,7 @@ function AddOnGroup({
             <path d="m7 10 5 5 5-5" />
           </svg>
         </summary>
+        {description && <p className="commission-group-intro">{description}</p>}
         {options}
       </details>
     );
@@ -2174,6 +3573,7 @@ function AddOnGroup({
   return (
     <section className="commission-addon-group">
       <h4 className="commission-addon-group-title">{heading}</h4>
+      {description && <p className="commission-group-intro">{description}</p>}
       {options}
     </section>
   );
@@ -2284,6 +3684,7 @@ function EstimateOption({
   price,
   description,
   detail,
+  art,
   className = "",
   children,
   ...inputProps
@@ -2295,6 +3696,7 @@ function EstimateOption({
   return (
     <li>
       <div className={classes}>
+        {art}
         <label className="commission-option-main" htmlFor={id}>
           <input id={id} {...inputProps} />
           <span className="commission-option-text">
@@ -2305,16 +3707,25 @@ function EstimateOption({
           </span>
         </label>
         {description && <InfoButton description={description} name={label} />}
-        <label className="commission-option-price" htmlFor={id}>
-          {price}
-        </label>
+        {price && (
+          <label className="commission-option-price" htmlFor={id}>
+            {price}
+          </label>
+        )}
       </div>
       {children}
     </li>
   );
 }
 
-function AddOnVariants({ item, options, selected, basePrice, onSelect }) {
+function AddOnVariants({
+  item,
+  options,
+  selected,
+  basePrice,
+  hidePercentAmounts,
+  onSelect,
+}) {
   return (
     <div
       aria-label={`${item} options`}
@@ -2331,7 +3742,11 @@ function AddOnVariants({ item, options, selected, basePrice, onSelect }) {
             label={option.label}
             name={`variant-${item}`}
             onChange={() => onSelect(index)}
-            price={formatOptionPrice(option, basePrice)}
+            price={
+              hidePercentAmounts && option.percent
+                ? `+${option.percent}%`
+                : formatOptionPrice(option, basePrice)
+            }
             type="radio"
           />
         ))}
@@ -2341,19 +3756,26 @@ function AddOnVariants({ item, options, selected, basePrice, onSelect }) {
 }
 
 // Percentage add-ons also show what they come to for the chosen art finish
-function formatAddOnPrice(price, basePrice) {
+function formatAddOnPrice(price, basePrice, hidePercentAmounts) {
   if (price === undefined) return "Price on request";
   if (price === null) return "";
   if (price === 0) return "Included";
-  const value = price.percent
-    ? `+${price.percent}% (${formatShortEuros(getPercentAmount(price, basePrice))})`
-    : `+€${price.amount ?? price}`;
+  if (price.custom) return "Custom Quote";
+  let value = `+€${price.amount ?? price}`;
+  if (price.percent) {
+    value = `+${price.percent}%`;
+    if (!hidePercentAmounts) {
+      value += ` (${formatShortEuros(getPercentAmount(price, basePrice))})`;
+    }
+  }
   return price.from ? `From ${value}` : value;
 }
 
 function formatOptionPrice(option, basePrice) {
   if (option.custom) return "Custom Quote";
-  if (!option.percent) return `+€${option.amount}`;
+  if (!option.percent) {
+    return option.from ? `From +€${option.amount}` : `+€${option.amount}`;
+  }
   return `+${option.percent}% (${formatEuros(getPercentAmount(option, basePrice))})`;
 }
 
@@ -2365,6 +3787,47 @@ const formatEuros = (amount) => `€${amount.toFixed(2)}`;
 // Leaves the cents off whole amounts
 const formatShortEuros = (amount) =>
   Number.isInteger(amount) ? `€${amount}` : formatEuros(amount);
+
+const maxPackSize = 100;
+
+// Prices any number of items along the fixed packs, so that each extra one
+// lowers the price of one. Past the largest pack, its price per emote applies.
+function getQuantityPrice(packs, finish, count) {
+  const fixed = packs.filter((pack) => pack.size);
+  const lower = fixed.findLast((pack) => pack.size <= count);
+  const upper = fixed.find((pack) => pack.size > count);
+  if (!upper) return (lower.prices[finish] / lower.size) * count;
+  const share = (count - lower.size) / (upper.size - lower.size);
+  const price =
+    lower.prices[finish] +
+    share * (upper.prices[finish] - lower.prices[finish]);
+  return Math.round(price * 100) / 100;
+}
+
+function getPackDetail(price, size, singlePrice) {
+  const each = price / size;
+  const saving = Math.round((1 - each / singlePrice) * 100);
+  return `${formatEuros(each)} each${saving ? ` · save ${saving}%` : ""}`;
+}
+
+function PackQuantity({ unit, value, onChange, onBlur }) {
+  return (
+    <li className="commission-pack-quantity">
+      <label className="commission-quantity">
+        <span className="commission-variants-title">Number of {unit}s</span>
+        <input
+          inputMode="numeric"
+          max={maxPackSize}
+          min="1"
+          onBlur={onBlur}
+          onChange={(event) => onChange(event.target.value)}
+          type="number"
+          value={value}
+        />
+      </label>
+    </li>
+  );
+}
 
 function CommissionEstimate({ name, groups, estimate }) {
   const [finish, setFinish] = useState(estimate.defaultFinish);
@@ -2379,12 +3842,33 @@ function CommissionEstimate({ name, groups, estimate }) {
   const [extras, setExtras] = useState([]);
   // Index of the option picked for each add-on that has several
   const [variants, setVariants] = useState({});
+  const [packIndex, setPackIndex] = useState(0);
+  const [type, setType] = useState(estimate.types?.[0].label);
+  const [quantity, setQuantity] = useState("2");
   const [breakdownOpened, setBreakdownOpened] = useState(false);
   const breakdownId = useId();
 
   const basePrice = estimate.finishes[finish];
+  const pack = estimate.packs?.[packIndex];
+  const packCount = Math.min(
+    maxPackSize,
+    Math.max(1, Math.floor(Number(quantity)) || 1),
+  );
+  const getPackPrice = (option) => {
+    if (option.custom) return 0;
+    if (option.chooseQuantity) {
+      return getQuantityPrice(estimate.packs, finish, packCount);
+    }
+    // Some packs are priced differently for each type of order
+    return (option.typePrices?.[type] ?? option.prices)[finish];
+  };
+  // What is paid before any add-on: the chosen pack, or else the art finish
+  const startingPrice = pack ? getPackPrice(pack) : basePrice;
+  // How many designs the order holds, for add-ons priced for each of them
+  const unitCount = pack ? (pack.size ?? packCount) : 1;
   const getPriceAmount = (price) => {
     if (!price || price.custom) return 0;
+    if (price.perUnit) return price.amount * unitCount;
     if (price.percent) return getPercentAmount(price, basePrice);
     return price.amount ?? price;
   };
@@ -2399,19 +3883,33 @@ function CommissionEstimate({ name, groups, estimate }) {
   // Add-ons with options show their lowest price until ticked
   const getPriceLabel = (item) => {
     const price = estimate.addOns[item];
-    if (!price?.options) return formatAddOnPrice(price, basePrice);
+    if (price?.perUnit) {
+      return extras.includes(item)
+        ? `+${formatEuros(getAmount(item))}`
+        : `+€${price.amount} per ${estimate.unit}`;
+    }
+    if (!price?.options) {
+      return formatAddOnPrice(price, basePrice, estimate.hidePercentAmounts);
+    }
     if (extras.includes(item)) {
-      return getPrice(item).custom
-        ? "Custom Quote"
-        : `+${formatEuros(getAmount(item))}`;
+      const { custom, from } = getPrice(item);
+      if (custom) return "Custom Quote";
+      return `${from ? "From " : ""}+${formatEuros(getAmount(item))}`;
     }
     const priced = price.options.filter((option) => !option.custom);
     return `From +${formatEuros(Math.min(...priced.map(getPriceAmount)))}`;
   };
+  const isUnavailable = (item) =>
+    Boolean(estimate.colourOnly?.includes(item)) &&
+    !estimate.colourFinishes.includes(finish);
+  const isPicked = (item) => extras.includes(item) && !isUnavailable(item);
   const sumAmounts = (items) =>
     items.reduce((sum, item) => sum + getAmount(item), 0);
   const { [backgroundAddOnGroup.title]: background, ...otherChoices } = choices;
-  const addOnItems = [...Object.values(otherChoices), ...extras];
+  const addOnItems = [
+    ...Object.values(otherChoices),
+    ...extras.filter(isPicked),
+  ];
   const backgroundPrice = getAmount(background);
   const addOnsPrice = sumAmounts(addOnItems);
   const hasUnpriced = [background, ...addOnItems].some(
@@ -2419,11 +3917,21 @@ function CommissionEstimate({ name, groups, estimate }) {
       item && (estimate.addOns[item] === undefined || getPrice(item)?.custom),
   );
 
+  function getLineValue(item) {
+    if (estimate.addOns[item] === undefined || getPrice(item)?.custom) {
+      return "On request";
+    }
+    return formatEuros(getAmount(item));
+  }
+
   function resetOptions() {
     setFinish(estimate.defaultFinish);
     setChoices(initialChoices());
     setExtras([]);
     setVariants({});
+    setPackIndex(0);
+    setType(estimate.types?.[0].label);
+    setQuantity("2");
   }
 
   function toggleExtra(item) {
@@ -2459,6 +3967,7 @@ function CommissionEstimate({ name, groups, estimate }) {
             <EstimateOption
               checked={finish === item}
               className="commission-option--finish"
+              detail={estimate.finishDescriptions?.[item]}
               key={item}
               label={item}
               name="art-finish"
@@ -2468,6 +3977,73 @@ function CommissionEstimate({ name, groups, estimate }) {
             />
           ))}
         </AddOnGroup>
+
+        {estimate.types && (
+          <AddOnGroup
+            icon={layersAddOnIcon}
+            listClassName="commission-options commission-finish-options commission-badge-types"
+            title="Badge Type"
+          >
+            {estimate.types.map((option) => (
+              <EstimateOption
+                art={option.art}
+                checked={type === option.label}
+                className="commission-option--finish"
+                detail={option.description}
+                key={option.label}
+                label={option.label}
+                name="badge-type"
+                onChange={() => setType(option.label)}
+                type="radio"
+              />
+            ))}
+          </AddOnGroup>
+        )}
+
+        {estimate.packs && (
+          <AddOnGroup
+            icon={packAddOnIcon}
+            listClassName="commission-options commission-finish-options"
+            description={estimate.packsDescription}
+            title={`${estimate.unit[0].toUpperCase()}${estimate.unit.slice(1)} Packs`}
+          >
+            {estimate.packs.map((option, index) => {
+              const price = getPackPrice(option);
+
+              return (
+                <EstimateOption
+                  checked={packIndex === index}
+                  className="commission-option--finish"
+                  detail={
+                    option.custom
+                      ? option.description
+                      : getPackDetail(
+                          price,
+                          option.size ?? packCount,
+                          basePrice,
+                        )
+                  }
+                  key={option.label}
+                  label={option.label}
+                  name="pack"
+                  onChange={() => setPackIndex(index)}
+                  price={
+                    option.custom ? "Custom Quote" : formatShortEuros(price)
+                  }
+                  type="radio"
+                />
+              );
+            })}
+            {pack.chooseQuantity && (
+              <PackQuantity
+                onBlur={() => setQuantity(String(packCount))}
+                onChange={setQuantity}
+                unit={estimate.unit}
+                value={quantity}
+              />
+            )}
+          </AddOnGroup>
+        )}
 
         <div className="commission-extras-heading">
           <h3 className="commission-modal-label">Optional extras</h3>
@@ -2481,13 +4057,12 @@ function CommissionEstimate({ name, groups, estimate }) {
           return (
             <AddOnGroup
               collapsible
+              description={group.description}
               icon={group.icon}
               key={group.title}
               listClassName="commission-options"
               selectedCount={
-                group.single
-                  ? 0
-                  : group.items.filter((item) => extras.includes(item)).length
+                group.single ? 0 : group.items.filter(isPicked).length
               }
               selection={group.single ? choices[group.title] : undefined}
               title={group.title}
@@ -2496,25 +4071,30 @@ function CommissionEstimate({ name, groups, estimate }) {
                 const options = estimate.addOns[item]?.options;
                 const checked = group.single
                   ? choices[group.title] === item
-                  : extras.includes(item);
+                  : isPicked(item);
+                const unavailable = isUnavailable(item);
 
                 return (
                   <EstimateOption
                     checked={checked}
                     className={!group.single ? "commission-option--check" : ""}
                     description={getAddOnDescription(name, item)}
+                    disabled={unavailable}
                     key={item}
                     label={item}
                     name={group.title}
                     onChange={() =>
                       group.single ? choose(item) : toggleExtra(item)
                     }
-                    price={getPriceLabel(item)}
+                    price={
+                      unavailable ? "Colour finishes only" : getPriceLabel(item)
+                    }
                     type={group.single ? "radio" : "checkbox"}
                   >
                     {options && checked && (
                       <AddOnVariants
                         basePrice={basePrice}
+                        hidePercentAmounts={estimate.hidePercentAmounts}
                         item={item}
                         onSelect={(index) =>
                           setVariants((current) => ({
@@ -2532,6 +4112,14 @@ function CommissionEstimate({ name, groups, estimate }) {
             </AddOnGroup>
           );
         })}
+
+        {estimate.terms && (
+          <div className="commission-terms">
+            {estimate.terms.map((term) => (
+              <p key={term}>{term}</p>
+            ))}
+          </div>
+        )}
       </CommissionLayout>
 
       <footer className="commission-estimate-bar">
@@ -2543,7 +4131,9 @@ function CommissionEstimate({ name, groups, estimate }) {
               aria-live="polite"
               className="commission-estimate-amount"
             >
-              {formatEuros(basePrice + backgroundPrice + addOnsPrice)}
+              {pack?.custom
+                ? "Custom Quote"
+                : formatEuros(startingPrice + backgroundPrice + addOnsPrice)}
             </p>
           </div>
           <button
@@ -2571,13 +4161,24 @@ function CommissionEstimate({ name, groups, estimate }) {
         >
           <dl className="commission-estimate-lines">
             <div>
-              <dt>{finish}</dt>
-              <dd>{formatEuros(basePrice)}</dd>
+              <dt>
+                {pack && `${pack.label} · `}
+                {pack?.chooseQuantity && `${packCount} ${estimate.unit}s · `}
+                {type && `${type} · `}
+                {finish}
+              </dt>
+              <dd>
+                {pack?.custom ? "On request" : formatEuros(startingPrice)}
+              </dd>
             </div>
             {background && (
               <div>
                 <dt>{background}</dt>
-                <dd>{formatEuros(backgroundPrice)}</dd>
+                <dd>
+                  {getPrice(background)?.custom
+                    ? "On request"
+                    : formatEuros(backgroundPrice)}
+                </dd>
               </div>
             )}
             {addOnItems.map((item) => (
@@ -2586,12 +4187,10 @@ function CommissionEstimate({ name, groups, estimate }) {
                   {item}
                   {estimate.addOns[item]?.options &&
                     ` · ${getPrice(item).label}`}
+                  {estimate.addOns[item]?.perUnit &&
+                    ` · ${unitCount} × €${estimate.addOns[item].amount}`}
                 </dt>
-                <dd>
-                  {estimate.addOns[item] === undefined || getPrice(item)?.custom
-                    ? "On request"
-                    : formatEuros(getAmount(item))}
-                </dd>
+                <dd>{getLineValue(item)}</dd>
               </div>
             ))}
           </dl>
@@ -2654,29 +4253,6 @@ function CommissionPrice({ price }) {
         Price
       </h3>
       <p className="commission-price-summary">{price.summary}</p>
-      {price.tables?.map((table) => (
-        <table className="commission-price-table" key={table.columns.join()}>
-          <thead>
-            <tr>
-              {table.columns.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map(([label, ...amounts]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {amounts.map((amount, index) => (
-                  <td key={table.columns[index + 1]}>{amount}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ))}
     </>
   );
 }
