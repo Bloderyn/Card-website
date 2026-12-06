@@ -208,11 +208,15 @@ const commissionIncludes = {
     "High-resolution digital artwork",
   ],
   "Full illustration": [
-    "One character",
-    "Custom composition and pose",
-    "Basic background scenery",
-    "Atmospheric lighting and visual storytelling",
+    "One main character",
+    "Custom composition, pose and facial expression",
+    "Simple illustrated environment",
+    "Cohesive lighting and atmosphere",
+    "Standard character details and accessories",
+    "Selected art finish",
+    "Two minor revisions during the sketch phase",
     "High-resolution digital artwork",
+    "Personal usage rights",
   ],
   Emotes: [
     "One custom emote per unit",
@@ -260,23 +264,39 @@ const commissionIncludes = {
     "High-resolution digital artwork",
   ],
   PNGTuber: [
-    "One custom character avatar",
-    "Idle and speaking states",
-    "Open and closed eye variations",
-    "Separate transparent PNG files",
+    "One custom PNGTuber character",
+    "Selected character format and art finish",
+    "Custom character appearance, outfit and pose",
+    "One standard facial expression",
+    "Four reactive states: idle, speaking, blinking, and speaking & blinking",
+    "Transparent background",
+    "Separate high-resolution PNG files",
+    "Standard content creator usage rights",
   ],
   "Reference sheet": [
-    "One character",
-    "Front view",
-    "Character colour palette",
-    "Key design details",
-    "Organised reference sheet layout",
+    "One existing character",
+    "One full-body front view",
+    "Selected art finish",
+    "Accurate character features and proportions",
+    "Standard clothing and accessories",
+    "Colour palette for coloured finishes",
+    "Character name and basic identification labels",
+    "Clean reference sheet layout",
+    "Two minor revisions during the sketch phase",
+    "High-resolution digital artwork",
+    "Personal usage rights",
   ],
   "Outfit design": [
-    "One custom outfit concept",
-    "Front view",
-    "Custom colour palette",
-    "Clothing and accessory details",
+    "One original outfit concept for an existing character",
+    "One full-body front view",
+    "Custom clothing design based on your character's personality and aesthetic",
+    "Standard accessories and clothing details",
+    "Selected art finish",
+    "Custom colour palette for coloured finishes",
+    "Simple presentation layout",
+    "Two design revisions during the sketch phase",
+    "High-resolution digital artwork",
+    "Personal usage rights",
   ],
 };
 
@@ -502,53 +522,128 @@ const commissionAddOns = {
   ],
   "Full illustration": [
     {
-      name: "Additional Character",
-      description: "Include another character in the scene.",
+      name: "Simple Scene",
+      description:
+        "A simplified but recognisable environment with a cohesive atmosphere.",
     },
     {
-      name: "Complex Environment",
+      name: "Moderately Detailed Scene",
       description:
-        "An intricate environment featuring architecture, landscapes, or detailed interiors.",
+        "An environment featuring several distinct elements and additional depth.",
+    },
+    {
+      name: "Detailed Scene",
+      description:
+        "A developed environment with detailed scenery and perspective.",
+    },
+    {
+      name: "Highly Detailed Scene",
+      description: "Elaborate architecture, interiors or natural environments.",
+    },
+    {
+      name: "Very Complex Scene",
+      description:
+        "Extensive environmental details, intricate structures or multiple depth layers.",
+    },
+    {
+      name: "Exceptional Scene",
+      description:
+        "Large-scale environments or exceptionally intricate compositions.",
+    },
+    {
+      name: "Complex Perspective",
+      description:
+        "Additional fees for compositions requiring advanced perspective or challenging viewing angles. Conventional angles are included.",
+    },
+    {
+      name: "Dynamic Action & Interaction",
+      description:
+        "Additional fees for elaborate action sequences or complex physical interactions between characters and their surroundings. Natural poses and ordinary interactions are included.",
+    },
+    {
+      name: "Additional Headshot Characters",
+      description:
+        "Include additional characters framed as headshots within the same scene. Each one is priced at 90% of the Headshot rate for your art finish.",
+    },
+    {
+      name: "Additional Half-body Characters",
+      description:
+        "Include additional half-body characters within the same scene. Each one is priced at 90% of the Half-body rate for your art finish.",
+    },
+    {
+      name: "Additional Full-body Characters",
+      description:
+        "Include additional full-body characters within the same scene. Each one is priced at 90% of the Full-body rate for your art finish.",
+    },
+    {
+      name: "Background Characters & Crowds",
+      description:
+        "Include simplified secondary figures to bring your environment to life. Indistinct background silhouettes are included. For detailed main characters, choose additional characters instead.",
     },
     {
       name: "Complex Character Design",
       description:
-        "Particularly detailed character features, outfits, or armour.",
+        "Additional fees for particularly elaborate character designs requiring significant additional drawing time. Ordinary clothing, hairstyles and fantasy features are included.",
     },
     {
-      name: "Dynamic Action Scene",
-      description: "Elaborate action poses, interactions, or combat sequences.",
+      name: "Wings & Additional Appendages",
+      description:
+        "Include elaborate wings or additional anatomical features requiring substantial drawing work. Simple horns, tails, ears and minor appendages are included. Not combined with Complex Character Design when the wings are the only reason for the complexity.",
+    },
+    {
+      name: "Detailed Accessories",
+      description:
+        "Include elaborate character accessories that require additional illustration work. Ordinary jewellery and clothing accessories are included.",
+    },
+    {
+      name: "Weapons & Props",
+      description:
+        "Include weapons, magical artefacts or significant objects within your illustration. Small objects and ordinary environmental accessories are included.",
+    },
+    {
+      name: "Pet or Familiar",
+      description:
+        "Include an animal companion or magical familiar within the illustrated scene.",
+    },
+    {
+      name: "Mounts & Large Creatures",
+      description:
+        "Include a rideable creature or large animal interacting with your character.",
     },
     {
       name: "Advanced Lighting",
       description:
-        "Complex lighting involving multiple light sources or dramatic effects.",
+        "Enhance your illustration with particularly elaborate lighting arrangements. Cohesive lighting appropriate to the scene and your art finish is included.",
     },
     {
-      name: "Advanced Magic & Special Effects",
+      name: "Magic & Special Effects",
       description:
-        "Elaborate spells, magical transformations, or environmental effects.",
+        "Enhance your scene with additional magical or supernatural effects. Small sparks, glowing eyes and minor particles are included.",
     },
     {
-      name: "Pets & Creatures",
+      name: "Weather & Atmospheric Effects",
       description:
-        "Include animals, familiars, monsters, or fantastical creatures.",
-    },
-    {
-      name: "Alternative Scene",
-      description: "An additional composition or scene variation.",
+        "Include elaborate environmental effects that contribute to the atmosphere of your scene. Ordinary haze or simple fog is included.",
     },
     {
       name: "Decorative Frame",
-      description: "A custom ornamental frame surrounding the artwork.",
+      description:
+        "Surround your illustration with a custom decorative or ornamental frame.",
     },
     {
-      name: "Custom Typography",
-      description: "Character names, titles, quotes, or decorative lettering.",
+      name: "Alternative Colour Palette",
+      description:
+        "Receive an additional version of your illustration featuring a different colour scheme while retaining the original composition.",
     },
     {
-      name: "Additional Format",
-      description: "An adapted composition for another screen or print format.",
+      name: "Alternative Lighting & Atmosphere",
+      description:
+        "Receive an additional version of your illustration featuring a different atmosphere or lighting arrangement.",
+    },
+    {
+      name: "Alternative Composition",
+      description:
+        "Receive an alternative interpretation of the original scene with substantial changes to the composition.",
     },
   ],
   Avatar: [
@@ -822,178 +917,309 @@ const commissionAddOns = {
   ],
   PNGTuber: [
     {
-      name: "Additional Expression",
+      name: "Additional Expression Set",
       description:
-        "An extra expression with its corresponding reactive states.",
+        "Receive additional facial expression sets for your PNGTuber, including the corresponding reactive states.",
     },
     {
-      name: "Additional Mouth State",
-      description: "An extra mouth variation for compatible software.",
+      name: "Expression Pack",
+      description:
+        "Save on several standard expression sets, each with all four reactive states.",
+    },
+    {
+      name: "Additional Mouth & Eye States",
+      description:
+        "Add extra facial states beyond the four standard reactive images, for compatible PNGTuber software. Best for software that accepts additional states.",
+    },
+    {
+      name: "Special Reaction",
+      description:
+        "Receive additional reaction artwork for use during streams or videos. A one-off reaction, such as surprise or embarrassment, doesn't need four reactive states.",
     },
     {
       name: "Alternative Pose",
-      description: "An additional body pose with matching reactive states.",
+      description:
+        "Receive an additional four-state version of your PNGTuber featuring a different pose.",
     },
     {
       name: "Alternative Outfit",
-      description: "An additional outfit with matching reactive states.",
+      description:
+        "Receive an additional version of your PNGTuber featuring different clothing, including all four standard reactive states.",
     },
     {
       name: "Alternative Hairstyle",
-      description: "An additional hairstyle variation.",
-    },
-    {
-      name: "Toggleable Accessories",
       description:
-        "A separate accessory asset for compatible PNGTuber software.",
-    },
-    {
-      name: "Toggleable Props",
-      description:
-        "A separate prop that can be displayed or hidden in compatible software.",
-    },
-    {
-      name: "Pet or Familiar",
-      description: "An additional companion asset.",
-    },
-    {
-      name: "Complex Character Design",
-      description: "Intricate clothing, anatomy, or character features.",
-    },
-    {
-      name: "Magic & Special Effects",
-      description: "Separate magical or decorative visual assets.",
+        "Receive an additional four-state version of your PNGTuber featuring a different hairstyle.",
     },
     {
       name: "Alternative Colour Palette",
-      description: "An additional colour variation of the model.",
+      description:
+        "Receive an additional version of your PNGTuber featuring an alternative colour scheme across all four standard states.",
+    },
+    {
+      name: "Complex Character Design",
+      description:
+        "Additional fees for particularly elaborate character designs requiring more drawing time. Standard designs and ordinary fantasy features are included.",
+    },
+    {
+      name: "Accessories & Props",
+      description:
+        "Receive separate transparent PNG assets designed to complement your PNGTuber.",
+    },
+    {
+      name: "Optional Clothing Assets",
+      description:
+        "Receive separate clothing assets aligned with your existing PNGTuber model.",
+    },
+    {
+      name: "Pet or Familiar",
+      description:
+        "Include a separate animal companion or magical familiar designed to accompany your PNGTuber.",
+    },
+    {
+      name: "Mascot",
+      description:
+        "Receive a separate mascot designed to complement your PNGTuber's visual identity.",
+    },
+    {
+      name: "Companion Reactive States",
+      description:
+        "Add reactive facial states to a commissioned companion or mascot. Choose a companion first, as its price is added before these extras.",
+    },
+    {
+      name: "Magic & Special Effects",
+      description:
+        "Enhance your PNGTuber with additional magical or decorative visual effects. Small highlights and simple decorative details are included.",
+    },
+    {
+      name: "Separate Effect Assets",
+      description:
+        "Receive independent transparent PNG effects for use with compatible software.",
     },
   ],
   "Reference sheet": [
     {
       name: "Back View",
-      description: "An additional full-body view from behind.",
+      description: "A full-body view showing the character from behind.",
     },
-    {
-      name: "Side View",
-      description: "An additional full-body side view.",
-    },
+    { name: "Side View", description: "A full-body profile view." },
     {
       name: "Three-Quarter View",
-      description: "An additional three-quarter character view.",
+      description: "An additional angled view of the character.",
     },
     {
-      name: "Expression Sheet",
-      description: "A selection of additional facial expressions.",
+      name: "Complete Turnaround",
+      description:
+        "Front, back, side and three-quarter views. No need to add those views individually.",
+    },
+    {
+      name: "Additional Custom View",
+      description: "An additional angle or specialised reference view.",
+    },
+    {
+      name: "Complex Character Design",
+      description:
+        "Additional fees for character designs requiring significantly more detail than a standard reference sheet. Ordinary clothing, hairstyles and fantasy features are included.",
+    },
+    {
+      name: "Original Character Design",
+      description:
+        "Develop a new character design or refine an existing concept before creating the reference sheet. A character with clear visual references is included.",
+    },
+    {
+      name: "Facial Expression Studies",
+      description:
+        "Receive additional head studies showcasing your character's facial expressions.",
+    },
+    {
+      name: "Head Views",
+      description:
+        "Receive additional head studies showing your character's facial structure from different angles.",
+    },
+    {
+      name: "Detailed Character Portrait",
+      description:
+        "Include a polished portrait of your character alongside the main reference views.",
     },
     {
       name: "Alternative Outfit",
-      description: "An additional outfit displayed on the reference sheet.",
+      description:
+        "Receive an additional full-body front view of your character wearing a different existing outfit.",
     },
     {
       name: "Alternative Hairstyle",
-      description: "Additional hairstyle references.",
-    },
-    {
-      name: "Detail Close-ups",
-      description: "Close-up illustrations of specific character features.",
-    },
-    {
-      name: "Weapons & Equipment Sheet",
       description:
-        "Additional references for weapons, equipment, or belongings.",
-    },
-    {
-      name: "Accessory Sheet",
-      description:
-        "Detailed references for jewellery and personal accessories.",
-    },
-    {
-      name: "Anatomical Details",
-      description:
-        "Additional references for scars, markings, tattoos, or unusual anatomy.",
-    },
-    {
-      name: "Alternative Form",
-      description: "An additional transformation or alternate character form.",
-    },
-    {
-      name: "Pet or Familiar Reference",
-      description: "An additional reference for the character's companion.",
+        "Receive an additional head study showcasing your character with a different hairstyle.",
     },
     {
       name: "Alternative Colour Palette",
-      description: "An additional colour scheme for the character.",
+      description:
+        "Receive additional versions of your character featuring different colour schemes. Available for colour finishes only.",
     },
     {
-      name: "Character Design from Scratch",
+      name: "Alternative Character Form",
       description:
-        "Original character development based on written descriptions and inspiration.",
+        "Receive an additional full-body reference of your character in an alternative form or transformation.",
+    },
+    {
+      name: "Body Reference",
+      description:
+        "Receive an additional simplified body reference showcasing your character's anatomy, proportions and physical characteristics, including markings usually hidden by clothing.",
+    },
+    {
+      name: "Anatomical Detail Close-ups",
+      description:
+        "Receive enlarged reference drawings of your character's distinctive physical features, such as eyes, ears, horns, fangs, claws, hands, wings or tails.",
+    },
+    {
+      name: "Markings & Tattoos",
+      description:
+        "Receive separate reference drawings documenting your character's existing markings, tattoos or scars.",
+    },
+    {
+      name: "Clothing Layer Breakdown",
+      description:
+        "Receive separate reference illustrations showing the different layers of your character's existing outfit.",
+    },
+    {
+      name: "Accessory Close-ups",
+      description:
+        "Receive enlarged reference illustrations of your character's existing accessories.",
+    },
+    {
+      name: "Weapon & Equipment Reference",
+      description:
+        "Receive a standalone reference illustration of your character's existing weapon or equipment.",
+    },
+    {
+      name: "Pet or Familiar Reference",
+      description:
+        "Include a standalone reference illustration of your character's existing animal companion or familiar.",
     },
     {
       name: "Custom Sheet Layout",
-      description: "A personalised decorative reference sheet layout.",
+      description:
+        "Personalise the visual presentation of your character reference sheet. A clean, organised layout is included.",
+    },
+    {
+      name: "Reference Annotations",
+      description:
+        "Receive additional written annotations highlighting important character features. A character name and simple labels are included.",
+    },
+    {
+      name: "Additional Reference Page",
+      description:
+        "Receive an additional reference page featuring previously commissioned illustrations and details.",
     },
   ],
   "Outfit design": [
-    {
-      name: "Additional Outfit Concept",
-      description: "An entirely new outfit concept for the same character.",
-    },
     {
       name: "Back View",
       description: "An additional view showing the back of the outfit.",
     },
     {
       name: "Side View",
-      description: "An additional side view of the outfit.",
+      description:
+        "An additional profile view showing the outfit's silhouette.",
+    },
+    {
+      name: "Three-Quarter View",
+      description: "An additional angled view of the outfit.",
+    },
+    {
+      name: "Complete Turnaround",
+      description:
+        "Back, side and three-quarter views in addition to the front view. No need to add those views individually.",
+    },
+    {
+      name: "Additional Outfit Concept",
+      description:
+        "Receive an additional original outfit concept designed for the same character. Minor adjustments made during the included revisions are not charged as new concepts.",
     },
     {
       name: "Alternative Colour Palette",
-      description: "An additional colour variation of the outfit.",
-    },
-    {
-      name: "Complex Armour Design",
-      description: "Particularly intricate armour or protective equipment.",
-    },
-    {
-      name: "Detailed Accessories",
       description:
-        "Custom jewellery, headpieces, belts, or decorative accessories.",
+        "Receive additional versions of your commissioned outfit featuring different colour schemes. Available for colour finishes only.",
+    },
+    {
+      name: "Seasonal Outfit Variation",
+      description:
+        "Receive a variation of your outfit adapted to a different season or climate.",
+    },
+    {
+      name: "Alternative Clothing Pieces",
+      description:
+        "Receive alternative versions of individual clothing pieces without redesigning the entire outfit.",
+    },
+    {
+      name: "Outfit Complexity",
+      description:
+        "Additional fees for outfit designs requiring significantly more research, detail and construction work. Simple clothing, ordinary accessories and standard materials are included.",
+    },
+    {
+      name: "Jewellery Design",
+      description:
+        "Receive a separate jewellery design tailored to your character's outfit.",
+    },
+    {
+      name: "Headpiece Design",
+      description:
+        "Receive an original headpiece designed to complement your outfit.",
+    },
+    {
+      name: "Footwear Design",
+      description:
+        "Receive a standalone footwear concept matching your character's outfit.",
     },
     {
       name: "Weapon Design",
-      description: "A custom weapon designed to complement the outfit.",
+      description:
+        "Receive an original weapon concept designed to complement your character's aesthetic.",
+    },
+    {
+      name: "Bag & Equipment Design",
+      description:
+        "Receive a separate design for your character's bag, equipment or personal belongings.",
+    },
+    {
+      name: "Hairstyle Design",
+      description:
+        "Receive an original hairstyle concept designed to complement the commissioned outfit.",
     },
     {
       name: "Clothing Layer Breakdown",
       description:
-        "Separate illustrations showing the outfit's individual layers.",
+        "Receive separate illustrations showing how the different layers of your outfit are constructed and worn.",
     },
     {
       name: "Material & Fabric Details",
-      description: "Close-up references for fabrics, textures, and materials.",
+      description:
+        "Receive additional illustrated close-ups showcasing the materials and fabrics used in your outfit.",
     },
     {
       name: "Pattern & Embroidery Design",
-      description: "Custom decorative patterns, embroidery, or symbols.",
-    },
-    {
-      name: "Seasonal Outfit Variation",
-      description: "An adapted version of the outfit for another season.",
-    },
-    {
-      name: "Hairstyle Design",
-      description: "A custom hairstyle designed to complement the outfit.",
-    },
-    {
-      name: "Footwear Design",
-      description: "A detailed standalone footwear design.",
-    },
-    {
-      name: "Outfit Reference Sheet",
       description:
-        "An organised reference sheet featuring the outfit and its details.",
+        "Receive an original decorative pattern, embroidery design or ornamental motif.",
+    },
+    {
+      name: "Armour Detail Close-ups",
+      description:
+        "Receive additional close-up illustrations of specific armour components.",
+    },
+    {
+      name: "Accessory Close-ups",
+      description:
+        "Receive additional close-up illustrations of accessories already featured in your commissioned outfit. To invent a new accessory, choose its design instead.",
+    },
+    {
+      name: "Presentation Layout",
+      description:
+        "Receive your commissioned artwork in a personalised presentation layout. A simple, clean layout is included.",
+    },
+    {
+      name: "Design Annotations",
+      description:
+        "Receive additional written annotations explaining specific outfit details. Simple names and labels are included.",
     },
   ],
 };
@@ -1145,64 +1371,75 @@ const commissionAddOnGroups = {
   ],
   "Full illustration": [
     {
-      title: "Environment & Background",
+      title: "Scene Complexity",
       icon: backgroundAddOnGroup.icon,
+      // Only one level can be chosen at a time
+      single: true,
+      description:
+        "Choose the level of environmental detail and complexity for your illustration. A simple illustrated environment is included.",
       items: [
-        "Detailed Scenery",
-        "Complex Architecture",
-        "Complex Interior",
-        "Detailed Landscape",
+        "Simple Scene",
+        "Moderately Detailed Scene",
+        "Detailed Scene",
+        "Highly Detailed Scene",
+        "Very Complex Scene",
+        "Exceptional Scene",
       ],
     },
     {
-      title: "Character Add-ons",
-      icon: peopleAddOnIcon,
-      items: [
-        "Additional Character",
-        "Complex Character Design",
-        "Complex Outfit & Armour",
-        "Character Interactions",
-      ],
-    },
-    {
-      title: "Composition & Storytelling",
+      title: "Composition & Perspective",
       icon: "M3 10h18v10H3zM3 10l1-5 17 1v4M9 5l3 5M15 6l3 4",
+      description:
+        "Your initial framing, pose and standard composition are included. Extra fees only apply to particular technical difficulties.",
+      items: ["Complex Perspective", "Dynamic Action & Interaction"],
+    },
+    {
+      title: "Characters",
+      icon: peopleAddOnIcon,
+      description:
+        "Additional characters are priced from the Character Art rates for their framing, so you never pay twice for the scene, perspective or composition.",
       items: [
-        "Dynamic Action Scene",
-        "Combat Scene",
-        "Complex Composition",
-        "Alternative Scene",
+        "Additional Headshot Characters",
+        "Additional Half-body Characters",
+        "Additional Full-body Characters",
+        "Background Characters & Crowds",
+        "Complex Character Design",
+        "Wings & Additional Appendages",
       ],
     },
     {
-      title: "Props & Creatures",
+      title: "Props, Creatures & Companions",
       icon: propsAddOnIcon,
+      description:
+        "Objects already part of the scene's complexity are not charged separately.",
       items: [
-        "Detailed Weapons & Props",
-        "Pets & Familiars",
-        "Mounts",
-        "Monsters & Creatures",
+        "Detailed Accessories",
+        "Weapons & Props",
+        "Pet or Familiar",
+        "Mounts & Large Creatures",
       ],
     },
     {
-      title: "Visual Enhancements",
+      title: "Lighting & Visual Enhancements",
       icon: visualAddOnGroup.icon,
+      description:
+        "General lighting is already included, especially with Full Rendering. Extras are for effects that are genuinely harder to achieve.",
       items: [
         "Advanced Lighting",
-        "Advanced Magic & Special Effects",
-        "Environmental Effects",
+        "Magic & Special Effects",
+        "Weather & Atmospheric Effects",
         "Decorative Frame",
-        "Custom Typography",
       ],
     },
     {
-      title: "Additional Formats",
-      icon: "M3 20h18l-6-9-4 6-2-3zM8 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+      title: "Alternative Scene Versions",
+      icon: variationAddOnIcon,
+      description:
+        "Percentages are calculated from the price of your art finish, without the other variations you have ordered.",
       items: [
-        "Desktop Wallpaper",
-        "Mobile Wallpaper",
-        "Print-Ready Version",
-        "Alternative Aspect Ratio",
+        "Alternative Colour Palette",
+        "Alternative Lighting & Atmosphere",
+        "Alternative Composition",
       ],
     },
   ],
@@ -1377,17 +1614,12 @@ const commissionAddOnGroups = {
   ],
   PNGTuber: [
     {
-      title: "Character Format",
-      icon: characterAddOnIcon,
-      items: ["Headshot", "Half-body", "Full-body", "Chibi"],
-    },
-    {
       title: "Expressions & Reactive States",
       icon: variationAddOnIcon,
       items: [
-        "Additional Expression",
-        "Additional Mouth State",
-        "Alternative Eye State",
+        "Additional Expression Set",
+        "Expression Pack",
+        "Additional Mouth & Eye States",
         "Special Reaction",
       ],
     },
@@ -1403,93 +1635,86 @@ const commissionAddOnGroups = {
       ],
     },
     {
-      title: "Toggleable Assets",
+      title: "Optional Assets",
       icon: layersAddOnIcon,
-      items: [
-        "Toggleable Accessories",
-        "Toggleable Props",
-        "Toggleable Clothing",
-        "Toggleable Weapons",
-        "Toggleable Magic Effects",
-      ],
+      items: ["Accessories & Props", "Optional Clothing Assets"],
     },
     {
       title: "Companion Assets",
       icon: pawAddOnIcon,
-      items: ["Pet or Familiar", "Mascot", "Additional Companion Expression"],
+      items: ["Pet or Familiar", "Mascot", "Companion Reactive States"],
     },
     {
       title: "Visual Enhancements",
       icon: visualAddOnGroup.icon,
-      items: [
-        "Magic & Special Effects",
-        "Decorative Effects",
-        "Glowing Elements",
-      ],
+      items: ["Magic & Special Effects", "Separate Effect Assets"],
     },
   ],
   "Reference sheet": [
     {
       title: "Character Views",
       icon: viewsAddOnIcon,
+      description:
+        "The main full-body front view is already included. Extra views show the same character, in the same outfit and with the same physical features.",
       items: [
         "Back View",
         "Side View",
         "Three-Quarter View",
-        "Additional Headshot",
+        "Complete Turnaround",
+        "Additional Custom View",
       ],
     },
     {
-      title: "Character Variations",
+      title: "Complexity & Design",
+      icon: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",
+      items: ["Complex Character Design", "Original Character Design"],
+    },
+    {
+      title: "Expressions & Portraits",
+      icon: variationAddOnIcon,
+      items: [
+        "Facial Expression Studies",
+        "Head Views",
+        "Detailed Character Portrait",
+      ],
+    },
+    {
+      title: "Alternative Versions",
       icon: characterAddOnIcon,
+      description:
+        "Document several appearances of the same character. A new outfit designed from scratch is available through the Outfit design commission.",
       items: [
         "Alternative Outfit",
         "Alternative Hairstyle",
         "Alternative Colour Palette",
-        "Alternative Form",
-        "Character Transformation",
+        "Alternative Character Form",
       ],
     },
     {
-      title: "Expressions & Anatomy",
-      icon: variationAddOnIcon,
+      title: "Anatomy & Detail Studies",
+      icon: layersAddOnIcon,
       items: [
-        "Expression Sheet",
-        "Anatomical Details",
-        "Scars & Markings",
-        "Tattoo Details",
-        "Horns, Wings & Tail Details",
+        "Body Reference",
+        "Anatomical Detail Close-ups",
+        "Markings & Tattoos",
+        "Clothing Layer Breakdown",
       ],
     },
     {
-      title: "Equipment & Accessories",
+      title: "Accessories & Companions",
       icon: propsAddOnIcon,
       items: [
-        "Weapons & Equipment Sheet",
-        "Accessory Sheet",
-        "Clothing Details",
-        "Personal Belongings",
+        "Accessory Close-ups",
+        "Weapon & Equipment Reference",
         "Pet or Familiar Reference",
       ],
     },
     {
-      title: "Character Development",
-      icon: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",
-      items: [
-        "Character Design from Scratch",
-        "Existing Character Redesign",
-        "Additional Design Concepts",
-        "Colour Palette Exploration",
-      ],
-    },
-    {
-      title: "Sheet Customisation",
+      title: "Presentation Options",
       icon: sheetAddOnIcon,
       items: [
         "Custom Sheet Layout",
-        "Decorative Elements",
-        "Character Name & Information",
-        "Lore & Description",
+        "Reference Annotations",
         "Additional Reference Page",
       ],
     },
@@ -1498,7 +1723,13 @@ const commissionAddOnGroups = {
     {
       title: "Outfit Views",
       icon: viewsAddOnIcon,
-      items: ["Back View", "Side View", "Three-Quarter View"],
+      description: "The main full-body front view is already included.",
+      items: [
+        "Back View",
+        "Side View",
+        "Three-Quarter View",
+        "Complete Turnaround",
+      ],
     },
     {
       title: "Design Variations",
@@ -1508,11 +1739,13 @@ const commissionAddOnGroups = {
         "Alternative Colour Palette",
         "Seasonal Outfit Variation",
         "Alternative Clothing Pieces",
-        "Complex Armour Design",
+        "Outfit Complexity",
       ],
     },
     {
       title: "Accessories & Equipment",
+      description:
+        "Ordinary accessories are already part of your outfit. These are original designs for additional pieces, delivered as individual illustrations.",
       icon: "M6 4h12l4 5-10 11L2 9zM2 9h20M9 4L8 9l4 11 4-11-1-5",
       items: [
         "Jewellery Design",
@@ -1536,13 +1769,10 @@ const commissionAddOnGroups = {
     },
     {
       title: "Presentation Options",
+      description:
+        "Views and extra illustrations are not included in the price of a layout.",
       icon: sheetAddOnIcon,
-      items: [
-        "Outfit Reference Sheet",
-        "Custom Sheet Layout",
-        "Design Annotations",
-        "Additional Reference Page",
-      ],
+      items: ["Presentation Layout", "Design Annotations"],
     },
   ],
 };
@@ -1558,42 +1788,19 @@ const sharedAddOnDescriptions = {
   "Simple Scenery":
     "A light setting that gives your character a sense of place.",
   "Miniature Scenery": "A small themed setting around your chibi.",
-  "Detailed Scenery": "A richer environment with more depth and detail.",
-  "Complex Architecture": "Intricate buildings or structures in the scene.",
-  "Complex Interior": "A detailed indoor setting.",
-  "Detailed Landscape": "An elaborate natural or fantasy landscape.",
   "Additional Expression": "An alternative facial expression.",
   "Alternative Hairstyle": "An additional version with a different hairstyle.",
   "Alternative Outfit": "An additional version featuring a different outfit.",
   "Complex Character Design":
     "Intricate character features, clothing, or accessories.",
-  "Complex Outfit & Armour": "Particularly intricate clothing or armour.",
-  "Character Interactions":
-    "Characters interacting with one another in the scene.",
   "Detailed Accessories":
     "Elaborate jewellery, headpieces, or decorative accessories.",
   "Decorative Frame": "A custom ornamental border around the artwork.",
   "Decorative Outline": "A stylised outline around the artwork.",
   "Decorative Elements": "Small details such as symbols, ornaments, or shapes.",
-  "Decorative Effects":
-    "Ornamental visual details added around your character.",
   "Magic & Special Effects": "Magical effects, glowing elements, or particles.",
-  "Glowing Elements": "Glowing details such as eyes, markings, or accessories.",
-  "Environmental Effects":
-    "Effects such as weather, mist, or drifting particles.",
-  "Combat Scene": "A battle or fight scene full of action.",
-  "Complex Composition": "A layered composition with many elements.",
-  "Detailed Weapons & Props":
-    "Elaborate weapons, books, artefacts, or other objects.",
   "Miniature Weapons": "Tiny versions of your character's weapons.",
   "Miniature Mount": "A small, cute version of a mount or rideable creature.",
-  "Pets & Familiars": "Include animal companions or familiars.",
-  Mounts: "Include mounts or rideable creatures.",
-  "Monsters & Creatures": "Include monsters or fantastical creatures.",
-  "Desktop Wallpaper": "A version adapted to a desktop screen.",
-  "Mobile Wallpaper": "A version adapted to a phone screen.",
-  "Print-Ready Version": "A file prepared for printing.",
-  "Alternative Aspect Ratio": "The composition adapted to a different shape.",
   "High-Resolution Version": "A larger export of your artwork.",
   "Matching Couple Avatars": "Coordinated avatars designed for a couple.",
   "Matching Friendship Avatars": "Coordinated avatars designed for friends.",
@@ -1605,48 +1812,6 @@ const sharedAddOnDescriptions = {
     "An alternative pose or gesture based on an existing emote.",
   "Matching Sticker": "A sticker designed to match your artwork.",
   "Matching Twitch Badge": "A Twitch badge designed to match your emotes.",
-  Headshot: "Your PNGTuber framed from the shoulders up.",
-  "Half-body": "Your PNGTuber framed from the waist up.",
-  "Full-body": "Your PNGTuber shown from head to toe.",
-  Chibi: "Your PNGTuber drawn in a cute chibi style.",
-  "Alternative Eye State": "An extra variation for your character's eyes.",
-  "Special Reaction": "A unique reaction state for special moments.",
-  "Toggleable Clothing":
-    "Separate clothing pieces that can be shown or hidden.",
-  "Toggleable Weapons": "Separate weapons that can be shown or hidden.",
-  "Toggleable Magic Effects":
-    "Separate magical effects that can be shown or hidden.",
-  Mascot: "A mascot character to accompany your PNGTuber.",
-  "Additional Companion Expression": "An extra expression for your companion.",
-  "Additional Headshot": "An extra close-up of your character's head.",
-  "Character Transformation":
-    "A reference of your character in a transformed state.",
-  "Scars & Markings": "Detailed references for scars and body markings.",
-  "Tattoo Details": "Close-up references of your character's tattoos.",
-  "Horns, Wings & Tail Details":
-    "Detailed references for horns, wings, and tails.",
-  "Clothing Details": "Close-up references of your character's clothing.",
-  "Personal Belongings": "References for the objects your character carries.",
-  "Existing Character Redesign":
-    "A fresh take on a character you already have.",
-  "Additional Design Concepts":
-    "Extra design ideas to explore and choose from.",
-  "Colour Palette Exploration":
-    "Several colour schemes to help find the right palette.",
-  "Character Name & Information":
-    "Your character's name and key facts added to the sheet.",
-  "Lore & Description": "Space on the sheet for your character's story.",
-  "Additional Reference Page": "An extra page for more views or details.",
-  "Three-Quarter View": "An additional three-quarter view of the outfit.",
-  "Alternative Clothing Pieces":
-    "Alternative options for individual parts of the outfit.",
-  "Jewellery Design": "Custom jewellery designed to complement the outfit.",
-  "Headpiece Design": "A custom headpiece designed to complement the outfit.",
-  "Bag & Equipment Design": "Custom bags or equipment to go with the outfit.",
-  "Armour Detail Close-ups": "Close-up views of armour details.",
-  "Accessory Close-ups": "Close-up views of individual accessories.",
-  "Custom Sheet Layout": "A personalised decorative sheet layout.",
-  "Design Annotations": "Written notes explaining details of the design.",
 };
 
 // Prices are in euros. "from" is shown on the buttons of available commissions;
@@ -1660,10 +1825,10 @@ const commissionPrices = {
   Emotes: { from: 15, summary: "From €15" },
   Stickers: { from: 15, summary: "From €15" },
   "Twitch badges": { from: 10, summary: "From €10" },
-  PNGTuber: { summary: "From €60" },
-  "Reference sheet": { summary: "From €80" },
-  "Outfit design": { summary: "From €45" },
-  "Full illustration": { summary: "From €100" },
+  PNGTuber: { summary: "€60–200" },
+  "Reference sheet": { summary: "€80–130" },
+  "Outfit design": { summary: "€45–120" },
+  "Full illustration": { summary: "€100–150" },
 };
 
 const artFinishIcon = "M4 20c4 0 6-1 6-4a3 3 0 0 0-6 0zM10 14L20 4M13 11l-3-3";
@@ -1736,6 +1901,26 @@ const badgePack = (label, size, [colours, evolution, unique]) => ({
   },
 });
 
+// Options for additional characters in a scene. Each one costs 90% of the
+// Character Art price for its framing, which depends on the art finish.
+const additionalCharacterOptions = (framing, rates) => [
+  ...[1, 2, 3].map((count) => ({
+    label: `${count} Additional Character${count > 1 ? "s" : ""}`,
+    description: `Each ${framing.toLowerCase()} character is priced at 90% of its Character Art rate.`,
+    finishAmounts: Object.fromEntries(
+      Object.entries(rates).map(([finish, rate]) => [
+        finish,
+        (rate * 90 * count) / 100,
+      ]),
+    ),
+  })),
+  {
+    label: "4+ Additional Characters",
+    custom: true,
+    description: "Requires a personalised quote.",
+  },
+];
+
 // Commissions listed here get a price estimate in their pop-up. Amounts are in
 // euros; 0 means included, and "percent" is a share of the chosen art finish.
 // Add-ons with "options" open a list of sizes once ticked, where "custom" marks
@@ -1753,6 +1938,16 @@ const commissionEstimates = {
       "Full Rendering": 50,
     },
     defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each headshot includes one character, a custom facial expression, hairstyle and your selected art finish.",
+      "Standard character features and simple accessories are included in the base price.",
+      "Additional fees may apply to complex character designs, backgrounds, accessories and visual effects.",
+      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
+      "Additional characters are priced individually according to their respective complexity and selected add-ons.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     addOns: {
       Transparent: 0,
       "Solid Colour": 0,
@@ -1911,6 +2106,16 @@ const commissionEstimates = {
       "Full Rendering": 75,
     },
     defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each half-body commission includes one character, a custom pose, facial expression, outfit and your selected art finish.",
+      "Standard clothing, character features and simple accessories are included in the base price.",
+      "Additional fees may apply to complex designs, backgrounds, props, companions and visual effects.",
+      "Alternative poses, outfits, hairstyles and expressions are delivered as separate artwork.",
+      "Additional characters are priced individually. Shared background elements are charged only once.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     addOns: {
       Transparent: 0,
       "Solid Colour": 0,
@@ -2230,6 +2435,16 @@ const commissionEstimates = {
       "Full Rendering": 40,
     },
     defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each avatar is designed with a compact composition suitable for profile pictures and digital icons.",
+      "Your initial facial expression, hairstyle, colour scheme and standard character features are included.",
+      "Additional fees may apply to complex designs, decorative backgrounds, frames, typography and visual effects.",
+      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
+      "Matching avatars are priced individually according to their respective complexity and selected add-ons.",
+      "Personal and non-commercial usage rights are included, including use as a profile picture. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     addOns: {
       Transparent: 0,
       "Solid Colour": 0,
@@ -2523,6 +2738,17 @@ const commissionEstimates = {
       "Full Rendering": 50,
     },
     defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each chibi commission includes one stylised full-body character with simplified proportions, a custom pose and facial expression.",
+      "Standard clothing, character features and simple accessories are included in the base price.",
+      "Intricate character details may be simplified to suit the chibi art style.",
+      "Additional fees may apply to complex designs, backgrounds, props, companions, mounts and visual effects.",
+      "Alternative expressions, poses, outfits and hairstyles are delivered as separate artwork.",
+      "Sticker, avatar and emote adaptations are based on the original commissioned illustration rather than entirely new artwork.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     // These add-ons can only be picked with one of the colour finishes
     colourFinishes: ["Flat Colours", "Cel Shading", "Full Rendering"],
     colourOnly: ["Alternative Colour Palette"],
@@ -2881,6 +3107,18 @@ const commissionEstimates = {
       "Cel Shading": "Defined shadows and highlights with a stylised finish.",
     },
     defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each emote is individually designed and optimised for readability at small display sizes.",
+      "Every emote within a pack may feature a different character, expression, pose or gesture.",
+      "Standard character features, simple props, basic lettering and reaction effects are included.",
+      "Additional fees apply only to designs and elements requiring work beyond standard emote complexity.",
+      "Pack discounts apply to base emote prices only. Additional customisation fees are calculated individually.",
+      "Larger orders may be delivered in batches with intermediate approvals.",
+      "High-resolution and platform-ready transparent PNG files are included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     // Pack prices for each art finish; a single emote costs the finish price
     packs: [
       {
@@ -3061,9 +3299,15 @@ const commissionEstimates = {
       "Each sticker can feature a different character, outfit, expression or pose at no additional cost for standard designs.",
     // Conditions listed under the extras
     terms: [
-      "Pack discounts apply to base sticker prices only. Additional customisation fees are calculated individually for each sticker.",
-      "All commissions are delivered digitally. Physical printing, materials and shipping are not included. Merchandise and resale rights require a separate licence.",
-      "All requests are reviewed individually, and the final price will be confirmed before payment.",
+      "Each sticker may feature a different character, pose, outfit, expression or design.",
+      "Standard character features, simple props, basic lettering and a standard sticker outline are included.",
+      "Additional fees may apply to complex designs, decorative outlines, typography and visual effects.",
+      "Pack discounts apply to base sticker prices only. Additional customisation fees are calculated individually.",
+      "All stickers are delivered digitally as high-resolution PNG files with transparent backgrounds.",
+      "Print-ready files and printable sticker sheet layouts are available as optional add-ons.",
+      "Physical printing, materials and shipping are not included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+      "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Pack prices for each art finish; a single sticker costs the finish price
     packs: [
@@ -3285,9 +3529,15 @@ const commissionEstimates = {
       "All badge packs include custom designs based on your chosen theme and visual identity.",
     // Conditions listed under the extras
     terms: [
-      "Standard colour variations, evolution stages and individual badge designs are included according to the selected pack type. Additional fees apply only to elements requiring work beyond the standard design.",
-      "All badges are delivered digitally in Twitch-compatible PNG formats. Standard content creator usage rights are included, while merchandise and resale rights require a separate licence.",
-      "All requests are reviewed individually, and the final price will be confirmed before payment.",
+      "All badges are individually designed to match your chosen theme and visual identity.",
+      "Designs are optimised for readability at small display sizes.",
+      "Standard colour variations, evolution stages or unique designs are included according to your selected badge pack.",
+      "Additional fees apply only to elements requiring work beyond the standard design.",
+      "For colour variation packs, shared design complexity fees are charged only once.",
+      "Pack discounts apply to base badge prices only.",
+      "High-resolution originals and Twitch-ready transparent PNG files are included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+      "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Pack prices for each badge type and art finish
     packs: [
@@ -3361,6 +3611,2066 @@ const commissionEstimates = {
     },
     note: "All add-on prices are starting prices and may vary depending on complexity. A final quote will be provided before payment.",
   },
+  PNGTuber: {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
+    finishDescriptions: {
+      "Flat Colours": "Clean linework with solid colours.",
+      "Cel Shading": "Defined shadows and highlights with a stylised finish.",
+      "Full Rendering": "Refined shading, lighting, textures and details.",
+    },
+    defaultFinish: "Cel Shading",
+    // The base price depends on the character format and the art finish
+    formats: [
+      {
+        label: "Chibi",
+        description: "Your PNGTuber drawn in a cute chibi style.",
+        prices: { "Flat Colours": 60, "Cel Shading": 75, "Full Rendering": 95 },
+      },
+      {
+        label: "Headshot",
+        description: "Your PNGTuber framed from the shoulders up.",
+        prices: {
+          "Flat Colours": 65,
+          "Cel Shading": 80,
+          "Full Rendering": 100,
+        },
+      },
+      {
+        label: "Half-body",
+        description: "Your PNGTuber framed from the waist up.",
+        prices: {
+          "Flat Colours": 90,
+          "Cel Shading": 115,
+          "Full Rendering": 145,
+        },
+      },
+      {
+        label: "Full-body",
+        description: "Your PNGTuber shown from head to toe.",
+        prices: {
+          "Flat Colours": 130,
+          "Cel Shading": 160,
+          "Full Rendering": 200,
+        },
+      },
+    ],
+    // Conditions listed under the extras
+    terms: [
+      "Each PNGTuber commission includes one custom character with four standard reactive states: idle, speaking, blinking and speaking while blinking.",
+      "Your initial character appearance, outfit, hairstyle, pose and facial expression are included.",
+      "Additional expressions and alternative character versions are delivered as separate PNG files.",
+      "Combinations of multiple expressions, outfits, hairstyles and other variations are not automatically included.",
+      "Optional accessories, effects and companion assets are delivered as separate transparent PNG files.",
+      "Software compatibility must be confirmed before ordering additional reactive states or modular assets.",
+      "Animation, rigging, physics, software configuration and streaming setup are not included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
+    // Add-ons that can only be picked once one of the listed add-ons is ticked
+    requires: {
+      "Companion Reactive States": ["Pet or Familiar", "Mascot"],
+    },
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Additional Expression Set": {
+        options: [
+          {
+            label: "Simple Expression Set",
+            amount: 15,
+            description: "Minor facial changes, such as a smile or a frown.",
+          },
+          {
+            label: "Standard Expression Set",
+            amount: 20,
+            description: "A different emotion with all four reactive states.",
+          },
+          {
+            label: "Complex Expression Set",
+            amount: 30,
+            description:
+              "An exaggerated expression requiring significant redrawing.",
+          },
+          {
+            label: "Advanced Expression Set",
+            amount: 40,
+            description:
+              "Complex facial changes with additional visual effects.",
+          },
+        ],
+      },
+      "Expression Pack": {
+        options: [
+          {
+            label: "3 Standard Expression Sets",
+            amount: 55,
+            description:
+              "Three different emotions, each with four reactive states.",
+          },
+          {
+            label: "5 Standard Expression Sets",
+            amount: 85,
+            description:
+              "Five different emotions, each with four reactive states.",
+          },
+          {
+            label: "10 Standard Expression Sets",
+            amount: 160,
+            description:
+              "Ten different emotions, each with four reactive states.",
+          },
+        ],
+      },
+      "Additional Mouth & Eye States": {
+        options: [
+          {
+            label: "Additional Mouth Variation",
+            amount: 8,
+            description: "One additional mouth shape.",
+          },
+          {
+            label: "Additional Eye Variation",
+            amount: 8,
+            description: "One additional eye state.",
+          },
+          {
+            label: "Mouth & Eye State Set",
+            amount: 15,
+            description: "Additional coordinated eye and mouth variations.",
+          },
+          {
+            label: "Complex Facial States",
+            custom: true,
+            description: "Advanced combinations requiring additional artwork.",
+          },
+        ],
+      },
+      "Special Reaction": {
+        options: [
+          {
+            label: "Simple Reaction",
+            amount: 10,
+            description: "A single reaction image with minor changes.",
+          },
+          {
+            label: "Detailed Reaction",
+            amount: 20,
+            description: "An expressive reaction requiring partial redrawing.",
+          },
+          {
+            label: "Complex Reaction",
+            amount: 30,
+            description: "An elaborate reaction with major visual changes.",
+          },
+        ],
+      },
+      "Alternative Pose": {
+        options: [
+          {
+            label: "Minor Pose Variation",
+            percent: 25,
+            description: "Small changes to posture or gestures.",
+          },
+          {
+            label: "Moderate Pose Variation",
+            percent: 50,
+            description: "Partial redrawing of the character's body.",
+          },
+          {
+            label: "Completely New Pose",
+            percent: 90,
+            description:
+              "A substantially different pose with matching reactive states.",
+          },
+          {
+            label: "Complex Pose Variation",
+            custom: true,
+            description: "Elaborate poses or perspective changes.",
+          },
+        ],
+      },
+      "Alternative Outfit": {
+        options: [
+          {
+            label: "Minor Outfit Variation",
+            percent: 20,
+            description: "Changes to selected clothing pieces.",
+          },
+          {
+            label: "Moderate Outfit Variation",
+            percent: 40,
+            description: "Partial changes to the character's outfit.",
+          },
+          {
+            label: "Complete Alternative Outfit",
+            percent: 60,
+            description: "A different outfit based on existing references.",
+          },
+          {
+            label: "Complex Alternative Outfit",
+            percent: 80,
+            description: "Elaborate clothing or armour.",
+          },
+          {
+            label: "Original Outfit Design",
+            custom: true,
+            description: "A new outfit designed from scratch.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Minor Hairstyle Variation",
+            percent: 15,
+            description: "Small changes to existing hair.",
+          },
+          {
+            label: "Moderate Hairstyle Variation",
+            percent: 25,
+            description: "A substantially different hairstyle.",
+          },
+          {
+            label: "Complex Hairstyle Variation",
+            percent: 40,
+            description: "Elaborate braids, curls or intricate hairstyles.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            custom: true,
+            description: "A new hairstyle developed from scratch.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            percent: 10,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            percent: 15,
+            description: "An alternative overall colour scheme.",
+          },
+          {
+            label: "Complex Recolour",
+            percent: 25,
+            description:
+              "Colour changes requiring lighting and shading adjustments.",
+          },
+        ],
+      },
+      // The amount depends on the chosen character format
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            formatAmounts: {
+              Chibi: 10,
+              Headshot: 15,
+              "Half-body": 20,
+              "Full-body": 25,
+            },
+          },
+          {
+            label: "Highly Detailed",
+            formatAmounts: {
+              Chibi: 20,
+              Headshot: 25,
+              "Half-body": 35,
+              "Full-body": 45,
+            },
+          },
+          {
+            label: "Very Complex",
+            formatAmounts: {
+              Chibi: 30,
+              Headshot: 40,
+              "Half-body": 50,
+              "Full-body": 65,
+            },
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring individual assessment.",
+          },
+        ],
+      },
+      "Accessories & Props": {
+        options: [
+          {
+            label: "Simple Accessory",
+            amount: 8,
+            description: "Glasses, hats or small decorative accessories.",
+          },
+          {
+            label: "Detailed Accessory",
+            amount: 15,
+            description: "Elaborate jewellery or headpieces.",
+          },
+          {
+            label: "Simple Prop",
+            amount: 10,
+            description: "Cups, books or small objects.",
+          },
+          {
+            label: "Detailed Prop",
+            amount: 20,
+            description: "Elaborate objects or magical artefacts.",
+          },
+          {
+            label: "Simple Weapon",
+            amount: 15,
+            description: "A simplified weapon or magical staff.",
+          },
+          {
+            label: "Detailed Weapon",
+            amount: 25,
+            description: "An ornamental weapon or intricate equipment.",
+          },
+          {
+            label: "Complex Asset",
+            custom: true,
+            description:
+              "Assets requiring extensive drawing or multiple layers.",
+          },
+        ],
+      },
+      "Optional Clothing Assets": {
+        options: [
+          {
+            label: "Simple Clothing Asset",
+            amount: 15,
+            description: "A scarf, cape or similar removable garment.",
+          },
+          {
+            label: "Detailed Clothing Asset",
+            amount: 25,
+            description: "A jacket, cloak or more elaborate garment.",
+          },
+          {
+            label: "Complex Clothing Asset",
+            amount: 40,
+            from: true,
+            description: "Clothing requiring significant adjustments.",
+          },
+          {
+            label: "Multiple Layered Assets",
+            custom: true,
+            description: "Complex modular clothing systems.",
+          },
+        ],
+      },
+      "Pet or Familiar": {
+        options: [
+          {
+            label: "Small & Simple",
+            amount: 20,
+            description: "A small bird, spirit or simplified creature.",
+          },
+          {
+            label: "Detailed Familiar",
+            amount: 30,
+            description: "A more developed animal or magical companion.",
+          },
+          {
+            label: "Complex Creature",
+            amount: 45,
+            description: "An elaborate fantasy creature or monster.",
+          },
+          {
+            label: "Highly Complex Creature",
+            custom: true,
+            description: "Creatures requiring extensive artwork.",
+          },
+        ],
+      },
+      Mascot: {
+        options: [
+          { label: "Simple Mascot", amount: 25 },
+          { label: "Detailed Mascot", amount: 40 },
+          { label: "Complex Mascot", amount: 60 },
+        ],
+      },
+      "Companion Reactive States": {
+        options: [
+          { label: "Additional Static Expression", amount: 8 },
+          { label: "Idle & Speaking Set", amount: 15 },
+          { label: "Full Four-State Set", amount: 25 },
+          { label: "Complex Reactive Set", custom: true },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 5,
+            description: "Glowing eyes or small magical particles.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 10,
+            description: "Magical auras, smoke or small flames.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 20,
+            description: "Elaborate magical or decorative effects.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 35,
+            description: "Effects requiring significant lighting adjustments.",
+          },
+        ],
+      },
+      "Separate Effect Assets": {
+        options: [
+          { label: "Simple Effect Asset", amount: 8 },
+          { label: "Detailed Effect Asset", amount: 15 },
+          { label: "Complex Effect Asset", amount: 25 },
+          { label: "Multiple Reactive Effects", custom: true },
+        ],
+      },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity. Percentages are calculated from the price of your chosen character format and art finish. A final quote will be provided before payment.",
+  },
+  "Outfit design": {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
+    finishes: {
+      Sketch: 45,
+      "Clean Sketch": 55,
+      "Line Art": 65,
+      "Flat Colours": 80,
+      "Cel Shading": 95,
+      "Full Rendering": 120,
+    },
+    finishDescriptions: {
+      Sketch: "An initial outfit concept with loose linework.",
+      "Clean Sketch": "A refined outfit concept with clearer details.",
+      "Line Art": "Clean and polished outfit design without colours.",
+      "Flat Colours": "A complete outfit design with solid colours.",
+      "Cel Shading": "Defined shadows and highlights with a stylised finish.",
+      "Full Rendering": "Refined lighting, materials, textures and details.",
+    },
+    // Flat colours show colours, materials and clothing pieces most clearly
+    defaultFinish: "Flat Colours",
+    // These add-ons can only be picked with one of the colour finishes
+    colourFinishes: ["Flat Colours", "Cel Shading", "Full Rendering"],
+    colourOnly: ["Alternative Colour Palette"],
+    presetsTitle: "Outfit Design Packages",
+    presetsDescription:
+      "Optional ready-made combinations. Pick one to fill in the options below, then adjust anything you like. Prices are the same as choosing each option yourself.",
+    presets: [
+      {
+        label: "Essential Outfit Design",
+        detail:
+          "Flat Colours · Front View · Original Outfit Concept · Colour Palette",
+        finish: "Flat Colours",
+        extras: [],
+      },
+      {
+        label: "Standard Outfit Design",
+        detail: "Flat Colours · Front & Back Views · Colour Palette",
+        finish: "Flat Colours",
+        extras: ["Back View"],
+      },
+      {
+        label: "Complete Outfit Design",
+        detail: "Flat Colours · Four Outfit Views · Colour Palette",
+        finish: "Flat Colours",
+        extras: ["Complete Turnaround"],
+      },
+      {
+        label: "Premium Outfit Design",
+        detail:
+          "Flat Colours · Complete Turnaround · Highly Detailed Outfit · Clothing Layer Breakdown · Material Close-up · Reference Sheet Layout",
+        finish: "Flat Colours",
+        extras: [
+          "Complete Turnaround",
+          "Outfit Complexity",
+          "Clothing Layer Breakdown",
+          "Material & Fabric Details",
+          "Presentation Layout",
+        ],
+        variants: {
+          "Outfit Complexity": 1,
+          "Presentation Layout": 1,
+        },
+      },
+    ],
+    // Conditions listed under the extras
+    terms: [
+      "Each outfit design commission includes one original outfit concept for an existing character, presented in a full-body front view.",
+      "Standard clothing details, accessories and design elements are included in the base price.",
+      "A colour palette is included with coloured finishes.",
+      "Additional views, alternative concepts, clothing variations and detailed design studies are available as optional add-ons.",
+      "Alternative designs are presented in a front view unless otherwise specified.",
+      "Original accessory, weapon and equipment designs may require additional design fees.",
+      "Combinations of multiple alternative versions are not automatically included.",
+      "This service provides artistic design references only. Physical garments, sewing patterns and technical manufacturing specifications are not included.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Back View": 30,
+      "Side View": 25,
+      "Three-Quarter View": 30,
+      "Complete Turnaround": 75,
+      "Additional Outfit Concept": {
+        options: [
+          {
+            label: "Minor Design Variation",
+            percent: 25,
+            description:
+              "Changes to selected clothing pieces or decorative details.",
+          },
+          {
+            label: "Moderate Design Variation",
+            percent: 50,
+            description:
+              "Significant changes while retaining the original concept.",
+          },
+          {
+            label: "New Outfit Concept",
+            percent: 85,
+            description:
+              "A completely different outfit for the same character.",
+          },
+          {
+            label: "Multiple Complex Concepts",
+            custom: true,
+            description: "Several original or particularly elaborate designs.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 10,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 15,
+            description: "An alternative colour scheme for the entire outfit.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 25,
+            description:
+              "Colour changes requiring material and shading adjustments.",
+          },
+          {
+            label: "Colour Palette Pack",
+            amount: 35,
+            description: "Three additional standard colour schemes.",
+          },
+        ],
+      },
+      "Seasonal Outfit Variation": {
+        options: [
+          {
+            label: "Minor Seasonal Adaptation",
+            amount: 15,
+            description:
+              "Small adjustments to fabrics, sleeves or accessories.",
+          },
+          {
+            label: "Moderate Seasonal Adaptation",
+            amount: 25,
+            description:
+              "Additional layers or changes to several clothing pieces.",
+          },
+          {
+            label: "Complete Seasonal Adaptation",
+            amount: 40,
+            description: "Significant changes adapted to a different climate.",
+          },
+          {
+            label: "Complex Seasonal Design",
+            custom: true,
+            description: "A substantially redesigned seasonal outfit.",
+          },
+        ],
+      },
+      "Alternative Clothing Pieces": {
+        options: [
+          {
+            label: "Simple Clothing Piece",
+            amount: 10,
+            description: "An alternative belt, scarf, gloves or similar item.",
+          },
+          {
+            label: "Standard Clothing Piece",
+            amount: 15,
+            description:
+              "Alternative trousers, sleeves, boots or other garments.",
+          },
+          {
+            label: "Complex Clothing Piece",
+            amount: 25,
+            description:
+              "An alternative jacket, cloak, corset or elaborate garment.",
+          },
+          {
+            label: "Multiple Clothing Pieces",
+            custom: true,
+            description: "Several coordinated alternative garments.",
+          },
+        ],
+      },
+      "Outfit Complexity": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 15,
+            description:
+              "Layered clothing, multiple materials or decorative details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 30,
+            description:
+              "Elaborate garments, complex armour or intricate construction.",
+          },
+          {
+            label: "Very Complex",
+            amount: 50,
+            description:
+              "Extensive ornamentation, multiple layers or elaborate armour.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description:
+              "Designs requiring extensive research and development.",
+          },
+        ],
+      },
+      "Jewellery Design": {
+        options: [
+          {
+            label: "Simple Jewellery",
+            amount: 10,
+            description: "One necklace, ring or pair of earrings.",
+          },
+          {
+            label: "Detailed Jewellery",
+            amount: 20,
+            description: "An elaborate coordinated jewellery piece.",
+          },
+          {
+            label: "Complex Jewellery Set",
+            amount: 30,
+            description: "Several coordinated intricate pieces.",
+          },
+        ],
+      },
+      "Headpiece Design": {
+        options: [
+          {
+            label: "Simple Headpiece",
+            amount: 15,
+            description: "A hat, circlet or hair ornament.",
+          },
+          {
+            label: "Detailed Headpiece",
+            amount: 25,
+            description: "A decorated crown or elaborate headpiece.",
+          },
+          {
+            label: "Complex Headpiece",
+            amount: 40,
+            description: "Intricate ceremonial or fantasy headwear.",
+          },
+        ],
+      },
+      "Footwear Design": {
+        options: [
+          {
+            label: "Simple Footwear",
+            amount: 15,
+            description: "Simple shoes or boots.",
+          },
+          {
+            label: "Detailed Footwear",
+            amount: 25,
+            description: "Detailed boots or ornamental shoes.",
+          },
+          {
+            label: "Complex Footwear",
+            amount: 35,
+            description: "Elaborate fantasy or armoured footwear.",
+          },
+        ],
+      },
+      "Weapon Design": {
+        options: [
+          {
+            label: "Simple Weapon",
+            amount: 25,
+            description: "A simplified weapon or staff.",
+          },
+          {
+            label: "Detailed Weapon",
+            amount: 40,
+            description: "An ornamental weapon or magical artefact.",
+          },
+          {
+            label: "Complex Weapon",
+            amount: 60,
+            description: "Elaborate fantasy equipment.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring extensive development.",
+          },
+        ],
+      },
+      "Bag & Equipment Design": {
+        options: [
+          {
+            label: "Simple Equipment",
+            amount: 15,
+            description: "A small bag, pouch or belt accessory.",
+          },
+          {
+            label: "Detailed Equipment",
+            amount: 25,
+            description: "An ornamental bag or equipment piece.",
+          },
+          {
+            label: "Complex Equipment",
+            amount: 40,
+            description: "Coordinated or elaborate gear.",
+          },
+        ],
+      },
+      "Hairstyle Design": {
+        options: [
+          {
+            label: "Simple Hairstyle",
+            amount: 20,
+            description: "A simple original hairstyle.",
+          },
+          {
+            label: "Detailed Hairstyle",
+            amount: 30,
+            description: "Braids or more elaborate styling.",
+          },
+          {
+            label: "Complex Hairstyle",
+            amount: 45,
+            description: "Intricate styling or extensive ornamentation.",
+          },
+        ],
+      },
+      "Clothing Layer Breakdown": {
+        options: [
+          {
+            label: "Simple Breakdown",
+            amount: 25,
+            description: "Up to three clothing layers.",
+          },
+          {
+            label: "Detailed Breakdown",
+            amount: 40,
+            description: "Four to five clothing layers.",
+          },
+          {
+            label: "Complex Breakdown",
+            custom: true,
+            description: "More than five layers or elaborate construction.",
+          },
+        ],
+      },
+      "Material & Fabric Details": {
+        options: [
+          {
+            label: "Simple Detail",
+            amount: 15,
+            description: "One material close-up.",
+          },
+          {
+            label: "Detailed Set",
+            amount: 25,
+            description: "Up to three material close-ups.",
+          },
+          {
+            label: "Complex Set",
+            custom: true,
+            description: "Additional or elaborate material samples.",
+          },
+        ],
+      },
+      "Pattern & Embroidery Design": {
+        options: [
+          {
+            label: "Simple Motif",
+            amount: 15,
+            description: "One simple pattern or symbol.",
+          },
+          {
+            label: "Detailed Motif",
+            amount: 25,
+            description: "Ornamental patterns or embroidery.",
+          },
+          {
+            label: "Complex Motif",
+            amount: 40,
+            description: "Elaborate coordinated decorative designs.",
+          },
+        ],
+      },
+      "Armour Detail Close-ups": {
+        options: [
+          {
+            label: "Single Close-up",
+            amount: 15,
+            description: "One armour component.",
+          },
+          {
+            label: "Detail Set",
+            amount: 25,
+            description: "Up to three armour components.",
+          },
+          {
+            label: "Complex Detail Set",
+            custom: true,
+            description: "Multiple or particularly elaborate components.",
+          },
+        ],
+      },
+      "Accessory Close-ups": {
+        options: [
+          {
+            label: "Single Close-up",
+            amount: 10,
+            description: "One accessory.",
+          },
+          {
+            label: "Detail Set",
+            amount: 20,
+            description: "Up to three accessories.",
+          },
+          {
+            label: "Complex Detail Set",
+            custom: true,
+            description: "Additional or elaborate accessories.",
+          },
+        ],
+      },
+      "Presentation Layout": {
+        options: [
+          {
+            label: "Custom Sheet Layout",
+            amount: 15,
+            description: "Personalised arrangement and decorative styling.",
+          },
+          {
+            label: "Outfit Reference Sheet",
+            amount: 20,
+            description:
+              "An organised reference layout featuring the commissioned views and details.",
+          },
+        ],
+      },
+      "Design Annotations": {
+        options: [
+          {
+            label: "Additional Labels",
+            amount: 5,
+            description: "Additional descriptive labels.",
+          },
+          {
+            label: "Detailed Annotations",
+            amount: 15,
+            description: "More extensive notes on materials and construction.",
+          },
+        ],
+      },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. Percentages are calculated from the price of your chosen art finish. A final quote will be provided before payment.",
+  },
+  "Reference sheet": {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
+    finishes: {
+      Sketch: 80,
+      "Clean Sketch": 90,
+      "Line Art": 100,
+      "Flat Colours": 110,
+      "Cel Shading": 130,
+    },
+    finishDescriptions: {
+      Sketch: "Loose character reference with simplified details.",
+      "Clean Sketch": "Refined sketch with clearly defined character features.",
+      "Line Art": "Clean linework showcasing the character's design.",
+      "Flat Colours": "Accurate character colours without additional shading.",
+      "Cel Shading": "Defined shadows and highlights with a stylised finish.",
+    },
+    // A reference sheet needs to be precise and legible, which flat colours suit
+    defaultFinish: "Flat Colours",
+    // These add-ons can only be picked with one of the colour finishes
+    colourFinishes: ["Flat Colours", "Cel Shading"],
+    colourOnly: ["Alternative Colour Palette"],
+    presetsTitle: "Reference Sheet Packages",
+    presetsDescription:
+      "Optional ready-made combinations. Pick one to fill in the options below, then adjust anything you like. Prices are the same as choosing each option yourself.",
+    presets: [
+      {
+        label: "Essential Reference Sheet",
+        detail: "Flat Colours · Front View · Colour Palette · Standard Layout",
+        finish: "Flat Colours",
+        extras: [],
+      },
+      {
+        label: "Standard Reference Sheet",
+        detail:
+          "Flat Colours · Front & Back Views · 3 Facial Expressions · Colour Palette",
+        finish: "Flat Colours",
+        extras: ["Back View", "Facial Expression Studies"],
+        variants: { "Facial Expression Studies": 3 },
+      },
+      {
+        label: "Complete Reference Sheet",
+        detail:
+          "Flat Colours · Complete Turnaround · 3 Facial Expressions · 3 Anatomical Details",
+        finish: "Flat Colours",
+        extras: [
+          "Complete Turnaround",
+          "Facial Expression Studies",
+          "Anatomical Detail Close-ups",
+        ],
+        variants: {
+          "Facial Expression Studies": 3,
+          "Anatomical Detail Close-ups": 1,
+        },
+      },
+      {
+        label: "Premium Reference Sheet",
+        detail:
+          "Cel Shading · Complete Turnaround · Highly Detailed Character · 5 Expressions · 3 Anatomical Details · Detailed Weapon · Themed Layout · Simple Clothing Breakdown",
+        finish: "Cel Shading",
+        extras: [
+          "Complete Turnaround",
+          "Complex Character Design",
+          "Facial Expression Studies",
+          "Anatomical Detail Close-ups",
+          "Weapon & Equipment Reference",
+          "Custom Sheet Layout",
+          "Clothing Layer Breakdown",
+        ],
+        variants: {
+          "Complex Character Design": 1,
+          "Facial Expression Studies": 4,
+          "Anatomical Detail Close-ups": 1,
+          "Weapon & Equipment Reference": 1,
+        },
+      },
+    ],
+    // Conditions listed under the extras
+    terms: [
+      "Each reference sheet includes one full-body front view of an existing character, presented in a clean and organised reference layout.",
+      "Standard character features, clothing, accessories and basic identification labels are included.",
+      "A colour palette is included with coloured finishes.",
+      "Additional views, facial expressions, alternative forms, outfits and anatomical studies are available as optional add-ons.",
+      "Original character or outfit design is not included in the base price and may require additional design fees.",
+      "Alternative character versions include one reference view unless otherwise specified.",
+      "Combinations of multiple alternative versions are not automatically included.",
+      "Reference annotations concern visual character details. Original lore and character biography writing are not included.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Back View": 35,
+      "Side View": 30,
+      "Three-Quarter View": 35,
+      "Complete Turnaround": 90,
+      "Additional Custom View": { custom: true },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 20,
+            description:
+              "Layered clothing, distinctive markings or multiple accessories.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 40,
+            description:
+              "Elaborate armour, intricate clothing or complex anatomy.",
+          },
+          {
+            label: "Very Complex",
+            amount: 65,
+            description:
+              "Extensive details or particularly elaborate non-human features.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring extensive additional work.",
+          },
+        ],
+      },
+      "Original Character Design": {
+        options: [
+          {
+            label: "Design Refinement",
+            amount: 25,
+            description: "Refinement of an existing character concept.",
+          },
+          {
+            label: "Partial Character Design",
+            amount: 50,
+            description:
+              "Creation of missing physical or visual characteristics.",
+          },
+          {
+            label: "Original Character Design",
+            amount: 90,
+            from: true,
+            description:
+              "Development of a new character from written descriptions and references.",
+          },
+          {
+            label: "Complex Original Design",
+            custom: true,
+            description:
+              "Extensive visual development and concept exploration.",
+          },
+        ],
+      },
+      "Facial Expression Studies": {
+        options: [
+          {
+            label: "Simple Expression",
+            amount: 10,
+            description: "One additional simplified facial expression.",
+          },
+          {
+            label: "Detailed Expression",
+            amount: 15,
+            description: "One refined facial expression study.",
+          },
+          {
+            label: "Complex Expression",
+            amount: 20,
+            description: "One exaggerated or anatomically complex expression.",
+          },
+          {
+            label: "Pack of 3",
+            amount: 40,
+            description: "Three standard detailed facial expressions.",
+          },
+          {
+            label: "Pack of 5",
+            amount: 65,
+            description: "Five standard detailed facial expressions.",
+          },
+          {
+            label: "Pack of 8",
+            amount: 100,
+            description: "Eight standard detailed facial expressions.",
+          },
+        ],
+      },
+      "Head Views": {
+        options: [
+          {
+            label: "Front Head View",
+            amount: 15,
+            description: "A detailed front-facing head study.",
+          },
+          {
+            label: "Profile Head View",
+            amount: 15,
+            description: "A side view of the character's facial structure.",
+          },
+          {
+            label: "Three-Quarter Head View",
+            amount: 15,
+            description: "An angled head study.",
+          },
+          {
+            label: "Head Turnaround",
+            amount: 40,
+            description: "Front, profile and three-quarter head views.",
+          },
+        ],
+      },
+      "Detailed Character Portrait": {
+        options: [
+          { label: "Flat Colours Portrait", amount: 25 },
+          { label: "Cel Shading Portrait", amount: 35 },
+          { label: "Full Rendering Portrait", amount: 50 },
+        ],
+      },
+      "Alternative Outfit": {
+        options: [
+          {
+            label: "Minor Outfit Variation",
+            percent: 25,
+            description: "Small changes to clothing pieces.",
+          },
+          {
+            label: "Moderate Outfit Variation",
+            percent: 50,
+            description: "Partial redrawing of the outfit.",
+          },
+          {
+            label: "Complete Alternative Outfit",
+            percent: 75,
+            description: "A completely different existing outfit.",
+          },
+          {
+            label: "Original Outfit Design",
+            custom: true,
+            description: "A new outfit designed from scratch.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Simple Variation",
+            amount: 10,
+            description: "Small changes to the fringe or existing hairstyle.",
+          },
+          {
+            label: "Moderate Variation",
+            amount: 20,
+            description: "A different existing hairstyle.",
+          },
+          {
+            label: "Complex Variation",
+            amount: 30,
+            description: "Intricate braids, curls or elaborate styling.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            custom: true,
+            description: "A new hairstyle developed from scratch.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            amount: 10,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            amount: 15,
+            description: "An alternative overall colour scheme.",
+          },
+          {
+            label: "Complex Recolour",
+            amount: 25,
+            description:
+              "Colour changes requiring shading and lighting adjustments.",
+          },
+          {
+            label: "Colour Palette Pack",
+            amount: 35,
+            description: "Three additional standard recolours.",
+          },
+        ],
+      },
+      "Alternative Character Form": {
+        options: [
+          {
+            label: "Minor Transformation",
+            percent: 40,
+            description: "Limited changes to physical features.",
+          },
+          {
+            label: "Partial Transformation",
+            percent: 70,
+            description: "Significant anatomical changes.",
+          },
+          {
+            label: "Complete Transformation",
+            percent: 100,
+            description: "A substantially different existing character form.",
+          },
+          {
+            label: "Original or Complex Form",
+            custom: true,
+            description:
+              "Original transformation design or extensive anatomical changes.",
+          },
+        ],
+      },
+      "Body Reference": {
+        options: [
+          {
+            label: "Front Body Reference",
+            amount: 30,
+            description: "One anatomical front view in neutral base clothing.",
+          },
+          {
+            label: "Front & Back Body Reference",
+            amount: 55,
+            description: "Two views showcasing body proportions and markings.",
+          },
+          {
+            label: "Complex Anatomy Study",
+            custom: true,
+            description: "Specialised anatomy studies or multiple views.",
+          },
+        ],
+      },
+      "Anatomical Detail Close-ups": {
+        options: [
+          {
+            label: "Single Detail",
+            amount: 10,
+            description: "One simple anatomical detail.",
+          },
+          {
+            label: "Detail Set",
+            amount: 25,
+            description: "Up to three standard anatomical details.",
+          },
+          {
+            label: "Complex Detail Set",
+            amount: 40,
+            description: "Up to three intricate anatomical details.",
+          },
+          {
+            label: "Additional or Exceptional Details",
+            custom: true,
+            description: "Larger sets or particularly elaborate features.",
+          },
+        ],
+      },
+      "Markings & Tattoos": {
+        options: [
+          {
+            label: "Simple Marking",
+            amount: 10,
+            description: "One small marking or scar.",
+          },
+          {
+            label: "Detailed Marking Set",
+            amount: 20,
+            description: "Several markings or a larger tattoo.",
+          },
+          {
+            label: "Complex Marking Map",
+            amount: 35,
+            description: "Extensive or intricate body markings.",
+          },
+        ],
+      },
+      "Clothing Layer Breakdown": {
+        options: [
+          {
+            label: "Simple Breakdown",
+            amount: 25,
+            description: "Up to three clothing layers.",
+          },
+          {
+            label: "Detailed Breakdown",
+            amount: 40,
+            description: "Four to five clothing layers.",
+          },
+          {
+            label: "Complex Breakdown",
+            custom: true,
+            description: "More than five layers or elaborate construction.",
+          },
+        ],
+      },
+      "Accessory Close-ups": {
+        options: [
+          {
+            label: "Single Close-up",
+            amount: 10,
+            description: "One accessory.",
+          },
+          {
+            label: "Detail Set",
+            amount: 25,
+            description: "Up to three standard accessories.",
+          },
+          {
+            label: "Complex Detail Set",
+            amount: 40,
+            description: "Up to three elaborate accessories.",
+          },
+        ],
+      },
+      "Weapon & Equipment Reference": {
+        options: [
+          {
+            label: "Simple Reference",
+            amount: 15,
+            description: "One simple weapon or equipment item.",
+          },
+          {
+            label: "Detailed Reference",
+            amount: 25,
+            description: "An elaborate weapon or equipment item.",
+          },
+          {
+            label: "Multi-angle Reference",
+            amount: 45,
+            description: "Two views of the same item.",
+          },
+          {
+            label: "Complex or Original Design",
+            custom: true,
+            description: "Extensive reference work or original design.",
+          },
+        ],
+      },
+      "Pet or Familiar Reference": {
+        options: [
+          {
+            label: "Small & Simple",
+            amount: 20,
+            description: "A small bird, spirit or simplified creature.",
+          },
+          {
+            label: "Detailed Companion",
+            amount: 35,
+            description: "A more developed animal or familiar.",
+          },
+          {
+            label: "Complex Creature",
+            amount: 55,
+            description: "An elaborate fantasy creature.",
+          },
+          {
+            label: "Multiple Views or New Design",
+            custom: true,
+            description: "Additional views or original creature design.",
+          },
+        ],
+      },
+      "Custom Sheet Layout": {
+        options: [
+          {
+            label: "Themed Layout",
+            amount: 15,
+            description: "Personalised decorative styling.",
+          },
+          {
+            label: "Elaborate Layout",
+            amount: 25,
+            description:
+              "An elaborate ornamental presentation matching the character's aesthetic.",
+          },
+        ],
+      },
+      "Reference Annotations": {
+        options: [
+          {
+            label: "Additional Labels",
+            amount: 5,
+            description: "Additional descriptive labels.",
+          },
+          {
+            label: "Detailed Annotations",
+            amount: 15,
+            description:
+              "Extended notes on character features, clothing and details.",
+          },
+        ],
+      },
+      "Additional Reference Page": {
+        options: [
+          {
+            label: "Additional Page",
+            amount: 20,
+            from: true,
+            description: "A further reference page.",
+          },
+          {
+            label: "Complex Multi-page Layout",
+            custom: true,
+            description: "A layout spanning several pages.",
+          },
+        ],
+      },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. Percentages are calculated from the price of your chosen art finish. A final quote will be provided before payment.",
+  },
+  "Full illustration": {
+    // Percentages are listed without their euro amount
+    hidePercentAmounts: true,
+    finishes: { "Cel Shading": 100, "Full Rendering": 150 },
+    finishDescriptions: {
+      "Cel Shading":
+        "A complete illustration with defined shadows, stylised lighting and a cohesive environment.",
+      "Full Rendering":
+        "A fully rendered illustration with refined lighting, textures, atmosphere and details.",
+    },
+    defaultFinish: "Cel Shading",
+    // Conditions listed under the extras
+    terms: [
+      "Each full illustration includes one main character, a custom composition, a simple illustrated environment and cohesive lighting.",
+      "Standard character details, poses, expressions and ordinary accessories are included in the base price.",
+      "Additional fees may apply to complex environments, advanced perspectives, elaborate character designs, creatures, interactions and special effects.",
+      "Additional characters are priced individually according to their framing, complexity and selected add-ons.",
+      "Shared environmental elements are charged only once.",
+      "Alternative colour schemes, lighting arrangements and atmospheric variations are delivered as separate artwork.",
+      "Substantial changes to the composition or combinations of multiple variations may require a separate quote.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      "Simple Scene": 0,
+      "Moderately Detailed Scene": 25,
+      "Detailed Scene": 50,
+      "Highly Detailed Scene": 85,
+      "Very Complex Scene": 130,
+      "Exceptional Scene": { custom: true },
+      "Complex Perspective": {
+        options: [
+          {
+            label: "Dynamic Perspective",
+            amount: 15,
+            description:
+              "An unusual viewpoint or moderately exaggerated perspective.",
+          },
+          {
+            label: "Complex Perspective",
+            amount: 30,
+            description:
+              "Significant foreshortening or challenging spatial arrangements.",
+          },
+          {
+            label: "Advanced Perspective",
+            amount: 50,
+            description:
+              "Extreme viewing angles or complex multi-level perspectives.",
+          },
+          {
+            label: "Exceptional Perspective",
+            custom: true,
+            description: "Particularly demanding spatial compositions.",
+          },
+        ],
+      },
+      "Dynamic Action & Interaction": {
+        options: [
+          {
+            label: "Dynamic Action",
+            amount: 15,
+            description:
+              "Expressive movement or moderately challenging action poses.",
+          },
+          {
+            label: "Complex Interaction",
+            amount: 30,
+            description:
+              "Elaborate physical interactions or coordinated movement.",
+          },
+          {
+            label: "Advanced Action Scene",
+            amount: 50,
+            description:
+              "Intricate combat, choreography or dynamic group interactions.",
+          },
+          {
+            label: "Exceptional Action Scene",
+            custom: true,
+            description:
+              "Large-scale action sequences requiring extensive planning.",
+          },
+        ],
+      },
+      // Each additional character costs 90% of the Character Art price for its
+      // framing in the chosen finish
+      "Additional Headshot Characters": {
+        options: additionalCharacterOptions("Headshot", {
+          "Cel Shading": 35,
+          "Full Rendering": 50,
+        }),
+      },
+      "Additional Half-body Characters": {
+        options: additionalCharacterOptions("Half-body", {
+          "Cel Shading": 55,
+          "Full Rendering": 75,
+        }),
+      },
+      "Additional Full-body Characters": {
+        options: additionalCharacterOptions("Full-body", {
+          "Cel Shading": 80,
+          "Full Rendering": 110,
+        }),
+      },
+      "Background Characters & Crowds": {
+        options: [
+          {
+            label: "Small Group",
+            amount: 20,
+            description: "Up to three simplified background figures.",
+          },
+          {
+            label: "Medium Group",
+            amount: 40,
+            description: "Four to six simplified background figures.",
+          },
+          {
+            label: "Large Crowd",
+            amount: 70,
+            description: "A crowd of simplified secondary figures.",
+          },
+          {
+            label: "Detailed Crowd",
+            custom: true,
+            description: "Numerous individually recognisable characters.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 20,
+            description:
+              "Layered clothing, distinctive markings or multiple details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 35,
+            description:
+              "Intricate armour, elaborate clothing or complex features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 55,
+            description:
+              "Extensive ornamentation or elaborate non-human anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Designs requiring extensive additional work.",
+          },
+        ],
+      },
+      "Wings & Additional Appendages": {
+        options: [
+          {
+            label: "Moderate Complexity",
+            amount: 15,
+            description: "Simplified wings or additional anatomical features.",
+          },
+          {
+            label: "Complex Appendages",
+            amount: 30,
+            description:
+              "Detailed feathered wings, multiple tails or additional limbs.",
+          },
+          {
+            label: "Highly Complex Appendages",
+            amount: 50,
+            description: "Elaborate wings or extensive additional anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Particularly demanding anatomical structures.",
+          },
+        ],
+      },
+      "Detailed Accessories": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 10,
+            description: "Elaborate jewellery or decorative accessories.",
+          },
+          {
+            label: "Complex",
+            amount: 20,
+            description: "Intricate crowns, headpieces or ornaments.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 35,
+            description: "Extensive ornamental details.",
+          },
+        ],
+      },
+      "Weapons & Props": {
+        options: [
+          {
+            label: "Moderate",
+            amount: 15,
+            description: "Standard weapons or prominent personal belongings.",
+          },
+          {
+            label: "Detailed",
+            amount: 25,
+            description: "Ornamental weapons or elaborate magical artefacts.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 40,
+            description:
+              "Intricate equipment or particularly detailed objects.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Elaborate objects requiring extensive work.",
+          },
+        ],
+      },
+      "Pet or Familiar": {
+        options: [
+          {
+            label: "Small & Simple",
+            amount: 20,
+            description: "Small birds, spirits or simplified creatures.",
+          },
+          {
+            label: "Medium",
+            amount: 30,
+            description: "Cats, foxes or similarly sized companions.",
+          },
+          {
+            label: "Large",
+            amount: 45,
+            description: "Larger animals or creatures.",
+          },
+          {
+            label: "Complex Creature",
+            amount: 65,
+            description: "Elaborate fantasy creatures or monsters.",
+          },
+          {
+            label: "Exceptional Creature",
+            custom: true,
+            description: "Particularly large or intricate creatures.",
+          },
+        ],
+      },
+      "Mounts & Large Creatures": {
+        options: [
+          {
+            label: "Simple Mount",
+            amount: 50,
+            description: "A standard animal or simplified mount.",
+          },
+          {
+            label: "Detailed Mount",
+            amount: 75,
+            description: "A detailed creature with additional equipment.",
+          },
+          {
+            label: "Complex Fantasy Mount",
+            amount: 100,
+            description:
+              "An elaborate dragon, magical beast or armoured creature.",
+          },
+          {
+            label: "Exceptional Creature",
+            custom: true,
+            description:
+              "Large-scale creatures requiring extensive anatomical work.",
+          },
+        ],
+      },
+      "Advanced Lighting": {
+        options: [
+          {
+            label: "Additional Light Sources",
+            amount: 15,
+            description:
+              "Multiple distinct light sources interacting with the character.",
+          },
+          {
+            label: "Complex Lighting",
+            amount: 30,
+            description:
+              "Coloured reflections, elaborate cast shadows or dramatic light interactions.",
+          },
+          {
+            label: "Advanced Lighting",
+            amount: 50,
+            description:
+              "Multiple interacting light sources and extensive environmental reflections.",
+          },
+          {
+            label: "Exceptional Lighting",
+            custom: true,
+            description: "Particularly demanding lighting arrangements.",
+          },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          {
+            label: "Subtle Effects",
+            amount: 10,
+            description: "Localised magical effects or small auras.",
+          },
+          {
+            label: "Moderate Effects",
+            amount: 20,
+            description: "Flames, smoke, magical energy or spell effects.",
+          },
+          {
+            label: "Complex Effects",
+            amount: 40,
+            description:
+              "Elaborate spells interacting with the characters and environment.",
+          },
+          {
+            label: "Advanced Effects",
+            amount: 65,
+            description:
+              "Large-scale magical phenomena or extensive supernatural effects.",
+          },
+          {
+            label: "Exceptional Effects",
+            custom: true,
+            description: "Effects requiring extensive additional illustration.",
+          },
+        ],
+      },
+      "Weather & Atmospheric Effects": {
+        options: [
+          {
+            label: "Moderate Weather",
+            amount: 15,
+            description: "Detailed rain, snowfall or wind effects.",
+          },
+          {
+            label: "Complex Weather",
+            amount: 30,
+            description:
+              "Heavy storms, blowing snow or elaborate environmental particles.",
+          },
+          {
+            label: "Advanced Atmospheric Effects",
+            amount: 50,
+            description:
+              "Severe weather or extensive atmospheric interactions.",
+          },
+        ],
+      },
+      "Decorative Frame": {
+        options: [
+          {
+            label: "Simple Frame",
+            amount: 15,
+            description: "A simple decorative border.",
+          },
+          {
+            label: "Detailed Ornamental Frame",
+            amount: 30,
+            description: "Gothic, floral or fantasy-inspired ornaments.",
+          },
+          {
+            label: "Highly Detailed Frame",
+            amount: 50,
+            description: "An elaborate personalised frame.",
+          },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          {
+            label: "Minor Colour Variation",
+            percent: 10,
+            description: "Changes to selected colours.",
+          },
+          {
+            label: "Complete Recolour",
+            percent: 20,
+            description: "A different overall colour scheme.",
+          },
+          {
+            label: "Complex Recolour",
+            custom: true,
+            description: "Extensive colour, lighting or material adjustments.",
+          },
+        ],
+      },
+      "Alternative Lighting & Atmosphere": {
+        options: [
+          {
+            label: "Moderate Lighting Variation",
+            percent: 25,
+            description: "Changes to the mood or colour of existing lighting.",
+          },
+          {
+            label: "Day / Night Variation",
+            percent: 40,
+            description: "Substantial changes to lighting and atmosphere.",
+          },
+          {
+            label: "Complex Relighting",
+            custom: true,
+            description: "Extensive redrawing or changes to shadows.",
+          },
+        ],
+      },
+      "Alternative Composition": { custom: true },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. Percentages are calculated from the price of your chosen art finish. A final quote will be provided before payment.",
+  },
+};
+
+// Usage licences. Personal and non-commercial use is always included; content
+// creator use costs 30% of the base price unless the commission already covers
+// it, and commercial use costs 100%. Merchandise starts at 200%, while
+// exclusive licences and copyright transfers are always a custom quote.
+const licenceTiers = [
+  {
+    name: "Personal & Non-Commercial Use",
+    price: "Included",
+    summary:
+      "For private use and public display on personal, non-monetised accounts.",
+    uses: [
+      "Personal wallpaper",
+      "Personal collection",
+      "Gift for a loved one",
+      "Private character profile",
+      "Print for strictly personal use",
+      "Private roleplay games",
+      "Discord profile picture",
+      "Instagram, Bluesky or X avatar",
+      "Personal banner",
+      "Posts on non-monetised accounts",
+      "Public showcase of an original character",
+      "Community and roleplay profiles",
+    ],
+    note: "This licence does not allow using the artwork to promote a business, a product or a monetised account.",
+  },
+  {
+    name: "Content Creator Use",
+    price: "+30%",
+    summary:
+      "For content creators using the artwork on monetised channels and platforms.",
+    uses: [
+      "Monetised Twitch channels",
+      "Monetised YouTube channels",
+      "Subscriber emotes and badges",
+      "PNGTubers",
+      "Visual identity of an independent streamer",
+      "Streaming overlays and graphic elements",
+      "Posts and content monetised on social media",
+    ],
+    note: "This licence does not include the sale of derived products or advertising campaigns for third-party brands.",
+  },
+  {
+    name: "Commercial Use",
+    price: "+100%",
+    summary: "For business-related and commercial applications.",
+    uses: [
+      "Company promotion",
+      "Advertising campaigns",
+      "Professional websites",
+      "Promotional illustrations",
+      "Marketing materials",
+      "Brand visuals",
+      "Commercial editorial use agreed in the licence",
+    ],
+  },
+  {
+    name: "Merchandise & Resale",
+    price: "From +200%",
+    summary:
+      "For the reproduction and sale of products featuring the commissioned artwork.",
+    uses: [
+      "T-shirts and clothing",
+      "Posters and prints",
+      "Physical stickers for sale",
+      "Keychains and other derived products",
+      "Paid digital products",
+      "Illustrations integrated into games or commercial products",
+    ],
+    note: "This is a starting price. I will always ask for details about the project, quantities, formats and distribution before confirming a final quote.",
+  },
+  {
+    name: "Exclusive Licence",
+    price: "Custom Quote",
+    summary:
+      "An exclusive licence under the conditions agreed in writing before payment.",
+    uses: [],
+  },
+  {
+    name: "Copyright Transfer",
+    price: "Custom Quote",
+    summary:
+      "A full transfer of the copyright, under the conditions agreed in writing before payment.",
+    uses: [],
+  },
+];
+
+const usageGroupTitle = "Usage Rights";
+const usageRightsIcon = "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4";
+const usageTierNames = licenceTiers.map((licence) => licence.name);
+// Commissions whose price already covers standard content creator use
+const creatorUseIncluded = ["Emotes", "Stickers", "Twitch badges", "PNGTuber"];
+
+const usageDescriptions = {
+  "Personal & Non-Commercial Use":
+    "Private use, plus display on personal, non-monetised accounts such as profile pictures, banners and posts.",
+  "Content Creator Use":
+    "Monetised Twitch and YouTube channels, overlays, subscriber emotes and badges, and monetised social media content.",
+  "Commercial Use":
+    "Company promotion, advertising, professional websites, marketing materials and brand visuals.",
+  "Merchandise & Resale":
+    "Products featuring the artwork that are made for sale. A starting price, confirmed by a custom quote.",
+  "Exclusive Licence":
+    "An exclusive licence under the conditions agreed in writing.",
+  "Copyright Transfer":
+    "A full transfer of the copyright, under the conditions agreed in writing.",
+};
+Object.assign(sharedAddOnDescriptions, usageDescriptions);
+
+// Every commission gets the same licences, priced by what it already covers
+Object.keys(commissionEstimates).forEach((name) => {
+  const creatorIsIncluded = creatorUseIncluded.includes(name);
+
+  commissionAddOnGroups[name].push({
+    title: usageGroupTitle,
+    icon: usageRightsIcon,
+    single: true,
+    description: `${
+      creatorIsIncluded
+        ? "Personal, non-commercial and standard content creator use are included."
+        : "Personal and non-commercial use is included."
+    } Percentages are calculated from your base price, before other extras.`,
+    items: usageTierNames,
+  });
+
+  Object.assign(commissionEstimates[name].addOns, {
+    "Personal & Non-Commercial Use": 0,
+    "Content Creator Use": creatorIsIncluded
+      ? 0
+      : { percent: 30, onOrder: true },
+    "Commercial Use": { percent: 100, onOrder: true },
+    "Merchandise & Resale": { percent: 200, from: true, onOrder: true },
+    "Exclusive Licence": { custom: true },
+    "Copyright Transfer": { custom: true },
+  });
+});
+
+// What commissions cover, shown on the page and in every pop-up
+const drawingScopeNote =
+  "If you’re unsure whether your idea is something I can draw, feel free to contact me before ordering. I reserve the right to decline a request that I’m not comfortable with or that doesn’t fit my style.";
+
+const drawingScope = {
+  will: {
+    title: "What I will draw",
+    items: [
+      "Original characters and fan art",
+      "Fantasy characters, including elves, demons, monsters and other humanoid or creature characters",
+      "Character portraits, outfits, accessories and props",
+      "Single characters or small groups",
+      "Mild blood or dark themes",
+    ],
+  },
+  wont: {
+    title: "What I won't draw",
+    items: [
+      "NSFW or explicit sexual content",
+      "Fetish content",
+      "Hate symbols or content promoting discrimination",
+      "Extremely graphic violence or gore",
+      "Complex machinery or highly detailed vehicles",
+    ],
+  },
+};
+
+// Terms shown at the bottom of every commission pop-up
+const generalTerms = [
+  {
+    title: "Pricing & Estimates",
+    paragraphs: [
+      "The displayed total is an estimated price based on your selected options. Final pricing may vary depending on the complexity, scope and specific requirements of your commission.",
+      'All requests are reviewed individually before acceptance. Selecting an option marked as "Custom Quote" requires a personalised price assessment.',
+      "No payment is required until the final quote has been confirmed.",
+    ],
+  },
+  {
+    title: "Customisation & Additional Versions",
+    paragraphs: [
+      "Initial artistic choices within the scope of your selected commission are included in the base price.",
+      "Additional fees apply only to extra artwork, alternative versions or elements requiring work beyond the standard commission scope.",
+      "Alternative versions are delivered independently unless otherwise agreed. Combinations of multiple variations may require additional fees.",
+      "The same design element will not be charged twice under different add-on categories.",
+    ],
+  },
+  {
+    title: "Percentage-Based Add-ons",
+    paragraphs: [
+      "Percentage-based fees are calculated using the relevant artwork or character costs, depending on the selected add-on.",
+      "Unrelated add-ons, shared backgrounds and previously purchased alternative versions are excluded from the calculation unless otherwise specified.",
+      "All applicable fees will be reflected in your final personalised quote.",
+    ],
+  },
+  {
+    title: "Digital Delivery",
+    paragraphs: [
+      "All commissions are delivered digitally. No physical products will be shipped.",
+      "Final files are provided in the formats appropriate to your selected commission type. Additional file formats, editable source files or specialised export requirements must be requested before payment and may incur additional fees.",
+    ],
+  },
+  {
+    title: "Content Guidelines",
+    paragraphs: [
+      "Commissions cover original characters, fan art, fantasy characters and creatures, portraits, outfits, accessories and props, in single characters or small groups. Mild blood and dark themes are welcome.",
+      "I do not draw NSFW or explicit sexual content, fetish content, hate symbols or content promoting discrimination, extremely graphic violence or gore, or complex machinery and highly detailed vehicles.",
+      drawingScopeNote,    ],
+  },
+  {
+    title: "Usage Rights",
+    paragraphs: [
+      "Usage rights depend on the selected commission type and agreed licence. Every commission includes Personal & Non-Commercial Use, including display on personal, non-monetised social media accounts.",
+      "Licence percentages are calculated from the base price of your commission (art finish or pack), before other extras. Emotes, stickers, Twitch badges and PNGTubers also include standard content creator use.",
+      "Sharing your commission on social media with credit to the artist is always free and never requires an additional licence.",
+      "Purchasing a commission does not automatically transfer copyright or exclusive ownership of the artwork.",
+    ],
+    licences: licenceTiers,
+  },
+  {
+    title: "Terms of Service",
+    paragraphs: [
+      "Submitting a commission request does not guarantee acceptance or reserve a commission slot.",
+      "By proceeding with an approved commission and submitting payment, you agree to the confirmed project scope, final price and applicable Terms of Service.",
+      "Please review the full Terms of Service before placing your order.",
+    ],
+  },
+];
+
+// Conditions for commissions without a price estimate yet
+const commissionTerms = {
+  "Full-body": [
+    "Each full-body commission includes one complete character illustration, a custom pose, facial expression, outfit and your selected art finish.",
+    "Standard clothing, anatomy, fantasy features and simple accessories are included in the base price.",
+    "Additional fees may apply to elaborate character designs, complex anatomy, backgrounds, weapons, creatures and visual effects.",
+    "Alternative poses, outfits, hairstyles and colour schemes are delivered as separate artwork.",
+    "Additional characters are priced individually according to their respective complexity. Shared background elements are charged only once.",
+    "Original character and outfit designs are not included unless specifically requested and quoted.",
+    "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    "All prices are estimates and are subject to final confirmation before payment.",
+  ],
 };
 
 const tabs = ["home", "portfolio", "commissions"];
@@ -3467,29 +5777,70 @@ function ArtPortfolio() {
   );
 }
 
-function CommissionItem({ name, later, onSelect }) {
+function CommissionItem({ name, category, later, onSelect }) {
   const from = later ? undefined : commissionPrices[name]?.from;
+  const id = useId();
+  const icon =
+    category === "Emotes & creator assets"
+      ? "M4 4h16v10l-6 6H4zM20 14h-6v6M8 9h.01M14 9h.01M8 12c1 2 4 2 5 0"
+      : category === "Character design"
+        ? "M4 4h16v16H4zM4 10h16M12 10v10"
+        : category === "Scene Commissions"
+          ? "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M15 8h.01"
+          : "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 21a7 7 0 0 1 14 0";
 
   return (
     <li>
-      <Tooltip
-        classNames={{ tooltip: "commission-tooltip" }}
-        events={{ hover: true, focus: true, touch: false }}
-        label={commissionDescriptions[name]}
-        multiline
-        w={220}
-        withArrow
+      <button
+        aria-describedby={`${id}-description${from ? ` ${id}-price` : ""}`}
+        aria-haspopup="dialog"
+        aria-labelledby={id}
+        className={`commission-card${later ? " commission-card--later" : ""}`}
+        onClick={() => onSelect(name)}
+        type="button"
       >
-        <button
-          aria-haspopup="dialog"
-          className={`commission-item${later ? " commission-item--later" : ""}`}
-          onClick={() => onSelect(name)}
-          type="button"
-        >
-          {name}
-          {from && <span className="commission-item-price">€{from}+</span>}
-        </button>
-      </Tooltip>
+        {later ? (
+          <span className="commission-upcoming-symbol">
+            <svg
+              aria-hidden="true"
+              className="commission-upcoming-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d={icon} />
+            </svg>
+          </span>
+        ) : (
+          <span className="commission-card-visual">Images coming soon</span>
+        )}
+        <span className="commission-card-copy">
+          <span className="commission-card-title" id={id}>
+            {name}
+          </span>
+          <span
+            className="commission-card-description"
+            id={`${id}-description`}
+          >
+            {commissionDescriptions[name]}
+          </span>
+        </span>
+        <span className="commission-card-footer">
+          {from && (
+            <span className="commission-card-price" id={`${id}-price`}>
+              From <strong>€{from}</strong>
+            </span>
+          )}
+          <span className="commission-card-action">
+            {later && (
+              <span className="commission-card-action-label">
+                Preview details
+              </span>
+            )}
+            <span className="commission-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </span>
+      </button>
     </li>
   );
 }
@@ -3788,6 +6139,29 @@ const formatEuros = (amount) => `€${amount.toFixed(2)}`;
 const formatShortEuros = (amount) =>
   Number.isInteger(amount) ? `€${amount}` : formatEuros(amount);
 
+// Gives add-ons priced by character format or art finish the amount that
+// applies to the current choice
+function resolveAmounts(addOns, format, finish) {
+  const resolve = (price) => {
+    if (price?.formatAmounts) {
+      return { ...price, amount: price.formatAmounts[format] };
+    }
+    if (price?.finishAmounts) {
+      return { ...price, amount: price.finishAmounts[finish] };
+    }
+    return price;
+  };
+
+  return Object.fromEntries(
+    Object.entries(addOns).map(([item, price]) => [
+      item,
+      price?.options
+        ? { ...price, options: price.options.map(resolve) }
+        : resolve(price),
+    ]),
+  );
+}
+
 const maxPackSize = 100;
 
 // Prices any number of items along the fixed packs, so that each extra one
@@ -3844,11 +6218,17 @@ function CommissionEstimate({ name, groups, estimate }) {
   const [variants, setVariants] = useState({});
   const [packIndex, setPackIndex] = useState(0);
   const [type, setType] = useState(estimate.types?.[0].label);
+  const [format, setFormat] = useState(estimate.formats?.[0].label);
   const [quantity, setQuantity] = useState("2");
   const [breakdownOpened, setBreakdownOpened] = useState(false);
   const breakdownId = useId();
 
-  const basePrice = estimate.finishes[finish];
+  // Finish prices follow the chosen character format when there is one
+  const finishPrices = estimate.formats
+    ? estimate.formats.find((option) => option.label === format).prices
+    : estimate.finishes;
+  const basePrice = finishPrices[finish];
+  const addOns = resolveAmounts(estimate.addOns, format, finish);
   const pack = estimate.packs?.[packIndex];
   const packCount = Math.min(
     maxPackSize,
@@ -3866,30 +6246,38 @@ function CommissionEstimate({ name, groups, estimate }) {
   const startingPrice = pack ? getPackPrice(pack) : basePrice;
   // How many designs the order holds, for add-ons priced for each of them
   const unitCount = pack ? (pack.size ?? packCount) : 1;
-  const getPriceAmount = (price) => {
+  const getPriceAmount = (price, base = basePrice) => {
     if (!price || price.custom) return 0;
     if (price.perUnit) return price.amount * unitCount;
-    if (price.percent) return getPercentAmount(price, basePrice);
+    // Licences follow the whole starting price (chosen pack included)
+    if (price.percent) {
+      return getPercentAmount(price, price.onOrder ? startingPrice : base);
+    }
     return price.amount ?? price;
   };
+  const getBase = (price) => (price?.onOrder ? startingPrice : basePrice);
   const getVariant = (item) =>
-    variants[item] ?? estimate.addOns[item].defaultOption ?? 0;
+    variants[item] ?? addOns[item].defaultOption ?? 0;
   // The price that applies to an add-on, following the size picked for it
   const getPrice = (item) => {
-    const price = estimate.addOns[item];
+    const price = addOns[item];
     return price?.options ? price.options[getVariant(item)] : price;
   };
   const getAmount = (item) => getPriceAmount(getPrice(item));
   // Add-ons with options show their lowest price until ticked
   const getPriceLabel = (item) => {
-    const price = estimate.addOns[item];
+    const price = addOns[item];
     if (price?.perUnit) {
       return extras.includes(item)
         ? `+${formatEuros(getAmount(item))}`
         : `+€${price.amount} per ${estimate.unit}`;
     }
     if (!price?.options) {
-      return formatAddOnPrice(price, basePrice, estimate.hidePercentAmounts);
+      return formatAddOnPrice(
+        price,
+        getBase(price),
+        estimate.hidePercentAmounts,
+      );
     }
     if (extras.includes(item)) {
       const { custom, from } = getPrice(item);
@@ -3899,9 +6287,16 @@ function CommissionEstimate({ name, groups, estimate }) {
     const priced = price.options.filter((option) => !option.custom);
     return `From +${formatEuros(Math.min(...priced.map(getPriceAmount)))}`;
   };
-  const isUnavailable = (item) =>
+  // Colour-only add-ons need a colour finish; others need another add-on first
+  const needsColour = (item) =>
     Boolean(estimate.colourOnly?.includes(item)) &&
     !estimate.colourFinishes.includes(finish);
+  const needsCompanion = (item) =>
+    Boolean(estimate.requires?.[item]) &&
+    !estimate.requires[item].some((other) => extras.includes(other));
+  const isUnavailable = (item) => needsColour(item) || needsCompanion(item);
+  const getUnavailableLabel = (item) =>
+    needsColour(item) ? "Colour finishes only" : "Add a companion first";
   const isPicked = (item) => extras.includes(item) && !isUnavailable(item);
   const sumAmounts = (items) =>
     items.reduce((sum, item) => sum + getAmount(item), 0);
@@ -3913,14 +6308,46 @@ function CommissionEstimate({ name, groups, estimate }) {
   const backgroundPrice = getAmount(background);
   const addOnsPrice = sumAmounts(addOnItems);
   const hasUnpriced = [background, ...addOnItems].some(
-    (item) =>
-      item && (estimate.addOns[item] === undefined || getPrice(item)?.custom),
+    (item) => item && (addOns[item] === undefined || getPrice(item)?.custom),
   );
 
+  // Packages are combinations of the options above, so their price is the sum
+  // of those options rather than a figure of its own
+  const getPresetPrice = (preset) => {
+    const base = finishPrices[preset.finish];
+    return preset.extras.reduce((sum, item) => {
+      const price = addOns[item];
+      const option = price?.options
+        ? price.options[preset.variants?.[item] ?? price.defaultOption ?? 0]
+        : price;
+      return sum + getPriceAmount(option, base);
+    }, base);
+  };
+  const isPresetActive = (preset) => {
+    const picked = extras.filter(isPicked);
+    return (
+      finish === preset.finish &&
+      picked.length === preset.extras.length &&
+      preset.extras.every(
+        (item) =>
+          picked.includes(item) &&
+          (!addOns[item].options ||
+            getVariant(item) === (preset.variants?.[item] ?? 0)),
+      )
+    );
+  };
+
+  function applyPreset(preset) {
+    setFinish(preset.finish);
+    setExtras(preset.extras);
+    setVariants(preset.variants ?? {});
+  }
+
   function getLineValue(item) {
-    if (estimate.addOns[item] === undefined || getPrice(item)?.custom) {
+    if (addOns[item] === undefined || getPrice(item)?.custom) {
       return "On request";
     }
+    if (addOns[item] === 0) return "Included";
     return formatEuros(getAmount(item));
   }
 
@@ -3931,6 +6358,7 @@ function CommissionEstimate({ name, groups, estimate }) {
     setVariants({});
     setPackIndex(0);
     setType(estimate.types?.[0].label);
+    setFormat(estimate.formats?.[0].label);
     setQuantity("2");
   }
 
@@ -3958,12 +6386,57 @@ function CommissionEstimate({ name, groups, estimate }) {
             Reset
           </button>
         </div>
+        {estimate.presets && (
+          <AddOnGroup
+            description={estimate.presetsDescription}
+            icon={packAddOnIcon}
+            listClassName="commission-options commission-finish-options"
+            title={estimate.presetsTitle}
+          >
+            {estimate.presets.map((preset) => (
+              <EstimateOption
+                checked={isPresetActive(preset)}
+                className="commission-option--finish"
+                detail={preset.detail}
+                key={preset.label}
+                label={preset.label}
+                name="package"
+                onChange={() => applyPreset(preset)}
+                price={formatShortEuros(getPresetPrice(preset))}
+                type="radio"
+              />
+            ))}
+          </AddOnGroup>
+        )}
+
+        {estimate.formats && (
+          <AddOnGroup
+            icon={characterAddOnIcon}
+            listClassName="commission-options commission-finish-options"
+            title="Character Format"
+          >
+            {estimate.formats.map((option) => (
+              <EstimateOption
+                checked={format === option.label}
+                className="commission-option--finish"
+                detail={option.description}
+                key={option.label}
+                label={option.label}
+                name="character-format"
+                onChange={() => setFormat(option.label)}
+                price={`€${option.prices[finish]}`}
+                type="radio"
+              />
+            ))}
+          </AddOnGroup>
+        )}
+
         <AddOnGroup
           icon={artFinishIcon}
           listClassName="commission-options commission-finish-options"
           title="Art Finish"
         >
-          {Object.entries(estimate.finishes).map(([item, price]) => (
+          {Object.entries(finishPrices).map(([item, price]) => (
             <EstimateOption
               checked={finish === item}
               className="commission-option--finish"
@@ -4068,7 +6541,7 @@ function CommissionEstimate({ name, groups, estimate }) {
               title={group.title}
             >
               {group.items.map((item) => {
-                const options = estimate.addOns[item]?.options;
+                const options = addOns[item]?.options;
                 const checked = group.single
                   ? choices[group.title] === item
                   : isPicked(item);
@@ -4087,13 +6560,15 @@ function CommissionEstimate({ name, groups, estimate }) {
                       group.single ? choose(item) : toggleExtra(item)
                     }
                     price={
-                      unavailable ? "Colour finishes only" : getPriceLabel(item)
+                      unavailable
+                        ? getUnavailableLabel(item)
+                        : getPriceLabel(item)
                     }
                     type={group.single ? "radio" : "checkbox"}
                   >
                     {options && checked && (
                       <AddOnVariants
-                        basePrice={basePrice}
+                        basePrice={getBase(options[0])}
                         hidePercentAmounts={estimate.hidePercentAmounts}
                         item={item}
                         onSelect={(index) =>
@@ -4113,13 +6588,7 @@ function CommissionEstimate({ name, groups, estimate }) {
           );
         })}
 
-        {estimate.terms && (
-          <div className="commission-terms">
-            {estimate.terms.map((term) => (
-              <p key={term}>{term}</p>
-            ))}
-          </div>
-        )}
+        <CommissionTerms terms={estimate.terms} />
       </CommissionLayout>
 
       <footer className="commission-estimate-bar">
@@ -4165,6 +6634,7 @@ function CommissionEstimate({ name, groups, estimate }) {
                 {pack && `${pack.label} · `}
                 {pack?.chooseQuantity && `${packCount} ${estimate.unit}s · `}
                 {type && `${type} · `}
+                {format && `${format} · `}
                 {finish}
               </dt>
               <dd>
@@ -4185,10 +6655,9 @@ function CommissionEstimate({ name, groups, estimate }) {
               <div key={item}>
                 <dt>
                   {item}
-                  {estimate.addOns[item]?.options &&
-                    ` · ${getPrice(item).label}`}
-                  {estimate.addOns[item]?.perUnit &&
-                    ` · ${unitCount} × €${estimate.addOns[item].amount}`}
+                  {addOns[item]?.options && ` · ${getPrice(item).label}`}
+                  {addOns[item]?.perUnit &&
+                    ` · ${unitCount} × €${addOns[item].amount}`}
                 </dt>
                 <dd>{getLineValue(item)}</dd>
               </div>
@@ -4200,6 +6669,51 @@ function CommissionEstimate({ name, groups, estimate }) {
           Final quote confirmed before payment.
         </p>
       </footer>
+    </>
+  );
+}
+
+// Conditions listed under the extras, followed by the terms shared by every
+// commission
+function CommissionTerms({ terms }) {
+  return (
+    <>
+      {terms && (
+        <div className="commission-terms">
+          {terms.map((term) => (
+            <p key={term}>{term}</p>
+          ))}
+        </div>
+      )}
+      <details className="commission-general-terms">
+        <summary>
+          General terms &amp; policies <span aria-hidden="true">+</span>
+        </summary>
+        {generalTerms.map((section) => (
+          <section key={section.title}>
+            <h4>{section.title}</h4>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            {section.licences?.map((licence) => (
+              <div className="commission-licence" key={licence.name}>
+                <h5>
+                  {licence.name} <span>{licence.price}</span>
+                </h5>
+                <p className="commission-licence-summary">{licence.summary}</p>
+                {licence.uses.length > 0 && (
+                  <ul>
+                    {licence.uses.map((use) => (
+                      <li key={use}>{use}</li>
+                    ))}
+                  </ul>
+                )}
+                {licence.note && <p>{licence.note}</p>}
+              </div>
+            ))}
+          </section>
+        ))}
+      </details>
     </>
   );
 }
@@ -4228,6 +6742,7 @@ function CommissionOptions({ name }) {
         ) : (
           <CommissionList title="Optional add-ons" />
         )}
+        <CommissionTerms terms={commissionTerms[name]} />
       </CommissionLayout>
       {commissionPrices[name] && (
         <footer className="commission-estimate-bar">
@@ -4335,24 +6850,66 @@ function CommissionModal({ name, opened, onClose }) {
   );
 }
 
-function CommissionType({ type, onSelect }) {
+function CommissionCategory({ type, onSelect }) {
+  const id = useId();
+  const creatorAssets = type.title === "Emotes & creator assets";
+
   return (
-    <li className="commission-type">
-      <h3 className="commission-type-title">{type.title}</h3>
-      {type.available.length > 0 && (
-        <ul className="commission-items">
-          {type.available.map((item) => (
-            <CommissionItem key={item} name={item} onSelect={onSelect} />
-          ))}
-        </ul>
-      )}
-      <p className="commission-later-label">Coming later</p>
-      <ul className="commission-items">
-        {type.later.map((item) => (
-          <CommissionItem key={item} later name={item} onSelect={onSelect} />
+    <section className="commission-category-panel" aria-labelledby={id}>
+      <header className="commission-category-header">
+        <h3 id={id}>{creatorAssets ? "Creator assets" : type.title}</h3>
+        <span>
+          {creatorAssets ? "For your community" : "Portraits & icons"}
+        </span>
+      </header>
+      <ul className="commission-catalog" aria-labelledby={id}>
+        {type.available.map((name) => (
+          <CommissionItem
+            category={type.title}
+            key={name}
+            name={name}
+            onSelect={onSelect}
+          />
         ))}
       </ul>
-    </li>
+    </section>
+  );
+}
+
+function CommissionCatalog({ later = false, onSelect, labelledBy }) {
+  if (!later) {
+    return (
+      <div className="commission-category-panels">
+        {commissionTypes
+          .filter((type) => type.available.length > 0)
+          .map((type) => (
+            <CommissionCategory
+              key={type.title}
+              onSelect={onSelect}
+              type={type}
+            />
+          ))}
+      </div>
+    );
+  }
+
+  return (
+    <ul
+      aria-labelledby={labelledBy}
+      className="commission-catalog commission-catalog--upcoming"
+    >
+      {commissionTypes.flatMap((type) =>
+        type.later.map((name) => (
+          <CommissionItem
+            category={type.title}
+            key={name}
+            later
+            name={name}
+            onSelect={onSelect}
+          />
+        )),
+      )}
+    </ul>
   );
 }
 
@@ -4367,60 +6924,220 @@ function CommissionsInfo() {
   }
 
   return (
-    <section aria-labelledby="commissions-title" className="art-portfolio">
-      <div className="section-header">
-        <div className="section-header-top">
-          <span aria-hidden="true" className="section-rune">
-            ◇
+    <section aria-labelledby="commissions-title" className="commissions-page">
+      <header className="commissions-intro">
+        <div className="commissions-intro-top">
+          <span className="commissions-eyebrow">
+            <span aria-hidden="true">◇</span> Commissions
           </span>
-          <h1 className="section-title" id="commissions-title">
-            Commissions
-          </h1>
-          <div className="section-line" />
+          <span className="commissions-status">
+            Opening soon · around mid-December
+          </span>
         </div>
-        <p className="section-subtitle">Custom artwork requests</p>
-      </div>
+        <h1 id="commissions-title">Art made for your world.</h1>
+        <p className="commissions-intro-description">
+          Character art, expressive emotes, and custom creator assets. Explore
+          the options and find the right fit for your next idea.
+        </p>
+        <div className="commissions-intro-actions">
+          <Anchor
+            className="commissions-primary-link"
+            href="https://ko-fi.com/bloderyn"
+            rel="noopener noreferrer"
+            target="_blank"
+            underline="never"
+          >
+            <img alt="" aria-hidden="true" src={koFiIcon} /> Visit my Ko-fi{" "}
+            <span aria-hidden="true">↗</span>
+          </Anchor>
+          <Anchor
+            className="commissions-secondary-link"
+            href="https://discord.gg/EYCjykdHks"
+            rel="noopener noreferrer"
+            target="_blank"
+            underline="never"
+          >
+            Updates on Discord&nbsp;
+            <span aria-hidden="true">↗</span>
+          </Anchor>
+        </div>
+      </header>
 
-      <div className="art-gallery-empty">
-        <span aria-hidden="true" className="art-gallery-ornament">
-          ✧
-        </span>
-        <h2>Coming soon</h2>
-        <Text component="p">
-          This tab is a work in progress for the next few weeks. Commissions
-          will come to the website once it is done. For now, they will be on
-          Ko-fi, opening around mid-December.
-        </Text>
-        <Anchor
-          className="art-gallery-link"
-          href="https://ko-fi.com/bloderyn"
-          rel="noopener noreferrer"
-          target="_blank"
-          underline="never"
-        >
-          Visit my Ko-fi <span aria-hidden="true">↗</span>
-        </Anchor>
-        <Anchor
-          className="art-gallery-link"
-          href="https://discord.gg/EYCjykdHks"
-          rel="noopener noreferrer"
-          target="_blank"
-          underline="never"
-        >
-          Commission updates and news on Discord&nbsp;
-          <span aria-hidden="true">↗</span>
-        </Anchor>
-      </div>
+      <section
+        className="commissions-section"
+        aria-labelledby="commission-types-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-types-title">Explore commissions</h2>
+          <span className="commissions-section-tag">Planned for launch</span>
+        </div>
+        <p className="commissions-section-description">
+          Choose a type to see finishes, extras, and an estimated price.
+        </p>
+        <CommissionCatalog
+          labelledBy="commission-types-title"
+          onSelect={openItem}
+        />
+      </section>
 
-      <h2 className="commission-types-heading" id="commission-types-title">
-        What will come in my commissions
-      </h2>
-      <p className="commission-types-hint">Select an item for more details</p>
-      <ul aria-labelledby="commission-types-title" className="commission-types">
-        {commissionTypes.map((type) => (
-          <CommissionType key={type.title} onSelect={openItem} type={type} />
-        ))}
-      </ul>
+      <section
+        className="commissions-section commissions-upcoming"
+        aria-labelledby="commission-upcoming-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-upcoming-title">Coming later</h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <p className="commissions-section-description">
+          More ways to bring your ideas to life. Preview these future offerings
+          while they take shape.
+        </p>
+        <CommissionCatalog
+          labelledBy="commission-upcoming-title"
+          later
+          onSelect={openItem}
+        />
+      </section>
+
+      <section
+        className="commissions-section"
+        aria-labelledby="commission-scope-title"
+      >
+        <div className="commissions-section-heading">
+          <h2 id="commission-scope-title">What I draw</h2>
+          <span aria-hidden="true" className="commissions-section-rule" />
+        </div>
+        <div className="commission-scope">
+          {Object.entries(drawingScope).map(([key, group]) => (
+            <div
+              className={`commission-scope-card commission-scope-card--${key}`}
+              key={key}
+            >
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="commission-scope-note">{drawingScopeNote}</p>
+      </section>
+
+      <div className="commissions-details">
+        <section
+          className="commissions-section"
+          aria-labelledby="commission-process-title"
+        >
+          <div className="commissions-section-heading">
+            <h2 id="commission-process-title">How it works</h2>
+            <span aria-hidden="true" className="commissions-section-rule" />
+          </div>
+          <ol className="commission-process">
+            <li>
+              <span className="commission-process-number" aria-hidden="true">
+                01
+              </span>
+              <div>
+                <h3>Find your fit</h3>
+                <p>Choose a commission type and see what’s included.</p>
+              </div>
+            </li>
+            <li>
+              <span className="commission-process-number" aria-hidden="true">
+                02
+              </span>
+              <div>
+                <h3>Make it yours</h3>
+                <p>Explore finishes and extras to build your estimate.</p>
+              </div>
+            </li>
+            <li>
+              <span className="commission-process-number" aria-hidden="true">
+                03
+              </span>
+              <div>
+                <h3>Request on Ko-fi</h3>
+                <p>
+                  When commissions open, share your idea on Ko-fi. Your final
+                  quote is confirmed before payment.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section
+          className="commissions-section"
+          aria-labelledby="commission-faq-title"
+        >
+          <div className="commissions-section-heading">
+            <h2 id="commission-faq-title">A few things to know</h2>
+            <span aria-hidden="true" className="commissions-section-rule" />
+          </div>
+          <div className="commission-faq">
+            <details>
+              <summary>
+                Where can I request a commission?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Requests will be handled through{" "}
+                <a
+                  href="https://ko-fi.com/bloderyn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  my Ko-fi
+                </a>
+                , with commissions planned to open around mid-December. Follow{" "}
+                <a
+                  href="https://discord.gg/EYCjykdHks"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Discord
+                </a>{" "}
+                for announcements.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Is the estimate the final price?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Prices are starting estimates and may vary with complexity and
+                the chosen finish. Extras marked “Price on request” need a
+                custom quote. The final price is confirmed before payment.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What is included in my commission?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Open a commission card to see the included artwork, finish
+                choices, and file details for that type. Optional extras are
+                listed separately so you can explore what suits your idea.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Can I explore the coming-later options?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Yes. Those cards open a preview of the planned options and
+                pricing. They are future offerings and will launch later than
+                the initial selection.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
 
       <CommissionModal
         name={selected}
@@ -4462,7 +7179,7 @@ export default function App() {
       <canvas id="particles" />
 
       <Tabs
-        className="site-tabs"
+        className={`site-tabs${activeTab === "commissions" ? " site-tabs--commissions" : ""}`}
         keepMounted={false}
         onChange={selectTab}
         value={activeTab}
