@@ -7,7 +7,7 @@ import {
   Text,
   Tooltip,
 } from "@mantine/core";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { attachAvatarTilt, initializeEffects } from "./effects.js";
 import avatarImage from "./images/bloderyn.jpg";
 import artStationIcon from "./svg/artstation.svg";
@@ -121,7 +121,7 @@ const commissionTypes = [
   {
     title: "Emotes & creator assets",
     available: ["Emotes", "Stickers", "Twitch badges"],
-    later: ["PNGtuber"],
+    later: ["PNGTuber"],
   },
   {
     title: "Character design",
@@ -148,7 +148,7 @@ const commissionDescriptions = {
   Avatar: "A personalised icon designed to represent you or your character.",
   Chibis:
     "An adorable miniature version of your character with exaggerated features.",
-  PNGtuber: "A custom reactive character avatar for your streams and videos.",
+  PNGTuber: "A custom reactive character avatar for your streams and videos.",
   "Reference sheet":
     "A detailed visual guide showcasing your character's unique design.",
   "Outfit design":
@@ -175,7 +175,7 @@ const commissionDetails = {
     "A stylised character portrait specifically designed for use as a profile picture. With a strong composition, expressive features, and a clear silhouette, your avatar remains recognisable across social media, gaming platforms, and online communities.",
   Chibis:
     "A cute and stylised interpretation of your character featuring exaggerated proportions, playful expressions, and simplified details. Each chibi preserves the character's distinctive appearance and personality while adding a touch of charm and humour.",
-  PNGtuber:
+  PNGTuber:
     "A personalised character avatar designed for PNGTuber content creation. Featuring different facial expressions and speaking states, your character can react to your voice through compatible software. A creative alternative to traditional VTuber models, without the need for complex rigging.",
   "Reference sheet":
     "A personalised character reference sheet showcasing their appearance, proportions, colour palette, and distinctive features. Depending on your needs, it can include multiple views, expressions, accessories, and close-up details. Ideal for character development, roleplay, and future art commissions.",
@@ -210,7 +210,7 @@ const commissionIncludes = {
   "Full illustration": [
     "One character",
     "Custom composition and pose",
-    "Background scenery",
+    "Basic background scenery",
     "Atmospheric lighting and visual storytelling",
     "High-resolution digital artwork",
   ],
@@ -244,7 +244,7 @@ const commissionIncludes = {
     "Simplified character details",
     "Transparent or simple background",
   ],
-  PNGtuber: [
+  PNGTuber: [
     "One custom character avatar",
     "Idle and speaking states",
     "Open and closed eye variations",
@@ -274,11 +274,13 @@ const commissionAddOns = {
     },
     {
       name: "Additional Expression",
-      description: "An alternative facial expression of your character.",
+      description:
+        "Receive additional versions of your commissioned artwork featuring different facial expressions. Your original expression choice is included in the base price.",
     },
     {
       name: "Alternative Hairstyle",
-      description: "An additional version with a different hairstyle.",
+      description:
+        "Receive an additional version of your commissioned artwork featuring a different hairstyle. Your original hairstyle choice is included in the base price.",
     },
     {
       name: "Complex Character Design",
@@ -310,7 +312,7 @@ const commissionAddOns = {
       description: "Magical auras, glowing eyes, flames, or other effects.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional version with different colours.",
     },
   ],
@@ -361,7 +363,7 @@ const commissionAddOns = {
       description: "Spells, magical effects, flames, or particles.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An alternative colour scheme for the illustration.",
     },
   ],
@@ -420,7 +422,7 @@ const commissionAddOns = {
       description: "Complex spells, magical auras, and visual effects.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation.",
     },
   ],
@@ -497,7 +499,7 @@ const commissionAddOns = {
       description: "A decorative or thematic background.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation.",
     },
     {
@@ -551,7 +553,7 @@ const commissionAddOns = {
       description: "A name, short phrase, or decorative lettering.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation.",
     },
   ],
@@ -565,7 +567,7 @@ const commissionAddOns = {
       description: "An alternative expression based on an existing emote.",
     },
     {
-      name: "Color Variation",
+      name: "Colour Variation",
       description: "An alternative colour scheme for an existing emote.",
     },
     {
@@ -600,7 +602,7 @@ const commissionAddOns = {
       description: "An additional pose or gesture.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation.",
     },
     {
@@ -635,7 +637,7 @@ const commissionAddOns = {
       description: "An extra custom badge added to your order.",
     },
     {
-      name: "Color Variation",
+      name: "Colour Variation",
       description: "An alternative colour scheme based on an existing badge.",
     },
     {
@@ -659,7 +661,7 @@ const commissionAddOns = {
       description: "A channel point icon matching the badge collection.",
     },
   ],
-  PNGtuber: [
+  PNGTuber: [
     {
       name: "Additional Expression",
       description:
@@ -704,7 +706,7 @@ const commissionAddOns = {
       description: "Separate magical or decorative visual assets.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation of the model.",
     },
   ],
@@ -761,7 +763,7 @@ const commissionAddOns = {
       description: "An additional reference for the character's companion.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour scheme for the character.",
     },
     {
@@ -788,7 +790,7 @@ const commissionAddOns = {
       description: "An additional side view of the outfit.",
     },
     {
-      name: "Alternative Color Palette",
+      name: "Alternative Colour Palette",
       description: "An additional colour variation of the outfit.",
     },
     {
@@ -839,10 +841,12 @@ const commissionAddOns = {
 
 const backgroundAddOnGroup = {
   title: "Background Options",
+  // Only one option can be chosen at a time
+  single: true,
   icon: "M3 3h18v18H3zM3 17l5-5 4 4M14 8h3v3",
   items: [
     "Transparent",
-    "Solid Color",
+    "Solid Colour",
     "Gradient",
     "Decorative Background",
     "Atmospheric Background",
@@ -856,7 +860,7 @@ const visualAddOnGroup = {
   items: [
     "Decorative Frame",
     "Magic & Special Effects",
-    "Alternative Color Palette",
+    "Alternative Colour Palette",
   ],
 };
 
@@ -931,7 +935,7 @@ const commissionAddOnGroups = {
       ...backgroundAddOnGroup,
       items: [
         "Transparent",
-        "Solid Color",
+        "Solid Colour",
         "Gradient",
         "Decorative Background",
         "Atmospheric Background",
@@ -969,7 +973,6 @@ const commissionAddOnGroups = {
       title: "Environment & Background",
       icon: backgroundAddOnGroup.icon,
       items: [
-        "Simple Scenery",
         "Detailed Scenery",
         "Complex Architecture",
         "Complex Interior",
@@ -1033,7 +1036,7 @@ const commissionAddOnGroups = {
       ...backgroundAddOnGroup,
       items: [
         "Transparent",
-        "Solid Color",
+        "Solid Colour",
         "Gradient",
         "Decorative Background",
         "Themed Background",
@@ -1055,14 +1058,16 @@ const commissionAddOnGroups = {
       items: [
         "Decorative Frame",
         "Magic & Special Effects",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Custom Text",
       ],
     },
     {
       title: "Matching Avatars",
       icon: peopleAddOnIcon,
+      single: true,
       items: [
+        "Single Avatar",
         "Matching Couple Avatars",
         "Matching Friendship Avatars",
         "Matching Group Avatars",
@@ -1074,7 +1079,7 @@ const commissionAddOnGroups = {
       ...backgroundAddOnGroup,
       items: [
         "Transparent",
-        "Solid Color",
+        "Solid Colour",
         "Gradient",
         "Decorative Background",
         "Themed Background",
@@ -1108,7 +1113,7 @@ const commissionAddOnGroups = {
       icon: visualAddOnGroup.icon,
       items: [
         "Magic & Special Effects",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Custom Text",
         "Decorative Outline",
       ],
@@ -1138,7 +1143,7 @@ const commissionAddOnGroups = {
         "Additional Emote",
         "Expression Variation",
         "Pose Variation",
-        "Color Variation",
+        "Colour Variation",
         "Matching Character Variation",
       ],
     },
@@ -1182,7 +1187,7 @@ const commissionAddOnGroups = {
         "Additional Expression",
         "Alternative Pose",
         "Alternative Outfit",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Matching Sticker",
       ],
     },
@@ -1225,7 +1230,7 @@ const commissionAddOnGroups = {
       icon: "M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM7 11h.01M10 7h.01M15 7h.01",
       items: [
         "Additional Badge",
-        "Color Variation",
+        "Colour Variation",
         "Progression Stage",
         "Unique Badge Design",
         "Seasonal Variation",
@@ -1246,11 +1251,11 @@ const commissionAddOnGroups = {
       ],
     },
   ],
-  PNGtuber: [
+  PNGTuber: [
     {
       title: "Character Format",
       icon: characterAddOnIcon,
-      items: ["Headshot", "Half-body", "Full Body", "Chibi"],
+      items: ["Headshot", "Half-body", "Full-body", "Chibi"],
     },
     {
       title: "Expressions & Reactive States",
@@ -1263,13 +1268,13 @@ const commissionAddOnGroups = {
       ],
     },
     {
-      title: "Character Customization",
+      title: "Character Customisation",
       icon: outfitAddOnIcon,
       items: [
         "Alternative Pose",
         "Alternative Outfit",
         "Alternative Hairstyle",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Complex Character Design",
       ],
     },
@@ -1304,7 +1309,6 @@ const commissionAddOnGroups = {
       title: "Character Views",
       icon: viewsAddOnIcon,
       items: [
-        "Front View",
         "Back View",
         "Side View",
         "Three-Quarter View",
@@ -1317,7 +1321,7 @@ const commissionAddOnGroups = {
       items: [
         "Alternative Outfit",
         "Alternative Hairstyle",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Alternative Form",
         "Character Transformation",
       ],
@@ -1351,11 +1355,11 @@ const commissionAddOnGroups = {
         "Character Design from Scratch",
         "Existing Character Redesign",
         "Additional Design Concepts",
-        "Color Palette Exploration",
+        "Colour Palette Exploration",
       ],
     },
     {
-      title: "Sheet Customization",
+      title: "Sheet Customisation",
       icon: sheetAddOnIcon,
       items: [
         "Custom Sheet Layout",
@@ -1370,14 +1374,14 @@ const commissionAddOnGroups = {
     {
       title: "Outfit Views",
       icon: viewsAddOnIcon,
-      items: ["Front View", "Back View", "Side View", "Three-Quarter View"],
+      items: ["Back View", "Side View", "Three-Quarter View"],
     },
     {
       title: "Design Variations",
       icon: outfitAddOnIcon,
       items: [
         "Additional Outfit Concept",
-        "Alternative Color Palette",
+        "Alternative Colour Palette",
         "Seasonal Outfit Variation",
         "Alternative Clothing Pieces",
         "Complex Armour Design",
@@ -1417,6 +1421,549 @@ const commissionAddOnGroups = {
       ],
     },
   ],
+};
+
+// Used for grouped add-ons that have no description of their own above.
+const sharedAddOnDescriptions = {
+  "Single Avatar": "One avatar for one character.",
+  Transparent: "Your artwork with no background, ready to place anywhere.",
+  "Solid Colour": "A single flat colour behind the artwork.",
+  Gradient: "A soft blend of colours behind the artwork.",
+  "Decorative Background": "Custom patterns, symbols, or decorative shapes.",
+  "Themed Background": "A background designed around a theme of your choice.",
+  "Simple Scenery":
+    "A light setting that gives your character a sense of place.",
+  "Miniature Scenery": "A small themed setting around your chibi.",
+  "Detailed Scenery": "A richer environment with more depth and detail.",
+  "Complex Architecture": "Intricate buildings or structures in the scene.",
+  "Complex Interior": "A detailed indoor setting.",
+  "Detailed Landscape": "An elaborate natural or fantasy landscape.",
+  "Additional Expression": "An alternative facial expression.",
+  "Alternative Hairstyle": "An additional version with a different hairstyle.",
+  "Alternative Outfit": "An additional version featuring a different outfit.",
+  "Complex Character Design":
+    "Intricate character features, clothing, or accessories.",
+  "Complex Outfit & Armour": "Particularly intricate clothing or armour.",
+  "Character Interactions":
+    "Characters interacting with one another in the scene.",
+  "Detailed Accessories":
+    "Elaborate jewellery, headpieces, or decorative accessories.",
+  "Decorative Frame": "A custom ornamental border around the artwork.",
+  "Decorative Outline": "A stylised outline around the artwork.",
+  "Decorative Elements": "Small details such as symbols, ornaments, or shapes.",
+  "Decorative Effects":
+    "Ornamental visual details added around your character.",
+  "Magic & Special Effects": "Magical effects, glowing elements, or particles.",
+  "Glowing Elements": "Glowing details such as eyes, markings, or accessories.",
+  "Environmental Effects":
+    "Effects such as weather, mist, or drifting particles.",
+  "Combat Scene": "A battle or fight scene full of action.",
+  "Complex Composition": "A layered composition with many elements.",
+  "Detailed Weapons & Props":
+    "Elaborate weapons, books, artefacts, or other objects.",
+  "Miniature Weapons": "Tiny versions of your character's weapons.",
+  "Miniature Mount": "A small, cute version of a mount or rideable creature.",
+  "Pets & Familiars": "Include animal companions or familiars.",
+  Mounts: "Include mounts or rideable creatures.",
+  "Monsters & Creatures": "Include monsters or fantastical creatures.",
+  "Desktop Wallpaper": "A version adapted to a desktop screen.",
+  "Mobile Wallpaper": "A version adapted to a phone screen.",
+  "Print-Ready Version": "A file prepared for printing.",
+  "Alternative Aspect Ratio": "The composition adapted to a different shape.",
+  "High-Resolution Version": "A larger export of your artwork.",
+  "Matching Couple Avatars": "Coordinated avatars designed for a couple.",
+  "Matching Friendship Avatars": "Coordinated avatars designed for friends.",
+  "Matching Group Avatars": "A coordinated set of avatars for a group.",
+  "Avatar Version": "A version composed for use as a profile picture.",
+  "Emote Version": "A version adapted to stay readable at emote size.",
+  "Single Emote": "One custom emote.",
+  "Single Sticker": "One custom sticker.",
+  "Single Badge": "One custom badge.",
+  "Pack of 3": "A set of three designs.",
+  "Pack of 5": "A set of five designs.",
+  "Pack of 6": "A set of six designs.",
+  "Pack of 9": "A set of nine designs.",
+  "Pack of 10": "A set of ten designs.",
+  "Pack of 12": "A set of twelve designs.",
+  "Custom Pack": "A pack size tailored to your needs.",
+  "Custom Sticker Pack": "A sticker pack size tailored to your needs.",
+  "Custom Badge Pack": "A badge pack size tailored to your needs.",
+  "Pose Variation":
+    "An alternative pose or gesture based on an existing emote.",
+  "Matching Sticker": "A sticker designed to match your artwork.",
+  "Matching Twitch Badge": "A Twitch badge designed to match your emotes.",
+  "Printable Sticker Sheet":
+    "Your stickers arranged together on a sheet for printing.",
+  "Complex Badge Design":
+    "A more intricate badge concept requiring extra refinement.",
+  "Custom Symbols": "Original symbols designed around your channel's theme.",
+  Headshot: "Your PNGTuber framed from the shoulders up.",
+  "Half-body": "Your PNGTuber framed from the waist up.",
+  "Full-body": "Your PNGTuber shown from head to toe.",
+  Chibi: "Your PNGTuber drawn in a cute chibi style.",
+  "Alternative Eye State": "An extra variation for your character's eyes.",
+  "Special Reaction": "A unique reaction state for special moments.",
+  "Toggleable Clothing":
+    "Separate clothing pieces that can be shown or hidden.",
+  "Toggleable Weapons": "Separate weapons that can be shown or hidden.",
+  "Toggleable Magic Effects":
+    "Separate magical effects that can be shown or hidden.",
+  Mascot: "A mascot character to accompany your PNGTuber.",
+  "Additional Companion Expression": "An extra expression for your companion.",
+  "Additional Headshot": "An extra close-up of your character's head.",
+  "Character Transformation":
+    "A reference of your character in a transformed state.",
+  "Scars & Markings": "Detailed references for scars and body markings.",
+  "Tattoo Details": "Close-up references of your character's tattoos.",
+  "Horns, Wings & Tail Details":
+    "Detailed references for horns, wings, and tails.",
+  "Clothing Details": "Close-up references of your character's clothing.",
+  "Personal Belongings": "References for the objects your character carries.",
+  "Existing Character Redesign":
+    "A fresh take on a character you already have.",
+  "Additional Design Concepts":
+    "Extra design ideas to explore and choose from.",
+  "Colour Palette Exploration":
+    "Several colour schemes to help find the right palette.",
+  "Character Name & Information":
+    "Your character's name and key facts added to the sheet.",
+  "Lore & Description": "Space on the sheet for your character's story.",
+  "Additional Reference Page": "An extra page for more views or details.",
+  "Three-Quarter View": "An additional three-quarter view of the outfit.",
+  "Alternative Clothing Pieces":
+    "Alternative options for individual parts of the outfit.",
+  "Jewellery Design": "Custom jewellery designed to complement the outfit.",
+  "Headpiece Design": "A custom headpiece designed to complement the outfit.",
+  "Bag & Equipment Design": "Custom bags or equipment to go with the outfit.",
+  "Armour Detail Close-ups": "Close-up views of armour details.",
+  "Accessory Close-ups": "Close-up views of individual accessories.",
+  "Custom Sheet Layout": "A personalised decorative sheet layout.",
+  "Design Annotations": "Written notes explaining details of the design.",
+};
+
+// Prices are in euros. "from" is shown on the buttons of available commissions;
+// "summary" and "tables" are shown in the pop-up.
+const commissionPrices = {
+  Headshot: { from: 15, summary: "€15–50" },
+  "Half-body": { from: 25, summary: "€25–75" },
+  Avatar: { from: 20, summary: "€20–40" },
+  "Full-body": { summary: "€35–110" },
+  Chibis: { summary: "€20–50" },
+  Emotes: {
+    from: 15,
+    summary: "From €15",
+    tables: [
+      {
+        columns: ["Pack", "Flat colours", "Cel shading"],
+        rows: [
+          ["Single", "€15", "€20"],
+          ["Pack of 3", "€42", "€55"],
+          ["Pack of 5", "€65", "€85"],
+          ["Pack of 10", "€125", "€160"],
+        ],
+      },
+    ],
+  },
+  Stickers: {
+    from: 15,
+    summary: "From €15",
+    tables: [
+      {
+        columns: ["Art finish", "Price"],
+        rows: [
+          ["Line art", "€15"],
+          ["Flat colours", "€20"],
+          ["Cel shading", "€25"],
+          ["Full rendering", "€35"],
+        ],
+      },
+      {
+        columns: ["Pack", "Flat colours", "Cel shading"],
+        rows: [
+          ["Single", "€20", "€25"],
+          ["Pack of 3", "€55", "€70"],
+          ["Pack of 5", "€85", "€110"],
+          ["Pack of 10", "€160", "€200"],
+        ],
+      },
+    ],
+  },
+  "Twitch badges": {
+    from: 10,
+    summary: "From €10",
+    tables: [
+      {
+        columns: ["Art finish", "Price"],
+        rows: [
+          ["Flat colours", "€10"],
+          ["Cel shading", "€12"],
+        ],
+      },
+      {
+        columns: ["Pack", "Colour variations", "Evolution", "Unique designs"],
+        rows: [
+          ["Single", "€10", "€10", "€10"],
+          ["Pack of 3", "€18", "€25", "€28"],
+          ["Pack of 6", "€30", "€45", "€55"],
+          ["Pack of 9", "€40", "€65", "€80"],
+          ["Pack of 12", "€50", "€85", "€100"],
+        ],
+      },
+    ],
+  },
+  PNGTuber: { summary: "From €60" },
+  "Reference sheet": { summary: "From €80" },
+  "Outfit design": { summary: "From €45" },
+  "Full illustration": { summary: "From €100" },
+};
+
+const artFinishIcon = "M4 20c4 0 6-1 6-4a3 3 0 0 0-6 0zM10 14L20 4M13 11l-3-3";
+
+const estimateNote =
+  "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. Additional character fees are calculated based on the selected art finish. A final quote will be provided before payment.";
+
+// Commissions listed here get a price estimate in their pop-up. Amounts are in
+// euros; 0 means included, and "percent" is a share of the chosen art finish.
+// Add-ons with "options" open a list of sizes once ticked, where "custom" marks
+// a size that needs a personalised quote.
+const commissionEstimates = {
+  Headshot: {
+    finishes: {
+      Sketch: 15,
+      "Clean Sketch": 20,
+      "Line Art": 22,
+      "Flat Colours": 25,
+      "Cel Shading": 35,
+      "Full Rendering": 50,
+    },
+    defaultFinish: "Cel Shading",
+    addOns: {
+      Transparent: 0,
+      "Solid Colour": 0,
+      Gradient: 0,
+      "Decorative Background": 5,
+      "Atmospheric Background": 10,
+      "Detailed Background": 25,
+      "Additional Character": {
+        options: [
+          {
+            label: "1 additional character",
+            percent: 90,
+            description: "Two characters in total.",
+          },
+          {
+            label: "2 additional characters",
+            percent: 180,
+            description: "Three characters in total.",
+          },
+          {
+            label: "3 additional characters",
+            percent: 270,
+            description: "Four characters in total.",
+          },
+          {
+            label: "4+ additional characters",
+            custom: true,
+            description: "Requires a personalised quote.",
+          },
+        ],
+      },
+      "Additional Expression": {
+        options: [
+          {
+            label: "Minor",
+            amount: 8,
+            description: "Small changes to facial features.",
+          },
+          {
+            label: "Moderate",
+            amount: 12,
+            description: "A noticeably different expression.",
+          },
+          {
+            label: "Complex",
+            amount: 18,
+            description: "Significant facial changes.",
+          },
+          {
+            label: "Expression Pack",
+            amount: 30,
+            description: "Three minor or moderate expressions.",
+          },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          {
+            label: "Simple",
+            amount: 10,
+            description: "Small hairstyle changes.",
+          },
+          {
+            label: "Moderate",
+            amount: 15,
+            description: "Partial redrawing of the hairstyle.",
+          },
+          {
+            label: "Complex",
+            amount: 25,
+            description: "Intricate braids, curls or hairstyles.",
+          },
+          {
+            label: "Original Hairstyle Design",
+            amount: 30,
+            description: "Starting price for a new design.",
+          },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 10,
+            description: "Multiple distinctive details.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 20,
+            description: "Intricate clothing, hair or features.",
+          },
+          {
+            label: "Very Complex",
+            amount: 30,
+            description: "Extensive details or elaborate anatomy.",
+          },
+          {
+            label: "Exceptional Complexity",
+            custom: true,
+            description: "Requires individual assessment.",
+          },
+        ],
+      },
+      "Detailed Accessories": {
+        options: [
+          {
+            label: "Detailed",
+            amount: 5,
+            description: "Ornamental jewellery or accessories.",
+          },
+          {
+            label: "Complex",
+            amount: 10,
+            description: "Elaborate crowns or headpieces.",
+          },
+          {
+            label: "Highly Complex",
+            amount: 15,
+            description: "Multiple intricate accessories.",
+          },
+        ],
+      },
+      "Decorative Frame": {
+        options: [
+          {
+            label: "Simple",
+            amount: 10,
+            description: "Simple geometric or decorative borders.",
+          },
+          {
+            label: "Detailed",
+            amount: 15,
+            description: "Floral or gothic ornaments.",
+          },
+          {
+            label: "Highly Detailed",
+            amount: 25,
+            description: "Elaborate custom decorations.",
+          },
+        ],
+      },
+      "Magic & Special Effects": 5,
+      "Alternative Colour Palette": 5,
+    },
+    note: estimateNote,
+  },
+  "Half-body": {
+    finishes: {
+      Sketch: 25,
+      "Clean Sketch": 30,
+      "Line Art": 35,
+      "Flat Colours": 45,
+      "Cel Shading": 55,
+      "Full Rendering": 75,
+    },
+    defaultFinish: "Cel Shading",
+    // Add-ons without an amount here are shown as "Price on request"
+    addOns: {
+      Transparent: 0,
+      "Solid Colour": 0,
+      Gradient: 0,
+      "Decorative Background": 10,
+      "Atmospheric Background": 15,
+      "Detailed Background": 40,
+      "Additional Character": { percent: 90 },
+      "Additional Expression": 10,
+      "Alternative Pose": { percent: 80 },
+      "Alternative Hairstyle": 15,
+      "Alternative Outfit": { percent: 50 },
+      "Complex Character Design": 15,
+      "Detailed Accessories": 10,
+      "Weapons & Props": 10,
+      "Pet or Familiar": 15,
+    },
+    note: estimateNote,
+  },
+  Avatar: {
+    finishes: {
+      "Line Art": 20,
+      "Flat Colours": 25,
+      "Cel Shading": 30,
+      "Full Rendering": 40,
+    },
+    defaultFinish: "Cel Shading",
+    addOns: {
+      Transparent: 0,
+      "Solid Colour": 0,
+      Gradient: 0,
+      "Decorative Background": 5,
+      "Themed Background": 10,
+      "Additional Expression": 5,
+      "Alternative Hairstyle": 8,
+      "Detailed Accessories": 5,
+      "Complex Character Design": 10,
+      "Decorative Frame": 5,
+      "Magic & Special Effects": 5,
+      "Alternative Colour Palette": 5,
+      "Custom Text": 3,
+      // null shows no price label
+      "Single Avatar": null,
+      "Matching Couple Avatars": { percent: 80 },
+      "Matching Friendship Avatars": { percent: 80 },
+    },
+    note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. A final quote will be provided before payment.",
+  },
+  "Full-body": {
+    finishes: {
+      Sketch: 35,
+      "Clean Sketch": 45,
+      "Line Art": 50,
+      "Flat Colours": 65,
+      "Cel Shading": 80,
+      "Full Rendering": 110,
+    },
+    defaultFinish: "Cel Shading",
+    addOns: {
+      Transparent: 0,
+      "Solid Colour": 0,
+      Gradient: 0,
+      "Decorative Background": 15,
+      "Atmospheric Background": 20,
+      "Simple Scenery": 30,
+      "Detailed Background": { amount: 60, from: true },
+      "Additional Character": {
+        options: [
+          { label: "1 additional character", percent: 90 },
+          { label: "2 additional characters", percent: 180 },
+          { label: "3 additional characters", percent: 270 },
+        ],
+      },
+      "Additional Expression": {
+        options: [
+          { label: "Minor", amount: 12 },
+          { label: "Moderate", amount: 18 },
+          { label: "Complex", amount: 25 },
+        ],
+      },
+      "Alternative Pose": {
+        options: [
+          { label: "Minor variation", percent: 30 },
+          { label: "Moderate variation", percent: 60 },
+          { label: "Completely new pose", percent: 90 },
+        ],
+      },
+      "Alternative Outfit": {
+        options: [
+          { label: "Minor variation", percent: 25 },
+          { label: "Alternative outfit", percent: 65 },
+          { label: "Complex outfit", percent: 90 },
+        ],
+      },
+      "Alternative Hairstyle": {
+        options: [
+          { label: "Simple", amount: 20 },
+          { label: "Moderate", amount: 25 },
+          { label: "Complex", amount: 35 },
+        ],
+      },
+      "Complex Character Design": {
+        options: [
+          { label: "Detailed", amount: 20 },
+          { label: "Highly detailed", amount: 35 },
+          { label: "Very complex", amount: 50 },
+        ],
+      },
+      "Complex Wings & Appendages": {
+        options: [
+          { label: "Moderate", amount: 20 },
+          { label: "Complex", amount: 35 },
+          { label: "Highly complex", amount: 50 },
+        ],
+      },
+      "Detailed Accessories": {
+        options: [
+          { label: "Detailed", amount: 10 },
+          { label: "Complex", amount: 20 },
+          { label: "Highly complex", amount: 30 },
+        ],
+      },
+      "Weapons & Props": {
+        defaultOption: 1,
+        options: [
+          { label: "Simple", amount: 5 },
+          { label: "Moderate", amount: 15 },
+          { label: "Detailed", amount: 25 },
+          { label: "Highly complex", amount: 40 },
+        ],
+      },
+      "Pet or Familiar": {
+        options: [
+          { label: "Small & simple", amount: 20 },
+          { label: "Medium", amount: 30 },
+          { label: "Large", amount: 45 },
+          { label: "Complex creature", amount: 65 },
+        ],
+      },
+      Mount: {
+        options: [
+          { label: "Simple", amount: 50 },
+          { label: "Detailed", amount: 75 },
+          { label: "Fantasy mount", amount: 100 },
+        ],
+      },
+      "Decorative Frame": {
+        options: [
+          { label: "Simple", amount: 20 },
+          { label: "Detailed", amount: 30 },
+          { label: "Highly detailed", amount: 45 },
+        ],
+      },
+      "Magic & Special Effects": {
+        options: [
+          { label: "Subtle", amount: 10 },
+          { label: "Moderate", amount: 20 },
+          { label: "Complex", amount: 35 },
+          { label: "Advanced", amount: 50 },
+        ],
+      },
+      "Alternative Colour Palette": {
+        options: [
+          { label: "Minor variation", amount: 10 },
+          { label: "Complete recolour", amount: 20 },
+        ],
+      },
+    },
+    note: estimateNote,
+  },
 };
 
 const tabs = ["home", "portfolio", "commissions"];
@@ -1524,6 +2071,8 @@ function ArtPortfolio() {
 }
 
 function CommissionItem({ name, later, onSelect }) {
+  const from = later ? undefined : commissionPrices[name]?.from;
+
   return (
     <li>
       <Tooltip
@@ -1541,6 +2090,7 @@ function CommissionItem({ name, later, onSelect }) {
           type="button"
         >
           {name}
+          {from && <span className="commission-item-price">€{from}+</span>}
         </button>
       </Tooltip>
     </li>
@@ -1568,6 +2118,118 @@ function CommissionList({ title, lines }) {
   );
 }
 
+function getAddOnDescription(name, item) {
+  return (
+    commissionAddOns[name].find((addOn) => addOn.name === item)?.description ??
+    sharedAddOnDescriptions[item]
+  );
+}
+
+function AddOnGroup({
+  title,
+  icon,
+  listClassName,
+  collapsible = false,
+  selectedCount = 0,
+  selection,
+  children,
+}) {
+  const heading = (
+    <>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d={icon} />
+      </svg>
+      <span className="commission-group-name">{title}</span>
+    </>
+  );
+  const options = (
+    <ul className={`commission-modal-description ${listClassName}`}>
+      {children}
+    </ul>
+  );
+
+  if (collapsible) {
+    return (
+      <details className="commission-addon-group commission-addon-group--collapsible">
+        <summary className="commission-addon-group-title">
+          {heading}
+          <span className="commission-group-selection">
+            {selectedCount
+              ? `${selectedCount} selected`
+              : (selection ?? "Optional")}
+          </span>
+          <svg
+            aria-hidden="true"
+            className="commission-chevron"
+            viewBox="0 0 24 24"
+          >
+            <path d="m7 10 5 5 5-5" />
+          </svg>
+        </summary>
+        {options}
+      </details>
+    );
+  }
+
+  return (
+    <section className="commission-addon-group">
+      <h4 className="commission-addon-group-title">{heading}</h4>
+      {options}
+    </section>
+  );
+}
+
+// A solid disc drawn on whole pixels stays sharp at this small size
+function InfoIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="commission-info-icon"
+      viewBox="0 0 14 14"
+    >
+      <circle cx="7" cy="7" r="7" />
+      <circle className="commission-info-mark" cx="7" cy="4" r="1.25" />
+      <rect
+        className="commission-info-mark"
+        height="5"
+        rx="1"
+        width="2"
+        x="6"
+        y="6"
+      />
+    </svg>
+  );
+}
+
+function InfoHint() {
+  return (
+    <p className="commission-info-hint">
+      Hover or tap <InfoIcon /> for details
+    </p>
+  );
+}
+
+function InfoButton({ name, description }) {
+  return (
+    <Tooltip
+      classNames={{ tooltip: "commission-tooltip" }}
+      events={{ hover: true, focus: true, touch: true }}
+      label={description}
+      multiline
+      w={220}
+      withArrow
+    >
+      <button
+        aria-label={`About ${name}`}
+        className="commission-info"
+        type="button"
+      >
+        <InfoIcon />
+      </button>
+    </Tooltip>
+  );
+}
+
 function GroupedAddOn({ name, description }) {
   if (!description) return <li>{name}</li>;
 
@@ -1582,85 +2244,518 @@ function GroupedAddOn({ name, description }) {
         withArrow
       >
         <button className="commission-addon-button" type="button">
-          {name}
+          {name} <InfoIcon />
         </button>
       </Tooltip>
     </li>
   );
 }
 
-function GroupedAddOns({ groups, addOns }) {
+function GroupedAddOns({ name, groups }) {
   return (
     <>
       <h3 className="commission-modal-label commission-modal-label--spaced">
         Optional add-ons
       </h3>
+      <InfoHint />
       {groups.map((group) => (
-        <section className="commission-addon-group" key={group.title}>
-          <h4 className="commission-addon-group-title">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d={group.icon} />
-            </svg>
-            {group.title}
-          </h4>
-          <ul className="commission-modal-description commission-modal-list">
-            {group.items.map((item) => (
-              <GroupedAddOn
-                description={
-                  addOns.find((addOn) => addOn.name === item)?.description
-                }
-                key={item}
-                name={item}
-              />
-            ))}
-          </ul>
-        </section>
+        <AddOnGroup
+          collapsible
+          icon={group.icon}
+          key={group.title}
+          listClassName="commission-modal-list"
+          title={group.title}
+        >
+          {group.items.map((item) => (
+            <GroupedAddOn
+              description={getAddOnDescription(name, item)}
+              key={item}
+              name={item}
+            />
+          ))}
+        </AddOnGroup>
       ))}
     </>
   );
 }
 
-function CommissionModal({ name, opened, onClose }) {
+function EstimateOption({
+  label,
+  price,
+  description,
+  detail,
+  className = "",
+  children,
+  ...inputProps
+}) {
+  const id = useId();
+  const classes =
+    `commission-option ${className}${inputProps.checked ? " commission-option--selected" : ""}`.trim();
+
   return (
-    <Modal
+    <li>
+      <div className={classes}>
+        <label className="commission-option-main" htmlFor={id}>
+          <input id={id} {...inputProps} />
+          <span className="commission-option-text">
+            <span>{label}</span>
+            {detail && (
+              <span className="commission-option-detail">{detail}</span>
+            )}
+          </span>
+        </label>
+        {description && <InfoButton description={description} name={label} />}
+        <label className="commission-option-price" htmlFor={id}>
+          {price}
+        </label>
+      </div>
+      {children}
+    </li>
+  );
+}
+
+function AddOnVariants({ item, options, selected, basePrice, onSelect }) {
+  return (
+    <div
+      aria-label={`${item} options`}
+      className="commission-variants"
+      role="radiogroup"
+    >
+      <p className="commission-variants-title">Select option</p>
+      <ul className="commission-options">
+        {options.map((option, index) => (
+          <EstimateOption
+            checked={selected === index}
+            detail={option.description}
+            key={option.label}
+            label={option.label}
+            name={`variant-${item}`}
+            onChange={() => onSelect(index)}
+            price={formatOptionPrice(option, basePrice)}
+            type="radio"
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Percentage add-ons also show what they come to for the chosen art finish
+function formatAddOnPrice(price, basePrice) {
+  if (price === undefined) return "Price on request";
+  if (price === null) return "";
+  if (price === 0) return "Included";
+  const value = price.percent
+    ? `+${price.percent}% (${formatShortEuros(getPercentAmount(price, basePrice))})`
+    : `+€${price.amount ?? price}`;
+  return price.from ? `From ${value}` : value;
+}
+
+function formatOptionPrice(option, basePrice) {
+  if (option.custom) return "Custom Quote";
+  if (!option.percent) return `+€${option.amount}`;
+  return `+${option.percent}% (${formatEuros(getPercentAmount(option, basePrice))})`;
+}
+
+const getPercentAmount = (price, basePrice) =>
+  (basePrice * price.percent) / 100;
+
+const formatEuros = (amount) => `€${amount.toFixed(2)}`;
+
+// Leaves the cents off whole amounts
+const formatShortEuros = (amount) =>
+  Number.isInteger(amount) ? `€${amount}` : formatEuros(amount);
+
+function CommissionEstimate({ name, groups, estimate }) {
+  const [finish, setFinish] = useState(estimate.defaultFinish);
+  // Single-choice groups start on their first item
+  const initialChoices = () =>
+    Object.fromEntries(
+      groups
+        .filter((group) => group.single)
+        .map((group) => [group.title, group.items[0]]),
+    );
+  const [choices, setChoices] = useState(initialChoices);
+  const [extras, setExtras] = useState([]);
+  // Index of the option picked for each add-on that has several
+  const [variants, setVariants] = useState({});
+  const [breakdownOpened, setBreakdownOpened] = useState(false);
+  const breakdownId = useId();
+
+  const basePrice = estimate.finishes[finish];
+  const getPriceAmount = (price) => {
+    if (!price || price.custom) return 0;
+    if (price.percent) return getPercentAmount(price, basePrice);
+    return price.amount ?? price;
+  };
+  const getVariant = (item) =>
+    variants[item] ?? estimate.addOns[item].defaultOption ?? 0;
+  // The price that applies to an add-on, following the size picked for it
+  const getPrice = (item) => {
+    const price = estimate.addOns[item];
+    return price?.options ? price.options[getVariant(item)] : price;
+  };
+  const getAmount = (item) => getPriceAmount(getPrice(item));
+  // Add-ons with options show their lowest price until ticked
+  const getPriceLabel = (item) => {
+    const price = estimate.addOns[item];
+    if (!price?.options) return formatAddOnPrice(price, basePrice);
+    if (extras.includes(item)) {
+      return getPrice(item).custom
+        ? "Custom Quote"
+        : `+${formatEuros(getAmount(item))}`;
+    }
+    const priced = price.options.filter((option) => !option.custom);
+    return `From +${formatEuros(Math.min(...priced.map(getPriceAmount)))}`;
+  };
+  const sumAmounts = (items) =>
+    items.reduce((sum, item) => sum + getAmount(item), 0);
+  const { [backgroundAddOnGroup.title]: background, ...otherChoices } = choices;
+  const addOnItems = [...Object.values(otherChoices), ...extras];
+  const backgroundPrice = getAmount(background);
+  const addOnsPrice = sumAmounts(addOnItems);
+  const hasUnpriced = [background, ...addOnItems].some(
+    (item) =>
+      item && (estimate.addOns[item] === undefined || getPrice(item)?.custom),
+  );
+
+  function resetOptions() {
+    setFinish(estimate.defaultFinish);
+    setChoices(initialChoices());
+    setExtras([]);
+    setVariants({});
+  }
+
+  function toggleExtra(item) {
+    setExtras((current) =>
+      current.includes(item)
+        ? current.filter((other) => other !== item)
+        : [...current, item],
+    );
+  }
+
+  return (
+    <>
+      <CommissionLayout name={name}>
+        <div className="commission-config-heading">
+          <h3 className="commission-config-title">Make it yours</h3>
+          <button
+            className="commission-reset"
+            onClick={resetOptions}
+            type="button"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5" />
+            </svg>
+            Reset
+          </button>
+        </div>
+        <AddOnGroup
+          icon={artFinishIcon}
+          listClassName="commission-options commission-finish-options"
+          title="Art Finish"
+        >
+          {Object.entries(estimate.finishes).map(([item, price]) => (
+            <EstimateOption
+              checked={finish === item}
+              className="commission-option--finish"
+              key={item}
+              label={item}
+              name="art-finish"
+              onChange={() => setFinish(item)}
+              price={`€${price}`}
+              type="radio"
+            />
+          ))}
+        </AddOnGroup>
+
+        <div className="commission-extras-heading">
+          <h3 className="commission-modal-label">Optional extras</h3>
+          <InfoHint />
+        </div>
+
+        {groups.map((group) => {
+          const choose = (item) =>
+            setChoices((current) => ({ ...current, [group.title]: item }));
+
+          return (
+            <AddOnGroup
+              collapsible
+              icon={group.icon}
+              key={group.title}
+              listClassName="commission-options"
+              selectedCount={
+                group.single
+                  ? 0
+                  : group.items.filter((item) => extras.includes(item)).length
+              }
+              selection={group.single ? choices[group.title] : undefined}
+              title={group.title}
+            >
+              {group.items.map((item) => {
+                const options = estimate.addOns[item]?.options;
+                const checked = group.single
+                  ? choices[group.title] === item
+                  : extras.includes(item);
+
+                return (
+                  <EstimateOption
+                    checked={checked}
+                    className={!group.single ? "commission-option--check" : ""}
+                    description={getAddOnDescription(name, item)}
+                    key={item}
+                    label={item}
+                    name={group.title}
+                    onChange={() =>
+                      group.single ? choose(item) : toggleExtra(item)
+                    }
+                    price={getPriceLabel(item)}
+                    type={group.single ? "radio" : "checkbox"}
+                  >
+                    {options && checked && (
+                      <AddOnVariants
+                        basePrice={basePrice}
+                        item={item}
+                        onSelect={(index) =>
+                          setVariants((current) => ({
+                            ...current,
+                            [item]: index,
+                          }))
+                        }
+                        options={options}
+                        selected={getVariant(item)}
+                      />
+                    )}
+                  </EstimateOption>
+                );
+              })}
+            </AddOnGroup>
+          );
+        })}
+      </CommissionLayout>
+
+      <footer className="commission-estimate-bar">
+        <div className="commission-estimate-bar-main">
+          <div>
+            <p className="commission-modal-label">Estimated starting price</p>
+            <p
+              aria-atomic="true"
+              aria-live="polite"
+              className="commission-estimate-amount"
+            >
+              {formatEuros(basePrice + backgroundPrice + addOnsPrice)}
+            </p>
+          </div>
+          <button
+            aria-controls={breakdownId}
+            aria-expanded={breakdownOpened}
+            className="commission-breakdown-toggle"
+            onClick={() => setBreakdownOpened((current) => !current)}
+            type="button"
+          >
+            {breakdownOpened ? "Hide breakdown" : "View breakdown"}
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m7 14 5-5 5 5" />
+            </svg>
+          </button>
+        </div>
+        {hasUnpriced && (
+          <p className="commission-unpriced-note">
+            Plus selected extras priced on request.
+          </p>
+        )}
+        <div
+          className="commission-breakdown"
+          hidden={!breakdownOpened}
+          id={breakdownId}
+        >
+          <dl className="commission-estimate-lines">
+            <div>
+              <dt>{finish}</dt>
+              <dd>{formatEuros(basePrice)}</dd>
+            </div>
+            {background && (
+              <div>
+                <dt>{background}</dt>
+                <dd>{formatEuros(backgroundPrice)}</dd>
+              </div>
+            )}
+            {addOnItems.map((item) => (
+              <div key={item}>
+                <dt>
+                  {item}
+                  {estimate.addOns[item]?.options &&
+                    ` · ${getPrice(item).label}`}
+                </dt>
+                <dd>
+                  {estimate.addOns[item] === undefined || getPrice(item)?.custom
+                    ? "On request"
+                    : formatEuros(getAmount(item))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="commission-addon-note">{estimate.note}</p>
+        </div>
+        <p className="commission-estimate-disclaimer">
+          Final quote confirmed before payment.
+        </p>
+      </footer>
+    </>
+  );
+}
+
+function CommissionOptions({ name }) {
+  const groups = commissionAddOnGroups[name];
+  const estimate = commissionEstimates[name];
+
+  if (estimate) {
+    return (
+      <CommissionEstimate
+        estimate={estimate}
+        groups={groups}
+        key={name}
+        name={name}
+      />
+    );
+  }
+
+  return (
+    <>
+      <CommissionLayout name={name}>
+        <CommissionPrice price={commissionPrices[name]} />
+        {groups ? (
+          <GroupedAddOns groups={groups} name={name} />
+        ) : (
+          <CommissionList title="Optional add-ons" />
+        )}
+      </CommissionLayout>
+      {commissionPrices[name] && (
+        <footer className="commission-estimate-bar">
+          <p className="commission-modal-label">Base pricing</p>
+          <p className="commission-estimate-amount">
+            {commissionPrices[name].summary}
+          </p>
+          <p className="commission-estimate-disclaimer">
+            Final quote confirmed before payment.
+          </p>
+        </footer>
+      )}
+    </>
+  );
+}
+
+function CommissionPrice({ price }) {
+  if (!price) return null;
+
+  return (
+    <>
+      <h3 className="commission-modal-label commission-modal-label--spaced">
+        Price
+      </h3>
+      <p className="commission-price-summary">{price.summary}</p>
+      {price.tables?.map((table) => (
+        <table className="commission-price-table" key={table.columns.join()}>
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map(([label, ...amounts]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {amounts.map((amount, index) => (
+                  <td key={table.columns[index + 1]}>{amount}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </>
+  );
+}
+
+function CommissionLayout({ name, children }) {
+  return (
+    <Modal.Body>
+      <div className="commission-modal-grid">
+        <aside className="commission-overview" aria-label={`${name} details`}>
+          <div className="commission-carousel">
+            <span aria-hidden="true" className="art-gallery-ornament">
+              ✧
+            </span>
+            <div>
+              <p>Examples coming soon</p>
+              <span>A little space for future artwork</span>
+            </div>
+          </div>
+          <div className="commission-included">
+            <CommissionList
+              lines={commissionIncludes[name]}
+              title="What's included"
+            />
+          </div>
+          <details className="commission-more-details">
+            <summary>
+              More details <span aria-hidden="true">+</span>
+            </summary>
+            <Text className="commission-modal-description" component="p">
+              {commissionDetails[name] ?? commissionDescriptions[name]}
+            </Text>
+          </details>
+        </aside>
+        <section
+          className="commission-configuration"
+          aria-label={`${name} options`}
+        >
+          {children}
+        </section>
+      </div>
+    </Modal.Body>
+  );
+}
+
+function CommissionModal({ name, opened, onClose }) {
+  const category = commissionTypes.find(
+    (type) => type.available.includes(name) || type.later.includes(name),
+  )?.title;
+  return (
+    <Modal.Root
       centered
       classNames={{
         content: "commission-modal",
         header: "commission-modal-header",
+        body: "commission-modal-body",
         title: "commission-modal-title",
         close: "commission-modal-close",
       }}
-      closeButtonProps={{ "aria-label": "Close" }}
       onClose={onClose}
       opened={opened}
-      overlayProps={{ backgroundOpacity: 0.7, blur: 3 }}
-      size="lg"
-      title={name}
+      size={960}
     >
-      <h3 className="commission-modal-label">Description</h3>
-      <Text className="commission-modal-description" component="p">
-        {commissionDetails[name] ?? commissionDescriptions[name]}
-      </Text>
-      <CommissionList
-        lines={commissionIncludes[name]}
-        title="What's included"
-      />
-      {commissionAddOnGroups[name] ? (
-        <GroupedAddOns
-          addOns={commissionAddOns[name]}
-          groups={commissionAddOnGroups[name]}
-        />
-      ) : (
-        <CommissionList title="Optional add-ons" />
-      )}
-      {/* Placeholder for the future image carousel */}
-      <div className="commission-carousel">
-        <span aria-hidden="true" className="art-gallery-ornament">
-          ✧
-        </span>
-        <p>Examples coming soon</p>
-      </div>
-    </Modal>
+      <Modal.Overlay backgroundOpacity={0.7} blur={3} />
+      <Modal.Content>
+        <Modal.Header>
+          <div className="commission-modal-heading">
+            <Modal.Title>
+              <span className="commission-modal-category">{category}</span>{" "}
+              {name}
+            </Modal.Title>
+            <p className="commission-modal-intro">
+              {commissionDescriptions[name]}
+            </p>
+          </div>
+          <Modal.CloseButton aria-label="Close" data-autofocus />
+        </Modal.Header>
+        <CommissionOptions key={name} name={name} />
+      </Modal.Content>
+    </Modal.Root>
   );
 }
 
