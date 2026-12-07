@@ -16,7 +16,7 @@
 .footer-line-wide {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, transparent, #5a4a6a, transparent);
+  background: linear-gradient(to right, transparent, var(--brass), transparent);
   opacity: 0.3;
 }
 
@@ -26,7 +26,12 @@
   transform: translateX(-50%);
   width: 128px;
   height: 1px;
-  background: linear-gradient(to right, transparent, #8a6b9f, transparent);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--accent),
+    transparent
+  );
   opacity: 0.6;
 }
 
@@ -42,7 +47,7 @@
 .footer-note {
   margin-top: -8px;
   font-family: "Hanken Grotesk", sans-serif;
-  color: #7f7889;
+  color: var(--ink-muted);
   font-size: 12px;
   letter-spacing: 0.4px;
   line-height: 18px;
@@ -51,7 +56,7 @@
 .footer-copy {
   font-family: "Hanken Grotesk", sans-serif;
   font-style: italic;
-  color: #9992a3;
+  color: var(--ink-muted);
   font-size: 13px;
   line-height: 20px;
 }
