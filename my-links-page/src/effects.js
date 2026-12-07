@@ -35,10 +35,10 @@ export function initializeEffects() {
 
   const ctx = canvas.getContext("2d");
   const colors = [
-    [170, 80, 60],
-    [190, 120, 50],
-    [140, 70, 100],
-    [100, 60, 150],
+    [161, 124, 73],
+    [175, 143, 104],
+    [152, 115, 131],
+    [117, 129, 107],
   ];
   const count = 24;
   const points = [];

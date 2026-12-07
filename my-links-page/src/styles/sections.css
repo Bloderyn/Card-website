@@ -13,27 +13,25 @@
 }
 
 .section-rune {
-  color: #8a6b9f;
+  color: var(--brass);
   font-size: 11px;
   flex-shrink: 0;
   line-height: 1;
 }
 
 .section-title {
-  font-family: "Hanken Grotesk", sans-serif;
-  font-weight: 500;
-  color: #c5c5d5;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 24px;
+  letter-spacing: 0.3px;
   white-space: nowrap;
-  text-shadow: 0 0 8px rgba(138, 107, 159, 0.18);
 }
 
 .section-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(to right, rgba(106, 90, 122, 0.4), transparent);
+  background: linear-gradient(to right, var(--border), transparent);
   animation: section-line-grow 1s ease-out forwards;
   animation-delay: var(--section-delay, 0.1s);
   transform-origin: center;
@@ -43,7 +41,7 @@
 .section-subtitle {
   font-family: "Hanken Grotesk", sans-serif;
   font-style: italic;
-  color: #a49baa;
+  color: var(--ink-muted);
   font-size: 12px;
   padding-left: 22px;
 }

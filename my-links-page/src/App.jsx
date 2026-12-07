@@ -98,7 +98,7 @@ const sections = [
         color: "#aa7a7a",
         icon: koFiIcon,
         disabled: true,
-        badge: "Opens mid-December",
+        badge: "Opens early January",
       },
       {
         name: "Patreon",
@@ -5811,11 +5811,11 @@ const commissionTerms = {
 const tabs = ["home", "portfolio", "commissions"];
 
 const commissionSections = [
-  { id: "commission-types-title", label: "Commissions" },
+  { id: "commission-types-title", label: "Explore commissions" },
   { id: "commission-scope-title", label: "What I draw" },
-  { id: "commission-stages-title", label: "Process" },
-  { id: "commission-tos-title", label: "Terms" },
-  { id: "commission-faq-title", label: "FAQ" },
+  { id: "commission-stages-title", label: "How it works" },
+  { id: "commission-tos-title", label: "Terms of Service" },
+  { id: "commission-faq-title", label: "A few things to know" },
   { id: "commission-upcoming-title", label: "Coming later" },
 ];
 
@@ -5960,8 +5960,20 @@ function CommissionItem({ name, category, later, onSelect }) {
           <span className="commission-card-visual">Images coming soon</span>
         )}
         <span className="commission-card-copy">
-          <span className="commission-card-title" id={id}>
-            {name}
+          <span className="commission-card-title-row">
+            <span className="commission-card-title" id={id}>
+              {name}
+            </span>
+            {!later && (
+              <span aria-hidden="true" className="commission-card-folio">
+                Folio{" "}
+                {String(
+                  commissionTypes
+                    .flatMap((type) => type.available)
+                    .indexOf(name) + 1,
+                ).padStart(2, "0")}
+              </span>
+            )}
           </span>
           <span
             className="commission-card-description"
@@ -5978,9 +5990,7 @@ function CommissionItem({ name, category, later, onSelect }) {
           )}
           <span className="commission-card-action">
             {later && (
-              <span className="commission-card-action-label">
-                Preview details
-              </span>
+              <span className="commission-card-action-label">Preview</span>
             )}
             <span className="commission-card-arrow" aria-hidden="true">
               →
@@ -6052,7 +6062,7 @@ function AddOnGroup({
           <span className="commission-group-selection">
             {selectedCount
               ? `${selectedCount} selected`
-              : (selection ?? "Optional")}
+              : (selection ?? "No extras")}
           </span>
           <svg
             aria-hidden="true"
@@ -6382,14 +6392,14 @@ function CommissionSummary({ summary }) {
           <rect x="8" y="8" width="12" height="13" rx="2" />
           <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
         </svg>
-        Copy my commission summary
+        Copy summary
       </button>
       <p className="commission-copy-feedback" role="status">
         {result === "copied"
           ? "Summary copied. Save it for when requests open."
           : result === "manual"
             ? "Clipboard unavailable. Copy the selected summary."
-            : "Keep your choices and estimate for later."}
+            : null}
       </p>
       {result === "manual" && (
         <textarea
@@ -6585,7 +6595,6 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
     ? "Custom Quote"
     : formatEuros(startingPrice + backgroundPrice + addOnsPrice);
   const selectionSummary = [
-    name,
     format,
     type,
     finish,
@@ -6649,7 +6658,7 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
     <>
       <CommissionLayout name={name}>
         <div className="commission-config-heading">
-          <h3 className="commission-config-title">Make it yours</h3>
+          <h3 className="commission-config-title">Your options</h3>
           <button
             className="commission-reset"
             onClick={resetOptions}
@@ -6866,11 +6875,11 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
         <CommissionTerms terms={estimate.terms} />
       </CommissionLayout>
 
-      <footer className="commission-estimate-bar">
+      <footer className="commission-estimate-bar commission-estimate-bar--interactive">
         <p className="commission-selection-summary">{selectionSummary}</p>
         <div className="commission-estimate-bar-main">
           <div>
-            <p className="commission-modal-label">Estimated starting price</p>
+            <p className="commission-modal-label">Estimated price</p>
             <p
               aria-atomic="true"
               aria-live="polite"
@@ -7054,38 +7063,59 @@ function CommissionPrice({ price }) {
 }
 
 function CommissionLayout({ name, children }) {
+  const [artworkOpen, setArtworkOpen] = useState(
+    () => !window.matchMedia("(max-width: 900px)").matches,
+  );
+
   return (
     <Modal.Body>
       <div className="commission-modal-grid">
-        <aside className="commission-overview" aria-label={`${name} details`}>
-          <div className="commission-carousel">
-            <span aria-hidden="true" className="art-gallery-ornament">
-              ✧
+        <details
+          className="commission-overview"
+          onToggle={(event) => setArtworkOpen(event.currentTarget.open)}
+          open={artworkOpen}
+        >
+          <summary className="commission-overview-toggle">
+            <span className="commission-chapter">
+              01 &middot; Artwork details
             </span>
-            <div>
-              <p>Examples coming soon</p>
-              <span>A little space for future artwork</span>
+            <span aria-hidden="true" className="commission-overview-state">
+              {artworkOpen ? "Hide" : "Show"}
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </span>
+          </summary>
+          <div className="commission-overview-content">
+            <div className="commission-carousel">
+              <div>
+                <p>Examples coming soon</p>
+                <span>A little space for future artwork</span>
+              </div>
             </div>
+            <div className="commission-included">
+              <CommissionList
+                lines={commissionIncludes[name]}
+                title="What's included"
+              />
+            </div>
+            <details className="commission-more-details">
+              <summary>
+                More details <span aria-hidden="true">+</span>
+              </summary>
+              <Text className="commission-modal-description" component="p">
+                {commissionDetails[name] ?? commissionDescriptions[name]}
+              </Text>
+            </details>
           </div>
-          <div className="commission-included">
-            <CommissionList
-              lines={commissionIncludes[name]}
-              title="What's included"
-            />
-          </div>
-          <details className="commission-more-details">
-            <summary>
-              More details <span aria-hidden="true">+</span>
-            </summary>
-            <Text className="commission-modal-description" component="p">
-              {commissionDetails[name] ?? commissionDescriptions[name]}
-            </Text>
-          </details>
-        </aside>
+        </details>
         <section
           className="commission-configuration"
           aria-label={`${name} options`}
         >
+          <p className="commission-chapter commission-config-chapter">
+            02 &middot; Configuration
+          </p>
           {children}
         </section>
       </div>
@@ -7094,6 +7124,11 @@ function CommissionLayout({ name, children }) {
 }
 
 function CommissionModal({ name, opened, onClose, drafts }) {
+  const folioNumber =
+    commissionTypes
+      .flatMap((type) => type.available)
+      .concat(commissionTypes.flatMap((type) => type.later))
+      .indexOf(name) + 1;
   const category = commissionTypes.find(
     (type) => type.available.includes(name) || type.later.includes(name),
   );
@@ -7108,10 +7143,12 @@ function CommissionModal({ name, opened, onClose, drafts }) {
         body: "commission-modal-body",
         title: "commission-modal-title",
         close: "commission-modal-close",
+        overlay: "commission-modal-overlay",
       }}
       onClose={onClose}
       opened={opened}
-      size={960}
+      size={1100}
+      xOffset={12}
     >
       <Modal.Overlay backgroundOpacity={0.7} blur={3} />
       <Modal.Content>
@@ -7119,6 +7156,7 @@ function CommissionModal({ name, opened, onClose, drafts }) {
           <div className="commission-modal-heading">
             <Modal.Title>
               <span className="commission-modal-category">
+                Folio {String(folioNumber).padStart(2, "0")} &middot;{" "}
                 {category?.title}
               </span>
               <span className="commission-modal-title-row">
@@ -7172,12 +7210,21 @@ function CommissionCategory({ type, onSelect }) {
   );
 }
 
-function CommissionCatalog({ later = false, onSelect, labelledBy }) {
+function CommissionCatalog({
+  later = false,
+  onSelect,
+  labelledBy,
+  filter = "all",
+}) {
   if (!later) {
     return (
       <div className="commission-category-panels">
         {commissionTypes
-          .filter((type) => type.available.length > 0)
+          .filter(
+            (type) =>
+              type.available.length > 0 &&
+              (filter === "all" || type.title === filter),
+          )
           .map((type) => (
             <CommissionCategory
               key={type.title}
@@ -7211,84 +7258,33 @@ function CommissionCatalog({ later = false, onSelect, labelledBy }) {
 
 function CommissionNavigation() {
   const navRef = useRef(null);
-  const [activeSection, setActiveSection] = useState(commissionSections[0].id);
 
   useEffect(() => {
-    const nav = navRef.current;
-    const page = nav.closest(".commissions-page");
+    const page = navRef.current.closest(".commissions-page");
     const header = document.querySelector(".site-header");
-    const headings = commissionSections.map(({ id }) =>
-      document.getElementById(id),
-    );
-    let scrollFrame;
-    const updateActiveSection = () => {
-      const navBottom = nav.getBoundingClientRect().bottom;
-      const threshold = navBottom + 40;
-      const current = headings.findLast(
-        (heading) => heading.getBoundingClientRect().top <= threshold,
-      );
-      const atBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 4;
-      // Anchor jumps near the end can hit the scroll limit before the heading
-      // reaches the navigation. Keep the requested visible section active.
-      const target = atBottom
-        ? headings.find((heading) => `#${heading.id}` === window.location.hash)
-        : null;
-      const targetTop = target?.getBoundingClientRect().top;
-      const targetIsVisible =
-        targetTop >= navBottom && targetTop < window.innerHeight;
-      setActiveSection(
-        targetIsVisible ? target.id : (current?.id ?? headings[0].id),
-      );
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(scrollFrame);
-      scrollFrame = requestAnimationFrame(updateActiveSection);
-    };
-    const updateHeaderHeight = () => {
+    const updateHeaderHeight = () =>
       page.style.setProperty(
         "--commissions-header-height",
         `${header.offsetHeight}px`,
       );
-      onScroll();
-    };
     updateHeaderHeight();
-    const resizeObserver = new ResizeObserver(updateHeaderHeight);
-    resizeObserver.observe(header);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("hashchange", onScroll);
-    const initialFrame = requestAnimationFrame(() => {
-      const target = headings.find(
-        (heading) => `#${heading.id}` === window.location.hash,
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    const frame = requestAnimationFrame(() => {
+      const target = commissionSections.find(
+        ({ id }) => `#${id}` === window.location.hash,
       );
-      target?.scrollIntoView();
-      target?.focus({ preventScroll: true });
-      updateActiveSection();
+      if (target) {
+        const heading = document.getElementById(target.id);
+        heading?.scrollIntoView();
+        heading?.focus({ preventScroll: true });
+      }
     });
     return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("hashchange", onScroll);
-      cancelAnimationFrame(scrollFrame);
-      cancelAnimationFrame(initialFrame);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, []);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const link = nav.querySelector(`a[href="#${activeSection}"]`);
-    if (link.offsetLeft < nav.scrollLeft) {
-      nav.scrollLeft = link.offsetLeft;
-    } else if (
-      link.offsetLeft + link.offsetWidth >
-      nav.scrollLeft + nav.clientWidth
-    ) {
-      nav.scrollLeft = link.offsetLeft + link.offsetWidth - nav.clientWidth;
-    }
-  }, [activeSection]);
 
   return (
     <nav
@@ -7296,13 +7292,15 @@ function CommissionNavigation() {
       className="commissions-section-nav"
       ref={navRef}
     >
-      {commissionSections.map(({ id, label }) => (
-        <a
-          aria-current={activeSection === id ? "location" : undefined}
-          href={`#${id}`}
-          key={id}
-        >
-          {label}
+      {commissionSections.map(({ id, label }, index) => (
+        <a href={`#${id}`} key={id}>
+          <span aria-hidden="true" className="commission-nav-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span>{label}</span>
+          <span aria-hidden="true" className="commission-nav-arrow">
+            &rarr;
+          </span>
         </a>
       ))}
     </nav>
@@ -7317,16 +7315,15 @@ function CommissionProcess() {
       <ol className="commission-timeline">
         {commissionPhases.map((phase, index) => (
           <li className="commission-phase" key={phase.title}>
-            <span aria-hidden="true" className="commission-phase-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
             <section
               aria-labelledby={`${id}-phase-${index}`}
               className="commission-phase-panel"
             >
               <header className="commission-phase-heading">
+                <p className="commission-chapter">
+                  Stage {["I", "II", "III"][index]} &middot; {phase.caption}
+                </p>
                 <h3 id={`${id}-phase-${index}`}>{phase.title}</h3>
-                <p>{phase.caption}</p>
               </header>
               <ol className="commission-phase-steps">
                 {phase.steps.map((step) => (
@@ -7350,27 +7347,26 @@ function CommissionProcess() {
                   </li>
                 ))}
               </ol>
+              {index === commissionPhases.length - 1 && (
+                <p className="commission-process-note">
+                  <strong>Please note:</strong> {productionNote}
+                </p>
+              )}
             </section>
           </li>
         ))}
       </ol>
-      <p className="commission-scope-note commission-process-note">
-        <strong>Please note:</strong> {productionNote}
-      </p>
     </div>
   );
 }
 
 function CommissionPolicies() {
-  const id = useId();
-
   return (
     <div className="commission-policies">
       <aside
-        aria-labelledby={`${id}-overview`}
+        aria-label="Terms at a glance"
         className="commission-policy-overview"
       >
-        <h3 id={`${id}-overview`}>At a glance</h3>
         <ul className="commission-policy-highlights">
           <li>
             <span>Payment</span>
@@ -7421,10 +7417,26 @@ function CommissionPolicies() {
   );
 }
 
+function CommissionSectionHeading({ id, chapter, label, title, description }) {
+  return (
+    <div className="commission-section-intro">
+      <p className="commission-chapter">
+        Chapter {chapter} &middot; {label}
+      </p>
+      <h2 id={id} tabIndex={-1}>
+        {title}
+      </h2>
+      {description && (
+        <p className="commissions-section-description">{description}</p>
+      )}
+    </div>
+  );
+}
+
 function CommissionsInfo({ drafts }) {
-  // The name is kept after closing so the text stays during the exit transition.
   const [selected, setSelected] = useState(null);
   const [opened, setOpened] = useState(false);
+  const [catalogFilter, setCatalogFilter] = useState("all");
 
   function openItem(name) {
     setSelected(name);
@@ -7434,194 +7446,234 @@ function CommissionsInfo({ drafts }) {
   return (
     <section aria-labelledby="commissions-title" className="commissions-page">
       <header className="commissions-intro">
-        <div className="commissions-intro-top">
-          <span className="commissions-eyebrow">
-            <span aria-hidden="true">◇</span> Commissions
-          </span>
-          <span className="commissions-status">
-            Opening soon · around mid-December
-          </span>
-        </div>
-        <h1 id="commissions-title">Art made for your world.</h1>
-        <p className="commissions-intro-description">
-          Character art, expressive emotes, and custom creator assets. Explore
-          the options and find the right fit for your next idea.
-        </p>
-        <div className="commissions-intro-actions">
-          <Anchor
-            className="commissions-secondary-link"
-            href="https://ko-fi.com/bloderyn"
-            rel="noopener noreferrer"
-            target="_blank"
-            underline="never"
+        <div className="commissions-section-inner commissions-intro-grid">
+          <div className="commissions-intro-copy">
+            <p className="commissions-eyebrow">
+              <span aria-hidden="true">&#9670;</span> Commissions &middot; Folio
+              2026
+            </p>
+            <h1 id="commissions-title">Services &amp; pricing</h1>
+            <p className="commissions-intro-description">
+              Character art, expressive emotes, and custom creator assets.
+              Explore the options and find the right fit for your next idea.
+            </p>
+            <div className="commissions-intro-actions">
+              <Anchor
+                className="commissions-secondary-link commissions-secondary-link--primary"
+                href="https://ko-fi.com/bloderyn"
+                rel="noopener noreferrer"
+                target="_blank"
+                underline="never"
+              >
+                <img alt="" aria-hidden="true" src={koFiIcon} /> Visit my Ko-fi{" "}
+                <span aria-hidden="true">↗</span>
+              </Anchor>
+              <Anchor
+                className="commissions-secondary-link"
+                href="https://discord.gg/EYCjykdHks"
+                rel="noopener noreferrer"
+                target="_blank"
+                underline="never"
+              >
+                Updates on Discord&nbsp;
+                <span aria-hidden="true">↗</span>
+              </Anchor>
+            </div>
+          </div>
+          <aside
+            className="commission-directory"
+            aria-label="Commission overview"
           >
-            <img alt="" aria-hidden="true" src={koFiIcon} /> Visit my Ko-fi{" "}
-            <span aria-hidden="true">↗</span>
-          </Anchor>
-          <Anchor
-            className="commissions-secondary-link"
-            href="https://discord.gg/EYCjykdHks"
-            rel="noopener noreferrer"
-            target="_blank"
-            underline="never"
-          >
-            Updates on Discord&nbsp;
-            <span aria-hidden="true">↗</span>
-          </Anchor>
+            <div className="commission-directory-heading">
+              <div className="commission-status-copy">
+                <span className="commission-chapter">Studio status</span>
+                <span className="commissions-status">Opening soon</span>
+              </div>
+              <span className="commissions-status-date">
+                <span>Expected</span>
+                <span>Early January</span>
+              </span>
+            </div>
+            <CommissionNavigation />
+          </aside>
         </div>
       </header>
 
-      <CommissionNavigation />
-
       <section
-        className="commissions-section"
+        className="commissions-section commissions-section--catalog"
         aria-labelledby="commission-types-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-types-title" tabIndex={-1}>
-            Explore commissions
-          </h2>
-          <span className="commissions-section-tag">Planned for launch</span>
+        <div className="commissions-section-inner">
+          <div className="commission-catalog-heading">
+            <CommissionSectionHeading
+              id="commission-types-title"
+              chapter="01"
+              label="Planned for launch"
+              title="Explore commissions"
+              description="Choose a type to see finishes, extras, and an estimated price."
+            />
+            <fieldset
+              className="commission-catalog-filters"
+              aria-label="Filter commission types"
+            >
+              {[
+                { value: "all", label: "All offerings" },
+                { value: "Character art", label: "Character art" },
+                { value: "Emotes & creator assets", label: "Creator assets" },
+              ].map(({ value, label }) => (
+                <button
+                  aria-pressed={catalogFilter === value}
+                  onClick={() => setCatalogFilter(value)}
+                  key={value}
+                  type="button"
+                >
+                  {label}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+          <CommissionCatalog
+            labelledBy="commission-types-title"
+            onSelect={openItem}
+            filter={catalogFilter}
+          />
         </div>
-        <p className="commissions-section-description">
-          Choose a type to see finishes, extras, and an estimated price.
-        </p>
-        <CommissionCatalog
-          labelledBy="commission-types-title"
-          onSelect={openItem}
-        />
       </section>
 
       <section
-        className="commissions-section"
+        className="commissions-section commissions-section--scope"
         aria-labelledby="commission-scope-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-scope-title" tabIndex={-1}>
-            What I draw
-          </h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
+        <div className="commissions-section-inner commission-split-section">
+          <CommissionSectionHeading
+            id="commission-scope-title"
+            chapter="02"
+            label="Boundaries"
+            title="What I draw"
+            description={drawingScopeNote}
+          />
+          <div className="commission-scope">
+            {Object.entries(drawingScope).map(([key, group]) => (
+              <div
+                className={`commission-scope-card commission-scope-card--${key}`}
+                key={key}
+              >
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="commission-scope">
-          {Object.entries(drawingScope).map(([key, group]) => (
-            <div
-              className={`commission-scope-card commission-scope-card--${key}`}
-              key={key}
-            >
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="commission-scope-note">{drawingScopeNote}</p>
       </section>
 
       <section
-        className="commissions-section"
+        className="commissions-section commissions-section--process"
         aria-labelledby="commission-stages-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-stages-title" tabIndex={-1}>
-            How it works
-          </h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
+        <div className="commissions-section-inner">
+          <CommissionSectionHeading
+            id="commission-stages-title"
+            chapter="03"
+            label="Workflow"
+            title="How it works"
+            description="From choosing your options to approving your sketch and receiving your artwork."
+          />
+          <CommissionProcess />
         </div>
-        <p className="commissions-section-description">
-          From choosing your options to approving your sketch and receiving your
-          artwork.
-        </p>
-        <CommissionProcess />
       </section>
 
       <section
-        className="commissions-section"
+        className="commissions-section commissions-section--policies"
         aria-labelledby="commission-tos-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-tos-title" tabIndex={-1}>
-            Terms of Service
-          </h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
+        <div className="commissions-section-inner">
+          <CommissionSectionHeading
+            id="commission-tos-title"
+            chapter="04"
+            label="Agreements"
+            title="Terms of Service"
+            description="The essentials at a glance. Open a topic for the full policy."
+          />
+          <CommissionPolicies />
         </div>
-        <p className="commissions-section-description">
-          The essentials at a glance. Open a topic for the full policy.
-        </p>
-        <CommissionPolicies />
       </section>
 
       <section
-        className="commissions-section commissions-faq-section"
+        className="commissions-section commissions-section--faq"
         aria-labelledby="commission-faq-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-faq-title" tabIndex={-1}>
-            A few things to know
-          </h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
-        </div>
-        <div className="commission-faq">
-          <details>
-            <summary>
-              Where can I request a commission?
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Requests will be handled through{" "}
-              <a
-                href="https://ko-fi.com/bloderyn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                my Ko-fi
-              </a>
-              , with commissions planned to open around mid-December. Follow{" "}
-              <a
-                href="https://discord.gg/EYCjykdHks"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Discord
-              </a>{" "}
-              for announcements.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Is the estimate the final price?
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Prices are starting estimates and may vary with complexity and the
-              chosen finish. Extras marked “Price on request” need a custom
-              quote. The final price is confirmed before payment.
-            </p>
-          </details>
-          <details>
-            <summary>
-              What is included in my commission?
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Open a commission card to see the included artwork, finish
-              choices, and file details for that type. Optional extras are
-              listed separately so you can explore what suits your idea.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Can I explore the coming-later options?
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Yes. Those cards open a preview of the planned options and
-              pricing. They are future offerings and will launch later than the
-              initial selection.
-            </p>
-          </details>
+        <div className="commissions-section-inner commission-split-section">
+          <CommissionSectionHeading
+            id="commission-faq-title"
+            chapter="05"
+            label="Notes"
+            title="A few things to know"
+            description="Quick answers before you send your inquiry."
+          />
+          <div className="commission-faq">
+            <details>
+              <summary>
+                Where can I request a commission?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Requests will be handled through{" "}
+                <a
+                  href="https://ko-fi.com/bloderyn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  my Ko-fi
+                </a>
+                , with commissions planned to open in early January. Follow{" "}
+                <a
+                  href="https://discord.gg/EYCjykdHks"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Discord
+                </a>{" "}
+                for announcements.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Is the estimate the final price?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Prices are starting estimates and may vary with complexity and
+                the chosen finish. Extras marked “Price on request” need a
+                custom quote. The final price is confirmed before payment.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What is included in my commission?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Open a commission card to see the included artwork, finish
+                choices, and file details for that type. Optional extras are
+                listed separately so you can explore what suits your idea.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Can I explore the coming-later options?
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Yes. Those cards open a preview of the planned options and
+                pricing. They are future offerings and will launch later than
+                the initial selection.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -7629,23 +7681,21 @@ function CommissionsInfo({ drafts }) {
         className="commissions-section commissions-upcoming"
         aria-labelledby="commission-upcoming-title"
       >
-        <div className="commissions-section-heading">
-          <h2 id="commission-upcoming-title" tabIndex={-1}>
-            Coming later
-          </h2>
-          <span aria-hidden="true" className="commissions-section-rule" />
+        <div className="commissions-section-inner">
+          <CommissionSectionHeading
+            id="commission-upcoming-title"
+            chapter="06"
+            label="Future editions"
+            title="Coming later"
+            description="More ways to bring your ideas to life. Preview these future offerings while they take shape."
+          />
+          <CommissionCatalog
+            labelledBy="commission-upcoming-title"
+            later
+            onSelect={openItem}
+          />
         </div>
-        <p className="commissions-section-description">
-          More ways to bring your ideas to life. Preview these future offerings
-          while they take shape.
-        </p>
-        <CommissionCatalog
-          labelledBy="commission-upcoming-title"
-          later
-          onSelect={openItem}
-        />
       </section>
-
       <CommissionModal
         drafts={drafts}
         name={selected}
@@ -7656,13 +7706,31 @@ function CommissionsInfo({ drafts }) {
   );
 }
 
+function AtelierFlourish({ mirrored = false }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`hero-flourish${mirrored ? " hero-flourish--right" : ""}`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1"
+      viewBox="0 0 90 150"
+    >
+      <path d="M72 142C23 123 17 76 41 24c4-9 10-15 17-17-1 13-9 24-19 27M48 128C27 104 32 67 52 47" />
+      <path d="M29 79C11 73 9 59 12 50c13 3 19 14 17 29Zm3-23C20 47 21 34 27 26c11 9 13 19 5 30Zm8-23C36 19 42 9 50 5c6 12 2 22-10 28ZM29 98c-15-1-24-11-25-22 15 0 24 8 25 22Zm9 18c-1-17 8-29 20-31 1 15-6 26-20 31Zm-5-42c6-14 17-19 28-16-5 13-15 19-28 16Z" />
+      <path d="M66 142h13m-6-6v13" />
+    </svg>
+  );
+}
+
 export default function App() {
   // Keep each type's draft while browsing cards and site tabs during this visit.
   const commissionDrafts = useRef(new Map());
   const [activeTab, setActiveTab] = useState(getTabFromHash);
   const [navRoot, setNavRoot] = useState(null);
   const navTabs = useRef({});
-  const [indicatorMoving, setIndicatorMoving] = useState(false);
 
   const setNavTab = (value) => (node) => {
     navTabs.current[value] = node;
@@ -7685,59 +7753,69 @@ export default function App() {
   }
 
   return (
-    <div className="page">
+    <div
+      className={`page${activeTab === "commissions" ? " page--commissions" : ""}`}
+    >
       <canvas id="particles" />
 
       <Tabs
-        className={`site-tabs${activeTab === "commissions" ? " site-tabs--commissions" : ""}`}
+        className="site-tabs"
         keepMounted={false}
         onChange={selectTab}
         value={activeTab}
       >
         <header className="site-header">
-          <span className="site-brand">BLODERYN</span>
-          <Tabs.List
-            aria-label="Main navigation"
-            className="site-nav"
-            ref={setNavRoot}
-          >
-            <FloatingIndicator
-              className="site-nav-indicator"
-              mod={{ moving: indicatorMoving }}
-              onTransitionEnd={() => setIndicatorMoving(false)}
-              onTransitionStart={() => setIndicatorMoving(true)}
-              parent={navRoot}
-              target={navTabs.current[activeTab]}
-              transitionDuration={550}
-            />
-            <Tabs.Tab
-              className="site-nav-tab"
-              ref={setNavTab("home")}
-              value="home"
+          <div className="site-header-inner">
+            <button
+              aria-label="Bloderyn home"
+              className="site-brand"
+              onClick={() => selectTab("home")}
+              type="button"
             >
-              Home
-            </Tabs.Tab>
-            <Tabs.Tab
-              className="site-nav-tab"
-              ref={setNavTab("portfolio")}
-              value="portfolio"
+              <span className="site-brand-name">BLODERYN</span>
+            </button>
+            <Tabs.List
+              aria-label="Main navigation"
+              className="site-nav"
+              ref={setNavRoot}
             >
-              Portfolio
-            </Tabs.Tab>
-            <Tabs.Tab
-              className="site-nav-tab"
-              ref={setNavTab("commissions")}
-              value="commissions"
-            >
-              Commissions
-            </Tabs.Tab>
-          </Tabs.List>
+              <FloatingIndicator
+                className="site-nav-indicator"
+                parent={navRoot}
+                target={navTabs.current[activeTab]}
+                transitionDuration={400}
+              />
+              <Tabs.Tab
+                className="site-nav-tab"
+                ref={setNavTab("home")}
+                value="home"
+              >
+                Home
+              </Tabs.Tab>
+              <Tabs.Tab
+                className="site-nav-tab"
+                ref={setNavTab("portfolio")}
+                value="portfolio"
+              >
+                Portfolio
+              </Tabs.Tab>
+              <Tabs.Tab
+                className="site-nav-tab"
+                ref={setNavTab("commissions")}
+                value="commissions"
+              >
+                Commissions
+              </Tabs.Tab>
+            </Tabs.List>
+          </div>
         </header>
 
         <main className="content">
           <Tabs.Panel className="site-tab-panel" value="home">
             <div className="home-content">
               <header className="hero">
+                <AtelierFlourish />
+                <AtelierFlourish mirrored />
                 <div className="avatar-frame" ref={attachAvatarTilt}>
                   <svg
                     aria-hidden="true"
@@ -7777,6 +7855,7 @@ export default function App() {
                 </div>
 
                 <div className="title-block">
+                  <span className="hero-eyebrow">The enchanted atelier</span>
                   <span aria-hidden="true" className="title-ornament">
                     ✦
                   </span>
@@ -7811,7 +7890,7 @@ export default function App() {
                     </Button>
                   </nav>
                   <Text className="hero-note" component="p">
-                    Commissions open around mid-December
+                    Commissions open in early January
                   </Text>
                 </div>
               </header>
