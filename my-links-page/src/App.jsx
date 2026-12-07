@@ -9,7 +9,15 @@ import {
   VisuallyHidden,
 } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
-import { attachAvatarTilt, initializeEffects } from "./effects.js";
+import CommissionDisclosure, {
+  CommissionCollapse,
+} from "./CommissionDisclosure.jsx";
+import CommissionNavigation from "./CommissionNavigation.jsx";
+import {
+  attachAvatarTilt,
+  attachCommissionReveals,
+  initializeEffects,
+} from "./effects.js";
 import avatarImage from "./images/bloderyn.jpg";
 import artStationIcon from "./svg/artstation.svg";
 import blueSkyIcon from "./svg/bluesky.svg";
@@ -5868,20 +5876,36 @@ const commissionModalPolicyGroups = [
   },
 ];
 
+// FAQ estimates: type, cel-shaded, fully rendered
+const turnaroundTimes = [
+  ["Headshot", "3–7 days", "6–12 days"],
+  ["Half-body", "5–15 days", "12–20 days"],
+  ["Avatar", "2–7 days", "5–10 days"],
+  ["Stickers", "2–7 days", "5–10 days"],
+];
+
 const tabs = ["home", "portfolio", "commissions"];
+
+const commissionAvailability = {
+  status: "Opening soon",
+  expected: "Early January",
+};
 
 const commissionSections = [
   { id: "commission-types-title", label: "Explore commissions" },
   { id: "commission-scope-title", label: "What I draw" },
   { id: "commission-stages-title", label: "How it works" },
   { id: "commission-tos-title", label: "Terms of Service" },
-  { id: "commission-faq-title", label: "A few things to know" },
+  { id: "commission-faq-title", label: "FAQ" },
   { id: "commission-upcoming-title", label: "Coming later" },
 ];
 
 function getTabFromHash() {
   const hash = window.location.hash.slice(1);
-  if (commissionSections.some((section) => section.id === hash)) {
+  if (
+    hash === "commission-status" ||
+    commissionSections.some((section) => section.id === hash)
+  ) {
     return "commissions";
   }
   return tabs.includes(hash) ? hash : "home";
@@ -6241,14 +6265,6 @@ function AddOnGroup({
       {description && <p className="commission-group-intro">{description}</p>}
       {options}
     </section>
-  );
-}
-
-function CommissionCollapse({ open, id, children }) {
-  return (
-    <div className="commission-collapse" data-open={open} id={id} inert={!open}>
-      <div className="commission-collapse-content">{children}</div>
-    </div>
   );
 }
 
@@ -7120,7 +7136,8 @@ function CommissionEstimate({ name, groups, estimate, drafts, pageMode }) {
         </div>
         <div
           className="commission-breakdown"
-          hidden={!breakdownOpened}
+          data-open={breakdownOpened}
+          inert={!breakdownOpened}
           id={breakdownId}
         >
           <dl className="commission-estimate-lines">
@@ -7380,9 +7397,9 @@ function CommissionLayout({ name, children, pageMode = false }) {
   return (
     <Body className="commission-modal-body">
       <div className="commission-modal-grid">
-        <details
+        <CommissionDisclosure
           className="commission-overview"
-          onToggle={(event) => setArtworkOpen(event.currentTarget.open)}
+          onOpenChange={setArtworkOpen}
           open={artworkOpen}
         >
           <summary className="commission-overview-toggle">
@@ -7409,16 +7426,16 @@ function CommissionLayout({ name, children, pageMode = false }) {
                 title="What's included"
               />
             </div>
-            <details className="commission-more-details">
+            <CommissionDisclosure className="commission-more-details">
               <summary>
                 More details <span aria-hidden="true">+</span>
               </summary>
               <Text className="commission-modal-description" component="p">
                 {commissionDetails[name] ?? commissionDescriptions[name]}
               </Text>
-            </details>
+            </CommissionDisclosure>
           </div>
-        </details>
+        </CommissionDisclosure>
         <section
           className="commission-configuration"
           aria-label={`${name} options`}
@@ -7460,7 +7477,7 @@ function CommissionPage({ name, drafts, onBack }) {
           href={`${window.location.pathname}#commissions`}
           onClick={onBack}
         >
-          &larr; All commissions
+          All commissions &rarr;
         </a>
         <div className="commission-modal-heading">
           <span className="commission-modal-category">
@@ -7645,57 +7662,6 @@ function CommissionCatalog({
   );
 }
 
-function CommissionNavigation() {
-  const navRef = useRef(null);
-
-  useEffect(() => {
-    const page = navRef.current.closest(".commissions-page");
-    const header = document.querySelector(".site-header");
-    const updateHeaderHeight = () =>
-      page.style.setProperty(
-        "--commissions-header-height",
-        `${header.offsetHeight}px`,
-      );
-    updateHeaderHeight();
-    const observer = new ResizeObserver(updateHeaderHeight);
-    observer.observe(header);
-    const frame = requestAnimationFrame(() => {
-      const target = commissionSections.find(
-        ({ id }) => `#${id}` === window.location.hash,
-      );
-      if (target) {
-        const heading = document.getElementById(target.id);
-        heading?.scrollIntoView();
-        heading?.focus({ preventScroll: true });
-      }
-    });
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  return (
-    <nav
-      aria-label="On this page"
-      className="commissions-section-nav"
-      ref={navRef}
-    >
-      {commissionSections.map(({ id, label }, index) => (
-        <a href={`#${id}`} key={id}>
-          <span aria-hidden="true" className="commission-nav-number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span>{label}</span>
-          <span aria-hidden="true" className="commission-nav-arrow">
-            &rarr;
-          </span>
-        </a>
-      ))}
-    </nav>
-  );
-}
-
 function CommissionProcess() {
   const id = useId();
 
@@ -7725,13 +7691,13 @@ function CommissionProcess() {
                     )}
                     <p>{step.summary ?? step.text}</p>
                     {step.summary && (
-                      <details className="commission-stage-details">
+                      <CommissionDisclosure className="commission-stage-details">
                         <summary>
                           {step.detailsLabel}
                           <span aria-hidden="true">+</span>
                         </summary>
                         <p>{step.text}</p>
-                      </details>
+                      </CommissionDisclosure>
                     )}
                   </li>
                 ))}
@@ -7779,7 +7745,10 @@ function CommissionPolicies() {
       </aside>
       <div className="commission-policy-groups">
         {commissionPolicyGroups.map((group) => (
-          <details className="commission-policy-group" key={group.title}>
+          <CommissionDisclosure
+            className="commission-policy-group"
+            key={group.title}
+          >
             <summary>
               <span className="commission-policy-summary">
                 <strong>{group.title}</strong>
@@ -7799,7 +7768,7 @@ function CommissionPolicies() {
                   </section>
                 ))}
             </div>
-          </details>
+          </CommissionDisclosure>
         ))}
       </div>
     </div>
@@ -7862,7 +7831,11 @@ function CommissionsInfo({ drafts }) {
   }
 
   return (
-    <section aria-labelledby="commissions-title" className="commissions-page">
+    <section
+      aria-labelledby="commissions-title"
+      className="commissions-page"
+      ref={attachCommissionReveals}
+    >
       <header className="commissions-intro">
         <div className="commissions-section-inner commissions-intro-grid">
           <div className="commissions-intro-copy">
@@ -7898,22 +7871,24 @@ function CommissionsInfo({ drafts }) {
               </Anchor>
             </div>
           </div>
-          <aside
-            className="commission-directory"
-            aria-label="Commission overview"
-          >
-            <div className="commission-directory-heading">
+          <div className="commission-directory" id="commission-status">
+            <aside
+              className="commission-directory-heading"
+              aria-label="Commission overview"
+            >
               <div className="commission-status-copy">
                 <span className="commission-chapter">Studio status</span>
-                <span className="commissions-status">Opening soon</span>
+                <span className="commissions-status">
+                  {commissionAvailability.status}
+                </span>
               </div>
               <span className="commissions-status-date">
                 <span>Expected</span>
-                <span>Early January</span>
+                <span>{commissionAvailability.expected}</span>
               </span>
-            </div>
-            <CommissionNavigation />
-          </aside>
+            </aside>
+            <CommissionNavigation sections={commissionSections} />
+          </div>
         </div>
       </header>
 
@@ -8025,72 +8000,269 @@ function CommissionsInfo({ drafts }) {
         aria-labelledby="commission-faq-title"
       >
         <div className="commissions-section-inner commission-split-section">
-          <CommissionSectionHeading
-            id="commission-faq-title"
-            chapter="05"
-            label="Notes"
-            title="A few things to know"
-            description="Quick answers before you send your inquiry."
-          />
+          <div className="commission-faq-intro">
+            <CommissionSectionHeading
+              id="commission-faq-title"
+              chapter="05"
+              label="Commission FAQ"
+              title="A few things to know"
+              description="Quick answers before you send your inquiry."
+            />
+            <aside className="commission-faq-contact">
+              <span className="commission-chapter">
+                {commissionAvailability.status}
+              </span>
+              <h3>Still have a question?</h3>
+              <p>
+                You’re welcome to ask about your idea while commissions prepare
+                to open. Join Discord for questions and opening announcements.
+              </p>
+              <a
+                className="commissions-secondary-link"
+                href="https://discord.gg/EYCjykdHks"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ask on Discord <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
+          </div>
           <div className="commission-faq">
-            <details>
-              <summary>
-                Where can I request a commission?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Requests will be handled through{" "}
-                <a
-                  href="https://ko-fi.com/bloderyn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  my Ko-fi
-                </a>
-                , with commissions planned to open in early January. Follow{" "}
-                <a
-                  href="https://discord.gg/EYCjykdHks"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Discord
-                </a>{" "}
-                for announcements.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Is the estimate the final price?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Prices are starting estimates and may vary with complexity and
-                the chosen finish. Extras marked “Price on request” need a
-                custom quote. The final price is confirmed before payment.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What is included in my commission?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Open a commission card to see the included artwork, finish
-                choices, and file details for that type. Optional extras are
-                listed separately so you can explore what suits your idea.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Can I explore the coming-later options?
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>
-                Yes. Those cards open a preview of the planned options and
-                pricing. They are future offerings and will launch later than
-                the initial selection.
-              </p>
-            </details>
+            <section
+              className="commission-faq-group"
+              aria-labelledby="commission-faq-start-title"
+            >
+              <h3 id="commission-faq-start-title">Getting started</h3>
+              <CommissionDisclosure>
+                <summary>
+                  Where can I request a commission?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Requests will be handled through Ko-fi.</strong>{" "}
+                  Commissions are {commissionAvailability.status.toLowerCase()}.
+                  Check the <a href="#commission-status">studio status</a> for
+                  the expected opening, then send your request through{" "}
+                  <a
+                    href="https://ko-fi.com/bloderyn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    my Ko-fi
+                  </a>
+                  . Follow{" "}
+                  <a
+                    href="https://discord.gg/EYCjykdHks"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Discord
+                  </a>{" "}
+                  for announcements.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  What should I include in my commission request?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Tell me what you’d like me to create.</strong> These
+                  details help me understand your idea and prepare a quote:
+                </p>
+                <ul className="commission-faq-checklist">
+                  <li>Commission type and preferred finish</li>
+                  <li>Character description and any reference images</li>
+                  <li>Pose, expression, and mood</li>
+                  <li>Clothing, accessories, and important colors</li>
+                  <li>Background preferences</li>
+                  <li>
+                    Intended use, such as a personal icon or a stream asset
+                  </li>
+                </ul>
+                <p>
+                  A reference image is helpful, especially for original
+                  characters, but it isn’t required if you can provide a clear
+                  description. If you have several references, please explain
+                  what details you’d like me to use from each one.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  Can I request something that isn’t listed?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Yes—feel free to ask about your idea.</strong> Contact
+                  me before ordering so I can confirm whether I can take it on
+                  and provide a quote if needed.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  Can I explore the coming-later options?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>
+                    Yes, you can preview the planned options and pricing.
+                  </strong>{" "}
+                  The{" "}
+                  <a href="#commission-upcoming-title">coming-later cards</a>{" "}
+                  are future offerings and will launch after the initial
+                  selection.
+                </p>
+              </CommissionDisclosure>
+            </section>
+            <section
+              className="commission-faq-group"
+              aria-labelledby="commission-faq-delivery-title"
+            >
+              <h3 id="commission-faq-delivery-title">Pricing &amp; delivery</h3>
+              <CommissionDisclosure>
+                <summary>
+                  Is the estimate the final price?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Your final price is confirmed before payment.</strong>{" "}
+                  The calculator shows a starting estimate; complexity and your
+                  chosen finish may affect the quote. Extras marked “Price on
+                  request” need a custom quote.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  What is included in my commission?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Each commission card lists what’s included.</strong>{" "}
+                  <a href="#commission-types-title">
+                    Explore the commission types
+                  </a>{" "}
+                  to see the artwork, finish choices, and file details. Optional
+                  extras are listed separately.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  How long will my commission take?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>
+                    Timing depends on the type and complexity of your request.
+                  </strong>{" "}
+                  The estimates below include the sketch, line art, colors, and
+                  final rendering. The exact time also depends on the details
+                  provided.
+                </p>
+                <div className="commission-faq-table-scroll">
+                  <table aria-label="Estimated turnaround times">
+                    <thead>
+                      <tr>
+                        <th scope="col">Commission type</th>
+                        <th scope="col">Cel-shaded</th>
+                        <th scope="col">Fully rendered</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {turnaroundTimes.map(([type, celShaded, rendered]) => (
+                        <tr key={type}>
+                          <th scope="row">{type}</th>
+                          <td>{celShaded}</td>
+                          <td>{rendered}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  I can usually complete around{" "}
+                  <strong>1–2 emotes per day</strong>. Twitch badges take about
+                  the same amount of time as emotes. The total turnaround for a
+                  pack depends on the number and complexity of the designs.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  Can I commission multiple characters or a complex outfit?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>
+                    Yes—multiple characters and detailed outfits are welcome.
+                  </strong>{" "}
+                  These requests may cost more and take longer, depending on the
+                  amount of detail involved. Please contact me before ordering
+                  so I can confirm the price and estimated turnaround time.
+                </p>
+              </CommissionDisclosure>
+            </section>
+            <section
+              className="commission-faq-group"
+              aria-labelledby="commission-faq-policies-title"
+            >
+              <h3 id="commission-faq-policies-title">Usage &amp; policies</h3>
+              <CommissionDisclosure>
+                <summary>
+                  Can I use the artwork on social media?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Yes, with credit to me as the artist.</strong> You may
+                  share the finished artwork on your personal social media
+                  accounts. Commercial use requires a separate licence; see the{" "}
+                  <a href="#commission-tos-title">Terms of Service</a> for
+                  details.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  Do commercial rights come with the commission?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>
+                    Commercial rights must be agreed before ordering.
+                  </strong>{" "}
+                  They are not included in the standard commission price. This
+                  includes use for merchandise, branding, advertising, or other
+                  business purposes. Please contact me for a quote and review
+                  the <a href="#commission-tos-title">usage policies</a>.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  Will you share my commission publicly?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>Only with your permission.</strong> Please let me know
+                  whether you’re happy for me to feature it in my portfolio or
+                  on social media.
+                </p>
+              </CommissionDisclosure>
+              <CommissionDisclosure>
+                <summary>
+                  What is your refund policy?
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  <strong>
+                    Please contact me as soon as possible if you need to cancel.
+                  </strong>{" "}
+                  If I haven’t started work, you may request a refund. Once work
+                  has begun, any refund depends on the work completed and
+                  applicable consumer rights. See the{" "}
+                  <a href="#commission-tos-title">
+                    cancellation and refund policy
+                  </a>
+                  .
+                </p>
+              </CommissionDisclosure>
+            </section>
           </div>
         </div>
       </section>

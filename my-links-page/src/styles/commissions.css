@@ -47,6 +47,17 @@
   color: var(--ink);
   font-family: "Hanken Grotesk", sans-serif;
 }
+
+.commission-disclosure-toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .commissions-page :is(h1, h2, h3),
 .commission-card-title,
 .commission-config-title {
@@ -196,6 +207,7 @@
   color: var(--action-ink);
 }
 .commission-directory {
+  scroll-margin-top: calc(var(--commissions-header-height) + 32px);
   padding: 22px 24px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -281,6 +293,174 @@
 .commissions-section-nav a:hover .commission-nav-arrow {
   transform: translateX(3px);
 }
+.commission-sticky-nav {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--commissions-header-height);
+  z-index: 15;
+  padding-inline: var(--site-gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--folio-purple-band);
+  box-shadow: 0 6px 20px rgb(20 12 18 / 10%);
+}
+.commission-sticky-nav-inner {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  max-width: var(--site-content-width);
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-inline: auto;
+}
+.commission-sticky-current {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.commission-sticky-section {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.commission-sticky-mobile-label {
+  display: none;
+}
+.commission-menu-button {
+  display: inline-flex;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.commission-menu-button:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+.commission-menu-icon {
+  display: grid;
+  gap: 5px;
+  width: 16px;
+}
+.commission-menu-icon span {
+  height: 1px;
+  background: var(--accent);
+}
+.commission-menu-icon span:last-child {
+  width: 11px;
+  justify-self: end;
+}
+.commission-menu-button:focus-visible,
+.commission-nav-dropdown a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.commission-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(400px, calc(100vw - 2 * var(--site-gutter)));
+  max-height: calc(100dvh - var(--commissions-header-height) - 80px);
+  overflow-y: auto;
+  margin-top: 0;
+  padding: 8px 22px;
+  border: 1px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  background: var(--folio-purple-band);
+  box-shadow: 0 12px 24px rgb(20 12 18 / 18%);
+}
+.commission-nav-dropdown[hidden] {
+  display: none;
+}
+@keyframes commission-dropdown-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .commission-nav-dropdown:not([hidden]) {
+    animation: commission-dropdown-reveal 140ms ease-out both;
+  }
+  .commission-nav-dropdown:not([hidden]) a {
+    animation: commission-dropdown-reveal 180ms ease-out both;
+    animation-delay: calc(20ms + var(--nav-item-index, 0) * 30ms);
+  }
+  .commission-nav-dropdown:not([hidden]) a:focus-visible {
+    animation: none;
+  }
+}
+.commission-nav-dropdown a[aria-current="location"],
+.commission-nav-dropdown a[aria-current="location"] .commission-nav-arrow {
+  color: var(--accent);
+}
+.commission-menu-button[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+@media (max-width: 900px) {
+  .commission-desktop-nav {
+    display: none;
+  }
+  .commissions-intro {
+    position: relative;
+    padding-bottom: 120px;
+  }
+  .commission-navigation {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 64px;
+  }
+  .commission-sticky-nav[data-sticky="false"] {
+    position: relative;
+    inset: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .commission-directory {
+    scroll-margin-top: calc(var(--commissions-header-height) + 64px + 32px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .commission-directory-heading {
+    max-width: 520px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--folio-band);
+  }
+}
+@media (max-width: 620px) {
+  .commission-sticky-section,
+  .commission-sticky-current .commission-nav-number {
+    display: none;
+  }
+  .commission-sticky-mobile-label {
+    display: inline;
+  }
+}
 .commission-section-intro {
   min-width: 0;
 }
@@ -292,7 +472,7 @@
   line-height: 1.2;
 }
 .commission-section-intro h2 {
-  scroll-margin-top: calc(var(--commissions-header-height) + 32px);
+  scroll-margin-top: calc(var(--commissions-header-height) + 64px + 32px);
 }
 .commissions-section-description {
   margin-top: 12px;
@@ -622,7 +802,8 @@
   align-items: start;
   gap: 0 8px;
 }
-.commission-phase-step:has(.commission-approval-label) > :is(p, details) {
+.commission-phase-step:has(.commission-approval-label)
+  > :is(p, .commission-disclosure) {
   grid-column: 1 / -1;
 }
 .commission-approval-label {
@@ -637,7 +818,7 @@
 .commission-stage-details {
   margin-top: 10px;
 }
-.commission-stage-details summary {
+.commission-stage-details .commission-disclosure-toggle {
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -651,11 +832,14 @@
   list-style: none;
   cursor: pointer;
 }
-.commission-stage-details summary > span {
+.commission-stage-details .commission-disclosure-toggle > span {
+  transition: transform 240ms ease;
   flex-shrink: 0;
   font-size: 18px;
 }
-.commission-stage-details[open] summary > span {
+.commission-stage-details[data-open="true"]
+  .commission-disclosure-toggle
+  > span {
   transform: rotate(45deg);
 }
 .commission-stage-details p {
@@ -731,7 +915,7 @@
   border-radius: 6px;
   background: var(--folio-band);
 }
-.commission-policy-group > summary {
+.commission-policy-group > .commission-disclosure-toggle {
   display: flex;
   min-height: 90px;
   align-items: center;
@@ -741,7 +925,7 @@
   list-style: none;
   cursor: pointer;
 }
-.commission-policy-group > summary:hover {
+.commission-policy-group > .commission-disclosure-toggle:hover {
   background: color-mix(in srgb, var(--surface-raised) 40%, transparent);
 }
 .commission-policy-summary strong {
@@ -759,10 +943,12 @@
   line-height: 1.7;
 }
 .commission-policy-toggle {
+  transition: transform 240ms ease;
   color: var(--accent);
   font-size: 18px;
 }
-.commission-policy-group[open] .commission-policy-toggle {
+.commission-policy-group[data-open="true"] .commission-policy-toggle {
+  transition: transform 240ms ease;
   transform: rotate(45deg);
 }
 .commission-policy-body {
@@ -785,22 +971,62 @@
   font-size: 13px;
   line-height: 1.85;
 }
+.commission-faq-intro,
 .commission-faq {
   min-width: 0;
 }
-.commission-faq details {
+.commission-faq-contact {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.commission-faq-contact h3 {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.commission-faq-contact p {
+  margin: 12px 0 18px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.commission-faq-group + .commission-faq-group {
+  margin-top: 36px;
+}
+.commission-faq-group h3 {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.commission-faq .commission-disclosure {
   border-top: 1px solid var(--border);
 }
-.commission-faq details:last-child {
+:where(.commission-faq) .commission-disclosure {
+  transition: background-color 180ms ease;
+}
+.commission-faq .commission-disclosure[data-open="true"] {
+  background: color-mix(in srgb, var(--accent) 6%, var(--page-bg));
+}
+.commission-faq .commission-disclosure:last-child {
   border-bottom: 1px solid var(--border);
 }
-.commission-faq summary {
+.commission-faq .commission-disclosure-toggle {
   display: flex;
   min-height: 58px;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 0;
+  padding: 16px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -808,22 +1034,91 @@
   list-style: none;
   cursor: pointer;
 }
-.commission-faq summary > span {
+.commission-faq .commission-disclosure-toggle:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.commissions-page .commission-faq .commission-disclosure-toggle:focus-visible {
+  outline-offset: -3px;
+}
+.commission-faq .commission-disclosure-toggle > span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
   color: var(--accent);
   font-size: 18px;
+  line-height: 1;
+  transition: transform 180ms ease;
 }
-.commission-faq details[open] summary > span {
+.commission-faq
+  .commission-disclosure[data-open="true"]
+  .commission-disclosure-toggle
+  > span {
   transform: rotate(45deg);
 }
-.commission-faq p {
-  padding: 0 28px 20px 0;
+.commission-faq p,
+.commission-faq-checklist {
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.85;
 }
+.commission-faq p {
+  padding: 0 16px 16px;
+}
+.commission-faq strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.commission-faq-checklist {
+  margin: 0 16px 16px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.commission-faq-checklist li + li {
+  margin-top: 5px;
+}
+.commission-faq-checklist li::marker {
+  color: var(--accent);
+}
 .commission-faq a {
   color: var(--accent);
   text-underline-offset: 3px;
+}
+.commission-faq-table-scroll {
+  overflow-x: auto;
+  margin: 0 16px 16px;
+}
+.commission-faq table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.commission-faq :is(th, td) {
+  padding: 10px 0 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.commission-faq tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.commission-faq th {
+  font-weight: 400;
+}
+.commission-faq thead th {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .commission-faq .commission-disclosure,
+  .commission-faq .commission-disclosure-toggle > span {
+    transition: none;
+  }
 }
 .commission-catalog--upcoming {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -840,7 +1135,7 @@
   grid-template-columns: 20px minmax(0, 1fr) auto;
   align-items: start;
   gap: 12px;
-  padding: 22px 0;
+  padding: 22px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -921,7 +1216,7 @@
   letter-spacing: 1px;
   text-align: center;
 }
-.commissions-page :is(a, button, summary):focus-visible,
+.commissions-page :is(a, button, .commission-disclosure-toggle):focus-visible,
 .commission-section-intro h2:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -960,7 +1255,7 @@
     gap: 36px;
   }
   .commission-directory {
-    max-width: 520px;
+    max-width: none;
   }
   .commission-split-section {
     grid-template-columns: minmax(0, 1fr);
@@ -972,10 +1267,13 @@
   .commissions-section {
     padding-block: 44px;
   }
+  .commissions-intro {
+    padding-bottom: 120px;
+  }
   .commissions-intro h1 {
     font-size: 39px;
   }
-  .commission-directory {
+  .commission-directory-heading {
     padding: 18px;
   }
   .commission-catalog,
@@ -1155,24 +1453,69 @@
   width: min(440px, calc(100% - 2 * var(--page-inset)));
 }
 /* Keeps a control reached by keyboard from hiding behind the price bar */
-.commission-page-detail .commission-modal-body :is(input, button, summary) {
+.commission-page-detail .commission-modal-body
+  :is(input, button, .commission-disclosure-toggle) {
   scroll-margin-bottom: 160px;
 }
 
-.commission-page-detail-header {
+.commission-page-detail .commission-page-detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
   border: 0;
   border-bottom: 1px solid var(--commission-chrome-border);
 }
 
+.commission-page-detail-header .commission-modal-heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 .commission-page-back {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--ink-soft);
-  font-size: 13px;
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, #f2eee8 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #f2eee8 6%, transparent);
+  color: #f2eee8;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
 .commission-page-back:hover {
-  color: var(--ink);
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, #f2eee8 52%, transparent);
+  background: color-mix(in srgb, #f2eee8 12%, transparent);
+}
+
+.commission-page-back:focus-visible {
+  outline: 2px solid #f2eee8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .commission-page-detail .commission-page-detail-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .commission-page-back {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .commission-page-detail-header .commission-modal-heading {
+    grid-row: 2;
+  }
 }
 
 .commission-page-detail-title {
@@ -1371,12 +1714,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   list-style: none;
   cursor: pointer;
 }
-.commission-overview:not([open]) .commission-overview-toggle {
-  margin-bottom: 0;
+.commission-overview-content {
+  padding-top: 16px;
 }
 .commission-overview-toggle:focus-visible {
   outline: 2px solid var(--accent);
@@ -1391,13 +1734,15 @@
   font-size: 11px;
 }
 .commission-overview-state svg {
+  transition: transform 240ms ease;
   width: 14px;
   height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
 }
-.commission-overview[open] .commission-overview-state svg {
+.commission-overview[data-open="true"] .commission-overview-state svg {
+  transition: transform 240ms ease;
   transform: rotate(180deg);
 }
 
@@ -1480,7 +1825,7 @@
   font-size: 13px;
 }
 
-.commission-more-details summary {
+.commission-more-details .commission-disclosure-toggle {
   display: flex;
   justify-content: space-between;
   padding: 16px 0;
@@ -1489,10 +1834,11 @@
   cursor: pointer;
 }
 
-.commission-more-details summary span {
+.commission-more-details .commission-disclosure-toggle span {
+  transition: transform 240ms ease;
   font-size: 18px;
 }
-.commission-more-details[open] summary span {
+.commission-more-details[data-open="true"] .commission-disclosure-toggle span {
   transform: rotate(45deg);
 }
 .commission-more-details .commission-modal-description {
@@ -1625,9 +1971,6 @@
 .commission-addon-group--collapsible[data-open="true"] .commission-chevron {
   transform: rotate(180deg);
 }
-summary::-webkit-details-marker {
-  display: none;
-}
 
 .commission-extras-heading {
   margin: 4px 0 14px;
@@ -1719,7 +2062,7 @@ summary::-webkit-details-marker {
 .commission-breakdown-toggle:focus-visible,
 .commission-info:focus-visible,
 .commission-addon-button:focus-visible,
-.commission-more-details summary:focus-visible,
+.commission-more-details .commission-disclosure-toggle:focus-visible,
 .commission-addon-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -2094,6 +2437,9 @@ summary::-webkit-details-marker {
 .commission-breakdown-toggle:hover {
   background: color-mix(in srgb, var(--pigment) 10%, transparent);
 }
+.commission-breakdown-toggle svg {
+  transition: transform 240ms ease;
+}
 .commission-breakdown-toggle[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
@@ -2114,8 +2460,22 @@ summary::-webkit-details-marker {
     color-mix(in srgb, var(--shadow-color) 60%, transparent);
 }
 
-.commission-breakdown[hidden] {
-  display: none;
+.commission-breakdown {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 280ms;
+}
+.commission-breakdown[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
 }
 .commission-estimate-lines {
   color: var(--ink-soft);
@@ -2431,9 +2791,9 @@ section.commission-addon-group > .commission-group-intro {
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 240ms ease,
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 180ms ease,
-    visibility 0s linear 240ms;
+    visibility 0s linear 280ms;
 }
 
 .commission-collapse[data-open="true"] {
@@ -2446,6 +2806,7 @@ section.commission-addon-group > .commission-group-intro {
 .commission-collapse-content {
   min-height: 0;
   overflow: hidden;
+  display: flow-root;
 }
 
 .commission-terms-toggle {
@@ -2482,6 +2843,12 @@ section.commission-addon-group > .commission-group-intro {
 
 @media (prefers-reduced-motion: reduce) {
   .commission-collapse,
+  .commission-breakdown,
+  .commission-breakdown-toggle svg,
+  .commission-stage-details .commission-disclosure-toggle > span,
+  .commission-policy-toggle,
+  .commission-overview-state svg,
+  .commission-more-details .commission-disclosure-toggle span,
   .commission-chevron,
   .commission-terms-toggle {
     transition: none;
@@ -2610,10 +2977,6 @@ section.commission-addon-group > .commission-group-intro {
   padding: 12px 14px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--pigment) 18%, transparent);
-}
-
-.commission-overview:not([open]) .commission-overview-content {
-  display: none;
 }
 
 .commission-estimate-bar--interactive {
