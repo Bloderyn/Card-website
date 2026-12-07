@@ -6,6 +6,7 @@ import {
   Tabs,
   Text,
   Tooltip,
+  VisuallyHidden,
 } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { attachAvatarTilt, initializeEffects } from "./effects.js";
@@ -1939,13 +1940,15 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex character designs, backgrounds, accessories and visual effects.",
+      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each headshot includes one character, a custom facial expression, hairstyle and your selected art finish.",
       "Standard character features and simple accessories are included in the base price.",
-      "Additional fees may apply to complex character designs, backgrounds, accessories and visual effects.",
-      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
       "Additional characters are priced individually according to their respective complexity and selected add-ons.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     addOns: {
@@ -2107,13 +2110,15 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex designs, backgrounds, props, companions and visual effects.",
+      "Alternative poses, outfits, hairstyles and expressions are delivered as separate artwork.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each half-body commission includes one character, a custom pose, facial expression, outfit and your selected art finish.",
       "Standard clothing, character features and simple accessories are included in the base price.",
-      "Additional fees may apply to complex designs, backgrounds, props, companions and visual effects.",
-      "Alternative poses, outfits, hairstyles and expressions are delivered as separate artwork.",
       "Additional characters are priced individually. Shared background elements are charged only once.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     addOns: {
@@ -2436,13 +2441,15 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex designs, decorative backgrounds, frames, typography and visual effects.",
+      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
+      "Personal and non-commercial usage rights are included, including use as a profile picture. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each avatar is designed with a compact composition suitable for profile pictures and digital icons.",
       "Your initial facial expression, hairstyle, colour scheme and standard character features are included.",
-      "Additional fees may apply to complex designs, decorative backgrounds, frames, typography and visual effects.",
-      "Additional expressions, hairstyles and colour variations are delivered as separate artwork.",
       "Matching avatars are priced individually according to their respective complexity and selected add-ons.",
-      "Personal and non-commercial usage rights are included, including use as a profile picture. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     addOns: {
@@ -2605,6 +2612,19 @@ const commissionEstimates = {
     note: "All add-on prices are starting prices and may vary depending on complexity and the selected art finish. A final quote will be provided before payment.",
   },
   "Full-body": {
+    // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to elaborate character designs, complex anatomy, backgrounds, weapons, creatures and visual effects.",
+      "Alternative poses, outfits, hairstyles and colour schemes are delivered as separate artwork.",
+      "Personal usage rights are included. Commercial usage requires a separate licence.",
+    ],
+    terms: [
+      "Each full-body commission includes one complete character illustration, a custom pose, facial expression, outfit and your selected art finish.",
+      "Standard clothing, anatomy, fantasy features and simple accessories are included in the base price.",
+      "Additional characters are priced individually according to their respective complexity. Shared background elements are charged only once.",
+      "Original character and outfit designs are not included unless specifically requested and quoted.",
+      "All prices are estimates and are subject to final confirmation before payment.",
+    ],
     finishes: {
       Sketch: 35,
       "Clean Sketch": 45,
@@ -2739,14 +2759,16 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex designs, backgrounds, props, companions, mounts and visual effects.",
+      "Alternative expressions, poses, outfits and hairstyles are delivered as separate artwork.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each chibi commission includes one stylised full-body character with simplified proportions, a custom pose and facial expression.",
       "Standard clothing, character features and simple accessories are included in the base price.",
       "Intricate character details may be simplified to suit the chibi art style.",
-      "Additional fees may apply to complex designs, backgrounds, props, companions, mounts and visual effects.",
-      "Alternative expressions, poses, outfits and hairstyles are delivered as separate artwork.",
       "Sticker, avatar and emote adaptations are based on the original commissioned illustration rather than entirely new artwork.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // These add-ons can only be picked with one of the colour finishes
@@ -3108,15 +3130,17 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees apply only to designs and elements requiring work beyond standard emote complexity.",
+      "Pack discounts apply to base emote prices only. Additional customisation fees are calculated individually.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+    ],
     terms: [
       "Each emote is individually designed and optimised for readability at small display sizes.",
       "Every emote within a pack may feature a different character, expression, pose or gesture.",
       "Standard character features, simple props, basic lettering and reaction effects are included.",
-      "Additional fees apply only to designs and elements requiring work beyond standard emote complexity.",
-      "Pack discounts apply to base emote prices only. Additional customisation fees are calculated individually.",
       "Larger orders may be delivered in batches with intermediate approvals.",
       "High-resolution and platform-ready transparent PNG files are included.",
-      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Pack prices for each art finish; a single emote costs the finish price
@@ -3298,15 +3322,17 @@ const commissionEstimates = {
     packsDescription:
       "Each sticker can feature a different character, outfit, expression or pose at no additional cost for standard designs.",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex designs, decorative outlines, typography and visual effects.",
+      "Physical printing, materials and shipping are not included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+    ],
     terms: [
       "Each sticker may feature a different character, pose, outfit, expression or design.",
       "Standard character features, simple props, basic lettering and a standard sticker outline are included.",
-      "Additional fees may apply to complex designs, decorative outlines, typography and visual effects.",
       "Pack discounts apply to base sticker prices only. Additional customisation fees are calculated individually.",
       "All stickers are delivered digitally as high-resolution PNG files with transparent backgrounds.",
       "Print-ready files and printable sticker sheet layouts are available as optional add-ons.",
-      "Physical printing, materials and shipping are not included.",
-      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Pack prices for each art finish; a single sticker costs the finish price
@@ -3528,15 +3554,17 @@ const commissionEstimates = {
     packsDescription:
       "All badge packs include custom designs based on your chosen theme and visual identity.",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees apply only to elements requiring work beyond the standard design.",
+      "Pack discounts apply to base badge prices only.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+    ],
     terms: [
       "All badges are individually designed to match your chosen theme and visual identity.",
       "Designs are optimised for readability at small display sizes.",
       "Standard colour variations, evolution stages or unique designs are included according to your selected badge pack.",
-      "Additional fees apply only to elements requiring work beyond the standard design.",
       "For colour variation packs, shared design complexity fees are charged only once.",
-      "Pack discounts apply to base badge prices only.",
       "High-resolution originals and Twitch-ready transparent PNG files are included.",
-      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Pack prices for each badge type and art finish
@@ -3656,15 +3684,17 @@ const commissionEstimates = {
       },
     ],
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional expressions and alternative character versions are delivered as separate PNG files.",
+      "Animation, rigging, physics, software configuration and streaming setup are not included.",
+      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
+    ],
     terms: [
       "Each PNGTuber commission includes one custom character with four standard reactive states: idle, speaking, blinking and speaking while blinking.",
       "Your initial character appearance, outfit, hairstyle, pose and facial expression are included.",
-      "Additional expressions and alternative character versions are delivered as separate PNG files.",
       "Combinations of multiple expressions, outfits, hairstyles and other variations are not automatically included.",
       "Optional accessories, effects and companion assets are delivered as separate transparent PNG files.",
       "Software compatibility must be confirmed before ordering additional reactive states or modular assets.",
-      "Animation, rigging, physics, software configuration and streaming setup are not included.",
-      "Personal, non-commercial and standard content creator usage rights are included. Commercial usage is available under Usage Rights; merchandise, resale and exclusive rights are quoted separately.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Add-ons that can only be picked once one of the listed add-ons is ticked
@@ -4104,16 +4134,18 @@ const commissionEstimates = {
       },
     ],
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional views, alternative concepts, clothing variations and detailed design studies are available as optional add-ons.",
+      "This service provides artistic design references only. Physical garments, sewing patterns and technical manufacturing specifications are not included.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each outfit design commission includes one original outfit concept for an existing character, presented in a full-body front view.",
       "Standard clothing details, accessories and design elements are included in the base price.",
       "A colour palette is included with coloured finishes.",
-      "Additional views, alternative concepts, clothing variations and detailed design studies are available as optional add-ons.",
       "Alternative designs are presented in a front view unless otherwise specified.",
       "Original accessory, weapon and equipment designs may require additional design fees.",
       "Combinations of multiple alternative versions are not automatically included.",
-      "This service provides artistic design references only. Physical garments, sewing patterns and technical manufacturing specifications are not included.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Add-ons without an amount here are shown as "Price on request"
@@ -4578,16 +4610,18 @@ const commissionEstimates = {
       },
     ],
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional views, facial expressions, alternative forms, outfits and anatomical studies are available as optional add-ons.",
+      "Original character or outfit design is not included in the base price and may require additional design fees.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each reference sheet includes one full-body front view of an existing character, presented in a clean and organised reference layout.",
       "Standard character features, clothing, accessories and basic identification labels are included.",
       "A colour palette is included with coloured finishes.",
-      "Additional views, facial expressions, alternative forms, outfits and anatomical studies are available as optional add-ons.",
-      "Original character or outfit design is not included in the base price and may require additional design fees.",
       "Alternative character versions include one reference view unless otherwise specified.",
       "Combinations of multiple alternative versions are not automatically included.",
       "Reference annotations concern visual character details. Original lore and character biography writing are not included.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Add-ons without an amount here are shown as "Price on request"
@@ -5023,15 +5057,17 @@ const commissionEstimates = {
     },
     defaultFinish: "Cel Shading",
     // Conditions listed under the extras
+    keyTerms: [
+      "Additional fees may apply to complex environments, advanced perspectives, elaborate character designs, creatures, interactions and special effects.",
+      "Alternative colour schemes, lighting arrangements and atmospheric variations are delivered as separate artwork.",
+      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
+    ],
     terms: [
       "Each full illustration includes one main character, a custom composition, a simple illustrated environment and cohesive lighting.",
       "Standard character details, poses, expressions and ordinary accessories are included in the base price.",
-      "Additional fees may apply to complex environments, advanced perspectives, elaborate character designs, creatures, interactions and special effects.",
       "Additional characters are priced individually according to their framing, complexity and selected add-ons.",
       "Shared environmental elements are charged only once.",
-      "Alternative colour schemes, lighting arrangements and atmospheric variations are delivered as separate artwork.",
       "Substantial changes to the composition or combinations of multiple variations may require a separate quote.",
-      "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
       "All prices are estimates and are subject to final confirmation before payment.",
     ],
     // Add-ons without an amount here are shown as "Price on request"
@@ -5442,6 +5478,7 @@ const licenceTiers = [
   {
     name: "Personal & Non-Commercial Use",
     price: "Included",
+    optionSummary: "Personal profiles and non-monetised accounts.",
     summary:
       "For private use and public display on personal, non-monetised accounts.",
     uses: [
@@ -5463,6 +5500,7 @@ const licenceTiers = [
   {
     name: "Content Creator Use",
     price: "+30%",
+    optionSummary: "Streams and monetised channels.",
     summary:
       "For content creators using the artwork on monetised channels and platforms.",
     uses: [
@@ -5479,6 +5517,7 @@ const licenceTiers = [
   {
     name: "Commercial Use",
     price: "+100%",
+    optionSummary: "Business promotion and advertising.",
     summary: "For business-related and commercial applications.",
     uses: [
       "Company promotion",
@@ -5493,6 +5532,7 @@ const licenceTiers = [
   {
     name: "Merchandise & Resale",
     price: "From +200%",
+    optionSummary: "Products featuring the artwork that you sell.",
     summary:
       "For the reproduction and sale of products featuring the commissioned artwork.",
     uses: [
@@ -5508,6 +5548,7 @@ const licenceTiers = [
   {
     name: "Exclusive Licence",
     price: "Custom Quote",
+    optionSummary: "Exclusive usage under conditions agreed before payment.",
     summary:
       "An exclusive licence under the conditions agreed in writing before payment.",
     uses: [],
@@ -5515,6 +5556,8 @@ const licenceTiers = [
   {
     name: "Copyright Transfer",
     price: "Custom Quote",
+    optionSummary:
+      "Copyright ownership under conditions agreed before payment.",
     summary:
       "A full transfer of the copyright, under the conditions agreed in writing before payment.",
     uses: [],
@@ -5552,11 +5595,11 @@ Object.keys(commissionEstimates).forEach((name) => {
     title: usageGroupTitle,
     icon: usageRightsIcon,
     single: true,
-    description: `${
+    description: `Choose how you’ll use your artwork. ${
       creatorIsIncluded
-        ? "Personal, non-commercial and standard content creator use are included."
-        : "Personal and non-commercial use is included."
-    } Percentages are calculated from your base price, before other extras.`,
+        ? "Personal and standard content creator use are included."
+        : "Personal use is included."
+    }`,
     items: usageTierNames,
   });
 
@@ -5759,12 +5802,8 @@ const generalTerms = [
   },
   {
     title: "Commission Process",
-    paragraphs: [
-      ...productionSteps.map(
-        (step, index) => `${index + 1}. ${step.title}: ${step.text}`,
-      ),
-      productionNote,
-    ],
+    steps: productionSteps,
+    paragraphs: [productionNote],
   },
   {
     title: "Content Guidelines",
@@ -5790,23 +5829,44 @@ const generalTerms = [
       "Submitting a commission request does not guarantee acceptance or reserve a commission slot.",
       "By proceeding with an approved commission and submitting payment, you agree to the confirmed project scope, final price and the terms below.",
     ],
-    items: termsOfService,
   },
 ];
 
-// Conditions for commissions without a price estimate yet
-const commissionTerms = {
-  "Full-body": [
-    "Each full-body commission includes one complete character illustration, a custom pose, facial expression, outfit and your selected art finish.",
-    "Standard clothing, anatomy, fantasy features and simple accessories are included in the base price.",
-    "Additional fees may apply to elaborate character designs, complex anatomy, backgrounds, weapons, creatures and visual effects.",
-    "Alternative poses, outfits, hairstyles and colour schemes are delivered as separate artwork.",
-    "Additional characters are priced individually according to their respective complexity. Shared background elements are charged only once.",
-    "Original character and outfit designs are not included unless specifically requested and quoted.",
-    "Personal and non-commercial usage rights are included. Content creator, commercial and extended usage are available under Usage Rights.",
-    "All prices are estimates and are subject to final confirmation before payment.",
-  ],
-};
+const commissionModalPolicyGroups = [
+  {
+    title: "Pricing & payment",
+    sections: ["Pricing & Estimates", "Terms of Service"],
+    labels: ["Payment"],
+  },
+  {
+    title: "Changes & revisions",
+    sections: [
+      "Customisation & Additional Versions",
+      "Percentage-Based Add-ons",
+    ],
+    labels: ["Revisions"],
+  },
+  {
+    title: "Process & delivery",
+    sections: ["Commission Process", "Digital Delivery"],
+    labels: ["AI use"],
+  },
+  {
+    title: "Content guidelines",
+    sections: ["Content Guidelines"],
+    labels: [],
+  },
+  {
+    title: "Usage & copyright",
+    sections: ["Usage Rights"],
+    labels: ["Personal use", "Commercial use", "Copyright"],
+  },
+  {
+    title: "Cancellations & refunds",
+    sections: [],
+    labels: ["Cancellations and refunds"],
+  },
+];
 
 const tabs = ["home", "portfolio", "commissions"];
 
@@ -5825,6 +5885,86 @@ function getTabFromHash() {
     return "commissions";
   }
   return tabs.includes(hash) ? hash : "home";
+}
+
+// A commission's own page keeps the chosen options in its address, so they
+// survive a new tab or a reload and can be sent to someone else
+function getCommissionUrl(name, draft) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("commission", name);
+  if (draft) url.searchParams.set("options", JSON.stringify(draft));
+  else url.searchParams.delete("options");
+  url.hash = "commissions";
+  return url.href;
+}
+
+function getPageCommission() {
+  const name = new URLSearchParams(window.location.search).get("commission");
+  const known = commissionTypes.some(
+    (type) => type.available.includes(name) || type.later.includes(name),
+  );
+  return known ? name : null;
+}
+
+// Links can be edited or outlive a price list, so only choices that still
+// exist are restored
+function readLinkedDraft(name) {
+  const estimate = commissionEstimates[name];
+  if (!estimate) return null;
+
+  let linked;
+  try {
+    linked = JSON.parse(
+      new URLSearchParams(window.location.search).get("options"),
+    );
+  } catch {
+    return null;
+  }
+  if (!linked) return null;
+
+  const groups = commissionAddOnGroups[name];
+  const findLabel = (options, label) =>
+    options?.some((option) => option.label === label) ? label : undefined;
+  const format = findLabel(estimate.formats, linked.format);
+  const finishes = estimate.formats
+    ? estimate.formats.find(
+        (option) => option.label === (format ?? estimate.formats[0].label),
+      ).prices
+    : estimate.finishes;
+  const extraItems = groups
+    .filter((group) => !group.single)
+    .flatMap((group) => group.items);
+
+  return {
+    format,
+    type: findLabel(estimate.types, linked.type),
+    finish: Object.keys(finishes).includes(linked.finish)
+      ? linked.finish
+      : undefined,
+    choices: Object.fromEntries(
+      groups
+        .filter((group) => group.single)
+        .map((group) => {
+          const item = linked.choices?.[group.title];
+          return [
+            group.title,
+            group.items.includes(item) ? item : group.items[0],
+          ];
+        }),
+    ),
+    extras: Array.isArray(linked.extras)
+      ? extraItems.filter((item) => linked.extras.includes(item))
+      : undefined,
+    variants: Object.fromEntries(
+      Object.entries(linked.variants ?? {}).filter(
+        ([item, index]) => estimate.addOns[item]?.options?.[index],
+      ),
+    ),
+    packIndex: estimate.packs?.[linked.packIndex]
+      ? Number(linked.packIndex)
+      : undefined,
+    quantity: /^\d{1,4}$/.test(linked.quantity) ? linked.quantity : undefined,
+  };
 }
 
 function LinkCard({ link }) {
@@ -6040,6 +6180,8 @@ function AddOnGroup({
   description,
   children,
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const contentId = useId();
   const heading = (
     <>
       <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -6056,8 +6198,17 @@ function AddOnGroup({
 
   if (collapsible) {
     return (
-      <details className="commission-addon-group commission-addon-group--collapsible">
-        <summary className="commission-addon-group-title">
+      <section
+        className="commission-addon-group commission-addon-group--collapsible"
+        data-open={expanded}
+      >
+        <button
+          className="commission-addon-group-title commission-addon-toggle"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          onClick={() => setExpanded((open) => !open)}
+        >
           {heading}
           <span className="commission-group-selection">
             {selectedCount
@@ -6071,10 +6222,16 @@ function AddOnGroup({
           >
             <path d="m7 10 5 5 5-5" />
           </svg>
-        </summary>
-        {description && <p className="commission-group-intro">{description}</p>}
-        {options}
-      </details>
+        </button>
+        <CommissionCollapse open={expanded} id={contentId}>
+          <div className="commission-addon-content">
+            {description && (
+              <p className="commission-group-intro">{description}</p>
+            )}
+            {options}
+          </div>
+        </CommissionCollapse>
+      </section>
     );
   }
 
@@ -6084,6 +6241,14 @@ function AddOnGroup({
       {description && <p className="commission-group-intro">{description}</p>}
       {options}
     </section>
+  );
+}
+
+function CommissionCollapse({ open, id, children }) {
+  return (
+    <div className="commission-collapse" data-open={open} id={id} inert={!open}>
+      <div className="commission-collapse-content">{children}</div>
+    </div>
   );
 }
 
@@ -6192,6 +6357,7 @@ function EstimateOption({
   price,
   description,
   detail,
+  sectionLabel,
   art,
   className = "",
   children,
@@ -6203,6 +6369,9 @@ function EstimateOption({
 
   return (
     <li>
+      {sectionLabel && (
+        <p className="commission-usage-section-label">{sectionLabel}</p>
+      )}
       <div className={classes}>
         {art}
         <label className="commission-option-main" htmlFor={id}>
@@ -6416,7 +6585,7 @@ function CommissionSummary({ summary }) {
   );
 }
 
-function CommissionEstimate({ name, groups, estimate, drafts }) {
+function CommissionEstimate({ name, groups, estimate, drafts, pageMode }) {
   const saved = drafts.get(name);
   const [finish, setFinish] = useState(saved?.finish ?? estimate.defaultFinish);
   // Single-choice groups start on their first item
@@ -6442,7 +6611,7 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
   const breakdownId = useId();
 
   useEffect(() => {
-    drafts.set(name, {
+    const draft = {
       finish,
       choices,
       extras,
@@ -6451,10 +6620,19 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
       type,
       format,
       quantity,
-    });
+    };
+    drafts.set(name, draft);
+    if (pageMode) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        getCommissionUrl(name, draft),
+      );
+    }
   }, [
     drafts,
     name,
+    pageMode,
     finish,
     choices,
     extras,
@@ -6603,8 +6781,8 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
         ? `${packCount} ${estimate.unit}${packCount === 1 ? "" : "s"}`
         : pack.label),
     pickedExtras.length === 0
-      ? "No optional extras"
-      : `${pickedExtras.length} optional extra${pickedExtras.length === 1 ? "" : "s"}`,
+      ? "No extras"
+      : `${pickedExtras.length} extra${pickedExtras.length === 1 ? "" : "s"}`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -6656,7 +6834,7 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
 
   return (
     <>
-      <CommissionLayout name={name}>
+      <CommissionLayout name={name} pageMode={pageMode}>
         <div className="commission-config-heading">
           <h3 className="commission-config-title">Your options</h3>
           <button
@@ -6808,6 +6986,7 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
         </div>
 
         {groups.map((group) => {
+          const isUsage = group.title === usageGroupTitle;
           const choose = (item) =>
             setChoices((current) => ({ ...current, [group.title]: item }));
 
@@ -6834,8 +7013,20 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
                 return (
                   <EstimateOption
                     checked={checked}
-                    className={!group.single ? "commission-option--check" : ""}
+                    className={
+                      isUsage
+                        ? "commission-option--usage"
+                        : !group.single
+                          ? "commission-option--check"
+                          : ""
+                    }
                     description={getAddOnDescription(name, item)}
+                    detail={
+                      isUsage
+                        ? licenceTiers.find((licence) => licence.name === item)
+                            ?.optionSummary
+                        : undefined
+                    }
                     disabled={unavailable}
                     key={item}
                     label={item}
@@ -6846,7 +7037,18 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
                     price={
                       unavailable
                         ? getUnavailableLabel(item)
-                        : getPriceLabel(item)
+                        : isUsage
+                          ? formatAddOnPrice(
+                              addOns[item],
+                              getBase(addOns[item]),
+                              true,
+                            )
+                          : getPriceLabel(item)
+                    }
+                    sectionLabel={
+                      isUsage && item === "Exclusive Licence"
+                        ? "Special agreements"
+                        : undefined
                     }
                     type={group.single ? "radio" : "checkbox"}
                   >
@@ -6868,24 +7070,39 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
                   </EstimateOption>
                 );
               })}
+              {isUsage && (
+                <li className="commission-usage-note">
+                  Estimated fees use your base price, before other extras.
+                </li>
+              )}
             </AddOnGroup>
           );
         })}
 
-        <CommissionTerms terms={estimate.terms} />
+        <CommissionTerms keyTerms={estimate.keyTerms} terms={estimate.terms} />
       </CommissionLayout>
 
       <footer className="commission-estimate-bar commission-estimate-bar--interactive">
-        <p className="commission-selection-summary">{selectionSummary}</p>
         <div className="commission-estimate-bar-main">
-          <div>
-            <p className="commission-modal-label">Estimated price</p>
-            <p
-              aria-atomic="true"
-              aria-live="polite"
-              className="commission-estimate-amount"
-            >
-              {estimatedTotal}
+          <div className="commission-estimate-total">
+            <p className="commission-modal-label">Estimated total</p>
+            <div className="commission-estimate-selection">
+              <p
+                aria-atomic="true"
+                aria-live="polite"
+                className="commission-estimate-amount"
+              >
+                {estimatedTotal}
+              </p>
+              <p className="commission-selection-summary">{selectionSummary}</p>
+            </div>
+            {hasUnpriced && (
+              <p className="commission-unpriced-note">
+                Plus selected extras priced on request.
+              </p>
+            )}
+            <p className="commission-estimate-disclaimer">
+              Final price confirmed before payment.
             </p>
           </div>
           <button
@@ -6901,11 +7118,6 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
             </svg>
           </button>
         </div>
-        {hasUnpriced && (
-          <p className="commission-unpriced-note">
-            Plus selected extras priced on request.
-          </p>
-        )}
         <div
           className="commission-breakdown"
           hidden={!breakdownOpened}
@@ -6948,66 +7160,161 @@ function CommissionEstimate({ name, groups, estimate, drafts }) {
           </dl>
           <p className="commission-addon-note">{estimate.note}</p>
         </div>
-        <p className="commission-estimate-disclaimer">
-          Final quote confirmed before payment.
-        </p>
         <CommissionSummary summary={summary} />
       </footer>
     </>
   );
 }
 
-// Conditions listed under the extras, followed by the terms shared by every
-// commission
-function CommissionTerms({ terms }) {
+// Keep the essentials visible and let clients open the policy topic they need.
+function CommissionTerms({ keyTerms, terms }) {
+  const [policiesOpen, setPoliciesOpen] = useState(false);
+  const policiesId = useId();
+
   return (
     <>
-      {terms && (
+      {keyTerms && (
         <div className="commission-terms">
-          {terms.map((term) => (
-            <p key={term}>{term}</p>
-          ))}
+          <h3 className="commission-modal-label commission-terms-heading">
+            Good to know
+          </h3>
+          <ul className="commission-terms-highlights">
+            {keyTerms.map((term) => (
+              <li key={term}>{term}</li>
+            ))}
+          </ul>
         </div>
       )}
-      <details className="commission-general-terms">
-        <summary>
-          General terms &amp; policies <span aria-hidden="true">+</span>
-        </summary>
-        {generalTerms.map((section) => (
-          <section key={section.title}>
-            <h4>{section.title}</h4>
-            {section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+      <section className="commission-general-terms" data-open={policiesOpen}>
+        <button
+          type="button"
+          className="commission-general-terms-toggle"
+          aria-expanded={policiesOpen}
+          aria-controls={policiesId}
+          onClick={() => setPoliciesOpen((open) => !open)}
+        >
+          <span className="commission-modal-label commission-terms-heading">
+            Full terms and policies
+          </span>
+          <span className="commission-terms-toggle" aria-hidden="true">
+            +
+          </span>
+        </button>
+        <CommissionCollapse open={policiesOpen} id={policiesId}>
+          <div className="commission-terms-topics">
+            {terms?.length > 0 && (
+              <CommissionPolicyTopic title="This commission">
+                <ul className="commission-terms-list">
+                  {terms.map((term) => (
+                    <li key={term}>{term}</li>
+                  ))}
+                </ul>
+              </CommissionPolicyTopic>
+            )}
+            {commissionModalPolicyGroups.map((group) => (
+              <CommissionPolicyTopic key={group.title} title={group.title}>
+                {group.sections.map((title) => {
+                  const section = generalTerms.find(
+                    (item) => item.title === title,
+                  );
+                  return (
+                    <section className="commission-terms-section" key={title}>
+                      {group.sections.length > 1 && (
+                        <h4>
+                          {title === "Terms of Service"
+                            ? "Before you proceed"
+                            : title}
+                        </h4>
+                      )}
+                      {section.steps && (
+                        <ol className="commission-terms-timeline">
+                          {section.steps.map((step) => (
+                            <li key={step.title}>
+                              <strong>{step.title}</strong>
+                              <p>{step.text}</p>
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                      <ul className="commission-terms-list">
+                        {section.paragraphs.map((paragraph) => (
+                          <li key={paragraph}>{paragraph}</li>
+                        ))}
+                      </ul>
+                      {section.licences && (
+                        <div className="commission-licences">
+                          {section.licences.map((licence) => (
+                            <CommissionPolicyTopic
+                              key={licence.name}
+                              title={licence.name}
+                              price={licence.price}
+                            >
+                              <p>{licence.summary}</p>
+                              {licence.uses.length > 0 && (
+                                <ul className="commission-terms-list">
+                                  {licence.uses.map((use) => (
+                                    <li key={use}>{use}</li>
+                                  ))}
+                                </ul>
+                              )}
+                              {licence.note && <p>{licence.note}</p>}
+                            </CommissionPolicyTopic>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
+                {termsOfService
+                  .filter((item) => group.labels.includes(item.label))
+                  .map((item) => (
+                    <section
+                      className="commission-terms-section"
+                      key={item.label}
+                    >
+                      <h4>{item.label}</h4>
+                      <p>{item.text}</p>
+                    </section>
+                  ))}
+              </CommissionPolicyTopic>
             ))}
-            {section.items?.map((item) => (
-              <p key={item.label}>
-                <strong>{item.label}:</strong> {item.text}
-              </p>
-            ))}
-            {section.licences?.map((licence) => (
-              <div className="commission-licence" key={licence.name}>
-                <h5>
-                  {licence.name} <span>{licence.price}</span>
-                </h5>
-                <p className="commission-licence-summary">{licence.summary}</p>
-                {licence.uses.length > 0 && (
-                  <ul>
-                    {licence.uses.map((use) => (
-                      <li key={use}>{use}</li>
-                    ))}
-                  </ul>
-                )}
-                {licence.note && <p>{licence.note}</p>}
-              </div>
-            ))}
-          </section>
-        ))}
-      </details>
+          </div>
+        </CommissionCollapse>
+      </section>
     </>
   );
 }
 
-function CommissionOptions({ name, drafts }) {
+function CommissionPolicyTopic({ title, price, children }) {
+  const [expanded, setExpanded] = useState(false);
+  const contentId = useId();
+  const className = price ? "commission-licence" : "commission-terms-topic";
+
+  return (
+    <section className={className} data-open={expanded}>
+      <button
+        className={`${className}-toggle`}
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={contentId}
+        onClick={() => setExpanded((open) => !open)}
+      >
+        <span className={price ? "commission-licence-name" : undefined}>
+          {title}
+        </span>
+        {price && <span className="commission-licence-price">{price}</span>}
+        <span className="commission-terms-toggle" aria-hidden="true">
+          +
+        </span>
+      </button>
+      <CommissionCollapse open={expanded} id={contentId}>
+        <div className={`${className}-body`}>{children}</div>
+      </CommissionCollapse>
+    </section>
+  );
+}
+
+function CommissionOptions({ name, drafts, pageMode = false }) {
   const groups = commissionAddOnGroups[name];
   const estimate = commissionEstimates[name];
 
@@ -7019,20 +7326,21 @@ function CommissionOptions({ name, drafts }) {
         groups={groups}
         key={name}
         name={name}
+        pageMode={pageMode}
       />
     );
   }
 
   return (
     <>
-      <CommissionLayout name={name}>
+      <CommissionLayout name={name} pageMode={pageMode}>
         <CommissionPrice price={commissionPrices[name]} />
         {groups ? (
           <GroupedAddOns groups={groups} name={name} />
         ) : (
           <CommissionList title="Optional add-ons" />
         )}
-        <CommissionTerms terms={commissionTerms[name]} />
+        <CommissionTerms />
       </CommissionLayout>
       {commissionPrices[name] && (
         <footer className="commission-estimate-bar">
@@ -7062,13 +7370,15 @@ function CommissionPrice({ price }) {
   );
 }
 
-function CommissionLayout({ name, children }) {
+function CommissionLayout({ name, children, pageMode = false }) {
   const [artworkOpen, setArtworkOpen] = useState(
     () => !window.matchMedia("(max-width: 900px)").matches,
   );
 
+  const Body = pageMode ? "div" : Modal.Body;
+
   return (
-    <Modal.Body>
+    <Body className="commission-modal-body">
       <div className="commission-modal-grid">
         <details
           className="commission-overview"
@@ -7119,7 +7429,63 @@ function CommissionLayout({ name, children }) {
           {children}
         </section>
       </div>
-    </Modal.Body>
+    </Body>
+  );
+}
+
+function CommissionPage({ name, drafts, onBack }) {
+  const folioNumber =
+    commissionTypes
+      .flatMap((type) => type.available)
+      .concat(commissionTypes.flatMap((type) => type.later))
+      .indexOf(name) + 1;
+  const category = commissionTypes.find(
+    (type) => type.available.includes(name) || type.later.includes(name),
+  );
+  const later = category?.later.includes(name);
+
+  useEffect(() => {
+    const siteTitle = document.title;
+    document.title = `${name} commission · Bloderyn`;
+    return () => {
+      document.title = siteTitle;
+    };
+  }, [name]);
+
+  return (
+    <section className="commission-modal commission-page-detail">
+      <header className="commission-modal-header commission-page-detail-header">
+        <a
+          className="commission-page-back"
+          href={`${window.location.pathname}#commissions`}
+          onClick={onBack}
+        >
+          &larr; All commissions
+        </a>
+        <div className="commission-modal-heading">
+          <span className="commission-modal-category">
+            Folio {String(folioNumber).padStart(2, "0")} &middot;{" "}
+            {category?.title}
+          </span>
+          <span className="commission-modal-title-row">
+            <h1 className="commission-modal-title commission-page-detail-title">
+              {name}
+            </h1>
+            {category && (
+              <span
+                className={`commission-modal-availability${later ? " commission-modal-availability--later" : ""}`}
+              >
+                {later ? "Coming later · Preview only" : "Planned for launch"}
+              </span>
+            )}
+          </span>
+          <p className="commission-modal-intro">
+            {commissionDescriptions[name]}
+          </p>
+        </div>
+      </header>
+      <CommissionOptions drafts={drafts} key={name} name={name} pageMode />
+    </section>
   );
 }
 
@@ -7133,6 +7499,11 @@ function CommissionModal({ name, opened, onClose, drafts }) {
     (type) => type.available.includes(name) || type.later.includes(name),
   );
   const later = category?.later.includes(name);
+  // The pop-up doesn't re-render as options change, so the link is brought up
+  // to date just before it is followed or copied
+  const updateNewTabUrl = (event) => {
+    event.currentTarget.href = getCommissionUrl(name, drafts.get(name));
+  };
   return (
     <Modal.Root
       centered
@@ -7176,7 +7547,25 @@ function CommissionModal({ name, opened, onClose, drafts }) {
               {commissionDescriptions[name]}
             </p>
           </div>
-          <Modal.CloseButton aria-label="Close" data-autofocus />
+          <div className="commission-modal-actions">
+            <a
+              className="commission-modal-new-tab"
+              href={getCommissionUrl(name, drafts.get(name))}
+              onClick={updateNewTabUrl}
+              onContextMenu={updateNewTabUrl}
+              onPointerDown={updateNewTabUrl}
+              rel="noreferrer"
+              target="_blank"
+              title="Open in a new tab"
+            >
+              <VisuallyHidden>Open commission in a new tab</VisuallyHidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M14 4h6v6M20 4l-9 9" />
+                <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+              </svg>
+            </a>
+            <Modal.CloseButton aria-label="Close" data-autofocus />
+          </div>
         </Modal.Header>
         <CommissionOptions drafts={drafts} key={name} name={name} />
       </Modal.Content>
@@ -7434,9 +7823,38 @@ function CommissionSectionHeading({ id, chapter, label, title, description }) {
 }
 
 function CommissionsInfo({ drafts }) {
+  const [pageName, setPageName] = useState(getPageCommission);
   const [selected, setSelected] = useState(null);
   const [opened, setOpened] = useState(false);
   const [catalogFilter, setCatalogFilter] = useState("all");
+
+  useEffect(() => {
+    const onPopState = () => setPageName(getPageCommission());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Leaves a commission's page without reloading, so its options are kept
+  function showCatalog(event) {
+    // Modified clicks still open the link in a new tab or window
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    window.history.pushState(null, "", event.currentTarget.href);
+    setPageName(null);
+    window.scrollTo(0, 0);
+  }
+
+  if (pageName) {
+    if (!drafts.has(pageName)) {
+      const linked = readLinkedDraft(pageName);
+      if (linked) drafts.set(pageName, linked);
+    }
+    return (
+      <section className="commissions-page">
+        <CommissionPage drafts={drafts} name={pageName} onBack={showCatalog} />
+      </section>
+    );
+  }
 
   function openItem(name) {
     setSelected(name);
@@ -7739,16 +8157,24 @@ export default function App() {
   useEffect(() => initializeEffects(), []);
 
   useEffect(() => {
-    const onHashChange = () => setActiveTab(getTabFromHash());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    // Back and forward don't always fire hashchange, so popstate is needed too
+    const onLocationChange = () => setActiveTab(getTabFromHash());
+    window.addEventListener("hashchange", onLocationChange);
+    window.addEventListener("popstate", onLocationChange);
+    return () => {
+      window.removeEventListener("hashchange", onLocationChange);
+      window.removeEventListener("popstate", onLocationChange);
+    };
   }, []);
 
   function selectTab(value) {
     if (value === activeTab) return;
-    const { pathname, search } = window.location;
-    const hash = value === "home" ? "" : `#${value}`;
-    window.history.pushState(null, "", `${pathname}${search}${hash}`);
+    // A commission's page is left behind along with its tab
+    const url = new URL(window.location.href);
+    url.searchParams.delete("commission");
+    url.searchParams.delete("options");
+    url.hash = value === "home" ? "" : value;
+    window.history.pushState(null, "", url);
     setActiveTab(value);
   }
 
