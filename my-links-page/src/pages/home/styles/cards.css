@@ -307,3 +307,9 @@
   color: color-mix(in srgb, var(--brass) 55%, transparent);
   transform: translateX(-4px);
 }
+
+@media (max-width: 520px) {
+  .social-link {
+    padding: 12px 14px;
+  }
+}

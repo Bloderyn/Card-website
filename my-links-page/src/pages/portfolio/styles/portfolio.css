@@ -1,26 +1,7 @@
-/* Tab panels, page spacing and the art portfolio */
+/* Art portfolio */
 
-.content {
-  gap: 36px;
-}
-
-.site-tab-panel,
-.home-content,
 .art-portfolio {
   width: 100%;
-}
-
-.content {
-  margin-inline: auto;
-  margin-top: 40px;
-}
-
-.home-content {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  max-width: 800px;
-  margin-inline: auto;
 }
 
 .art-gallery-empty {
@@ -72,15 +53,6 @@
 }
 
 @media (max-width: 520px) {
-  .content {
-    gap: 28px;
-    margin-top: 28px;
-  }
-
-  .home-content {
-    gap: 28px;
-  }
-
   .art-gallery-empty {
     min-height: 180px;
     padding: 22px 16px;

@@ -1,13 +1,17 @@
-@import "./styles/theme.css";
-@import "./styles/base.css";
-@import "./styles/layout.css";
-@import "./styles/avatar.css";
-@import "./styles/title.css";
-@import "./styles/sections.css";
-@import "./styles/header.css";
-@import "./styles/gallery.css";
-@import "./styles/commissions.css";
-@import "./styles/cards.css";
-@import "./styles/footer.css";
-@import "./styles/animations.css";
-@import "./styles/responsive.css";
+/* The order matters: later files override earlier ones. */
+
+@import "./shared/styles/theme.css";
+@import "./shared/styles/base.css";
+@import "./shared/styles/layout.css";
+@import "./shared/styles/header.css";
+@import "./shared/styles/footer.css";
+@import "./shared/styles/sections.css";
+
+@import "./pages/home/styles/home.css";
+@import "./pages/home/styles/avatar.css";
+@import "./pages/home/styles/title.css";
+@import "./pages/home/styles/cards.css";
+
+@import "./pages/portfolio/styles/portfolio.css";
+@import "./pages/commissions/styles/index.css";
+@import "./shared/styles/animations.css";

@@ -1,0 +1,18 @@
+/* Styles of the Commissions tab, split by area. The order matters: later files
+   override earlier ones. */
+@import "./base.css";
+@import "./intro.css";
+@import "./navigation.css";
+@import "./catalog.css";
+@import "./sections.css";
+@import "./faq.css";
+@import "./upcoming.css";
+@import "./page-responsive.css";
+@import "./modal.css";
+@import "./modal-details.css";
+@import "./options.css";
+@import "./estimate.css";
+@import "./modal-responsive.css";
+@import "./terms.css";
+@import "./estimate-interactive.css";
+@import "./reveals.css";
