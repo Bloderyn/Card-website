@@ -1,0 +1,109 @@
+/* Smaller screens: the Commissions page */
+@media (max-width: 1000px) {
+  .commissions-intro-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 1fr);
+    gap: 32px;
+  }
+  .commission-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .commission-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commission-phase-panel {
+    padding: 26px;
+  }
+  .commission-phase-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .commission-phase-steps > li:only-child {
+    grid-column: 1 / -1;
+  }
+  .commission-process-note {
+    margin-top: 26px;
+  }
+}
+@media (max-width: 900px) {
+  .commissions-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .commission-directory {
+    max-width: none;
+  }
+  .commission-split-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+}
+@media (max-width: 620px) {
+  .commissions-intro,
+  .commissions-section {
+    padding-block: 44px;
+  }
+  .commissions-intro {
+    padding-bottom: 120px;
+  }
+  .commissions-intro h1 {
+    font-size: 39px;
+  }
+  .commission-directory-heading {
+    padding: 18px;
+  }
+  .commission-catalog,
+  .commission-catalog--upcoming,
+  .commission-scope,
+  .commission-policy-groups,
+  .commission-policy-highlights,
+  .commission-phase-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commission-catalog-filters {
+    width: 100%;
+  }
+  .commission-catalog-filters button {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .commission-category-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .commission-scope-card + .commission-scope-card {
+    padding: 26px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+  .commission-policy-highlights > li + li {
+    padding: 22px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+  .commission-card-copy {
+    padding: 20px 20px 0;
+  }
+  .commission-card-footer {
+    padding-inline: 20px;
+  }
+  .commission-card--later .commission-card-copy,
+  .commission-card--later .commission-card-footer {
+    padding: 0;
+  }
+  .commission-phase-panel {
+    padding: 22px;
+  }
+  .commission-catalog--upcoming {
+    gap: 0;
+  }
+}
+@media (max-width: 520px) {
+  .page--commissions {
+    --folio-bleed: 16px;
+    padding-bottom: 0;
+  }
+  .page--commissions .content {
+    margin-top: 0;
+    gap: 0;
+  }
+}

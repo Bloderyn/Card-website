@@ -1,0 +1,184 @@
+/* Smaller screens: the pop-up */
+@media (max-width: 1000px) {
+  .commission-finish-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .commission-modal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commission-overview {
+    display: block;
+    padding: 18px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .commission-overview-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 24px;
+  }
+  .commission-carousel {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 140px;
+    padding: 16px;
+  }
+  .commission-included {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .commission-more-details {
+    grid-column: 1;
+    margin-top: 16px;
+  }
+  .commission-configuration {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 740px) {
+  .commission-modal {
+    height: calc(100dvh - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 10px;
+  }
+  .commission-modal-header {
+    padding: 20px;
+  }
+  .commission-modal-title {
+    font-size: 30px;
+  }
+  .commission-modal-intro {
+    font-size: 13px;
+  }
+  .commission-modal-body {
+    padding: 0;
+  }
+  .commission-included .commission-modal-label {
+    margin-top: 0;
+  }
+  .commission-more-details {
+    margin-top: 16px;
+  }
+  .commission-estimate-bar {
+    padding: 16px 20px;
+  }
+  .commission-breakdown {
+    right: 20px;
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 480px) {
+  .commission-summary {
+    gap: 6px;
+  }
+  .commission-copy-summary {
+    width: 100%;
+  }
+  .commission-copy-feedback {
+    text-align: center;
+  }
+  .commission-summary-text {
+    right: 16px;
+    width: calc(100% - 32px);
+  }
+  .commission-modal-header {
+    padding: 16px 16px 12px;
+    gap: 12px;
+  }
+  .commission-modal-body {
+    padding: 0;
+  }
+  .commission-modal-title {
+    font-size: 28px;
+  }
+  .commission-modal-category {
+    font-size: 9px;
+  }
+  .commission-overview {
+    display: block;
+    padding: 12px 20px;
+  }
+  .commission-overview-content {
+    display: block;
+  }
+  .commission-configuration {
+    padding: 20px 16px;
+  }
+  .commission-config-chapter {
+    display: none;
+  }
+  .commission-config-heading {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+  .commission-config-title {
+    font-size: 22px;
+  }
+  .commission-carousel {
+    min-height: 110px;
+  }
+  .commission-included {
+    margin-top: 20px;
+  }
+  .commission-included .commission-modal-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .commission-included li {
+    font-size: 13px;
+  }
+  .commission-more-details {
+    margin-top: 14px;
+  }
+  .commission-finish-options {
+    gap: 8px;
+  }
+  .commission-option--finish {
+    padding: 12px;
+  }
+  .commission-finish-options.commission-badge-types {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commission-option {
+    gap: 6px;
+  }
+  .commission-option-main {
+    gap: 8px;
+  }
+  .commission-option-price {
+    font-size: 12px;
+  }
+  .commission-info + .commission-option-price {
+    width: 104px;
+  }
+  .commission-addon-toggle {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+  .commission-estimate-bar {
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  }
+  .commission-estimate-amount {
+    font-size: 26px;
+  }
+  .commission-estimate-bar .commission-modal-label {
+    font-size: 9px;
+  }
+  .commission-breakdown-toggle {
+    gap: 4px;
+    padding: 8px;
+    font-size: 11px;
+  }
+  .commission-breakdown {
+    right: 16px;
+    width: calc(100% - 32px);
+  }
+}

@@ -1,0 +1,348 @@
+/* Tooltip, pop-up, full-page view and header */
+.commission-tooltip {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--pigment) 34%, transparent);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.commission-modal-overlay {
+  background: color-mix(in srgb, var(--veil) 65%, transparent);
+}
+
+.commission-modal {
+  --commission-chrome-bg: #49343a;
+  --commission-chrome-border: #302428;
+  display: flex;
+  flex-direction: column;
+  height: min(860px, calc(100dvh - 48px));
+  max-height: min(860px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--commission-chrome-bg) 70%, #f2eee8);
+  border-radius: 10px;
+  background: var(--page-bg);
+  box-shadow: 0 24px 100px
+    color-mix(in srgb, var(--shadow-color) 60%, transparent);
+  color: var(--ink);
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+/* Full-page view of a commission. Two classes so the pop-up's size limits,
+   including the responsive ones, never apply to it. */
+.commission-modal.commission-page-detail {
+  /* Backgrounds span the window; content lines up with the site header */
+  --page-inset: max(
+    var(--site-gutter),
+    (100cqi - var(--site-content-width)) /
+    2
+  );
+  container-type: inline-size;
+  width: calc(100% + var(--folio-bleed) + var(--folio-bleed));
+  height: auto;
+  min-height: calc(100dvh - var(--commissions-header-height, 68px));
+  max-height: none;
+  margin-inline: calc(0px - var(--folio-bleed));
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.commission-page-detail
+  :is(.commission-modal-header, .commission-estimate-bar) {
+  padding-inline: var(--page-inset);
+}
+/* Both columns reach the price bar, even when the window is taller than them */
+.commission-page-detail .commission-modal-grid {
+  flex: 1;
+}
+.commission-page-detail .commission-overview {
+  padding-left: var(--page-inset);
+}
+.commission-page-detail .commission-configuration {
+  padding-right: var(--page-inset);
+}
+@media (min-width: 901px) {
+  .commission-page-detail .commission-modal-grid {
+    grid-template-columns:
+      calc(var(--page-inset) + (100cqi - 2 * var(--page-inset)) * 0.32)
+      minmax(0, 1fr);
+  }
+  /* Paints the full height of the side column, whose content only takes the
+     room it needs so that it can stay in view */
+  .commission-page-detail .commission-modal-grid::before {
+    content: "";
+    grid-area: 1 / 1;
+    border-right: 1px solid var(--border);
+    background: #e4ddd4;
+  }
+  .commission-page-detail .commission-overview {
+    position: sticky;
+    top: var(--commissions-header-height);
+    grid-area: 1 / 1;
+    align-self: start;
+    /* Scrolls by itself in a window too short to show it above the price */
+    max-height: calc(100dvh - var(--commissions-header-height) - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-right: 0;
+    background: none;
+  }
+  .commission-page-detail .commission-configuration {
+    grid-area: 1 / 2;
+  }
+}
+@media (max-width: 900px) {
+  .commission-page-detail .commission-modal-grid {
+    grid-template-rows: auto 1fr;
+  }
+  .commission-page-detail .commission-overview {
+    padding-right: var(--page-inset);
+  }
+  .commission-page-detail .commission-configuration {
+    padding-left: var(--page-inset);
+  }
+}
+
+/* The price stays in view while the options scroll behind it */
+.commission-page-detail .commission-estimate-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+.commission-page-detail .commission-breakdown {
+  right: var(--page-inset);
+  width: min(440px, calc(100% - 2 * var(--page-inset)));
+}
+/* Keeps a control reached by keyboard from hiding behind the price bar */
+.commission-page-detail .commission-modal-body
+  :is(input, button, .commission-disclosure-toggle) {
+  scroll-margin-bottom: 160px;
+}
+
+.commission-page-detail .commission-page-detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  border: 0;
+  border-bottom: 1px solid var(--commission-chrome-border);
+}
+
+.commission-page-detail-header .commission-modal-heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.commission-page-back {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, #f2eee8 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #f2eee8 6%, transparent);
+  color: #f2eee8;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.commission-page-back:hover {
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, #f2eee8 52%, transparent);
+  background: color-mix(in srgb, #f2eee8 12%, transparent);
+}
+
+.commission-page-back:focus-visible {
+  outline: 2px solid #f2eee8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .commission-page-detail .commission-page-detail-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .commission-page-back {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .commission-page-detail-header .commission-modal-heading {
+    grid-row: 2;
+  }
+}
+
+.commission-page-detail-title {
+  margin: 0;
+}
+
+.commission-page-detail-header .commission-modal-intro {
+  margin-top: 6px;
+}
+
+.commission-page-detail > .commission-modal-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+
+.commission-modal-header,
+.commission-estimate-bar {
+  --ink: #f2eee8;
+  --ink-soft: #f2eee8;
+  --accent: #f2eee8;
+  --pigment: #f2eee8;
+  --border: var(--commission-chrome-border);
+  color: var(--ink);
+}
+
+.commission-modal-header {
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 26px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--commission-chrome-bg);
+}
+
+.commission-modal-heading {
+  min-width: 0;
+}
+
+.commission-modal-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.commission-modal-actions .commission-modal-close {
+  margin-inline-start: 0;
+}
+
+.commission-modal-title {
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.commission-modal-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.commission-modal-availability {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--commission-chrome-bg) 86%, var(--ink));
+  color: var(--ink);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.commission-modal-availability--later {
+  border-color: color-mix(in srgb, var(--brass) 25%, transparent);
+  color: #f0d7b4;
+}
+
+.commission-modal-category {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.commission-modal-intro {
+  max-width: 660px;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.commission-modal-close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--commission-chrome-bg) 85%, #f2eee8);
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+
+.commission-modal-new-tab {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--commission-chrome-bg) 85%, #f2eee8);
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+
+.commission-modal-new-tab:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--ink);
+}
+
+.commission-modal-new-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.commission-modal-new-tab svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.commission-modal-close:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.commission-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: var(--page-bg);
+}

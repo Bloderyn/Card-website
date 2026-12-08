@@ -1,0 +1,244 @@
+/* Terms, licences and the shared collapse animation */
+.commission-group-intro {
+  padding: 12px 16px 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Groups that are always open line their intro up with the cards below */
+section.commission-addon-group > .commission-group-intro {
+  margin: 0;
+  padding: 0 0 10px;
+}
+
+.commission-terms {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.commission-terms-highlights {
+  margin-top: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.commission-terms-highlights li {
+  font-size: 13px;
+}
+
+.commission-terms-highlights li + li {
+  margin-top: 6px;
+}
+
+.commission-general-terms {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.commission-terms-topic {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+}
+
+.commission-general-terms-toggle,
+.commission-terms-topic-toggle,
+.commission-licence-toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.commission-terms-topic-toggle:hover,
+.commission-licence-toggle:hover {
+  background: color-mix(in srgb, var(--surface-raised) 40%, transparent);
+}
+
+.commission-terms-topic-toggle {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.commission-terms-heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.commission-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 0s linear 280ms;
+}
+
+.commission-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.commission-collapse-content {
+  min-height: 0;
+  overflow: hidden;
+  display: flow-root;
+}
+
+.commission-terms-toggle {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 240ms ease;
+}
+
+.commission-general-terms[data-open="true"]
+  > .commission-general-terms-toggle
+  > .commission-terms-toggle,
+.commission-terms-topic[data-open="true"]
+  > .commission-terms-topic-toggle
+  > .commission-terms-toggle,
+.commission-licence[data-open="true"]
+  > .commission-licence-toggle
+  > .commission-terms-toggle {
+  transform: rotate(45deg);
+}
+
+.commission-general-terms-toggle:focus-visible,
+.commission-terms-topic-toggle:focus-visible,
+.commission-licence-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.commission-terms-topics button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commission-collapse,
+  .commission-breakdown,
+  .commission-breakdown-toggle svg,
+  .commission-stage-details .commission-disclosure-toggle > span,
+  .commission-policy-toggle,
+  .commission-overview-state svg,
+  .commission-more-details .commission-disclosure-toggle span,
+  .commission-chevron,
+  .commission-terms-toggle {
+    transition: none;
+  }
+}
+
+.commission-terms-topic-body {
+  padding: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.commission-terms-section + .commission-terms-section {
+  margin-top: 20px;
+}
+
+.commission-general-terms h4 {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.commission-terms-list {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.commission-terms-list > li + li {
+  margin-top: 10px;
+}
+
+.commission-terms-list > li::marker,
+.commission-terms-timeline > li::marker {
+  color: var(--accent);
+}
+
+.commission-terms-timeline {
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.commission-terms-timeline > li {
+  padding: 0 0 16px 8px;
+}
+
+.commission-terms-timeline > li + li {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.commission-terms-timeline strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.commission-licences {
+  margin-top: 16px;
+}
+
+.commission-licence {
+  border-top: 1px solid var(--border);
+}
+
+.commission-licence-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 12px;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.commission-licence-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.commission-licence-price {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.commission-licence-body {
+  padding: 0 0 12px;
+}
+
+.commission-licence-body > * + * {
+  margin-top: 12px;
+}
+
+.commission-licence-body .commission-terms-list > li + li {
+  margin-top: 4px;
+}

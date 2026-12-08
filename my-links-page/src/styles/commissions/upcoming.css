@@ -1,0 +1,105 @@
+/* Coming-later cards, footer and focus outlines */
+.commission-catalog--upcoming {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.commission-catalog--upcoming > li {
+  border-bottom: 1px solid var(--border);
+}
+.commission-card--later {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.commission-card--later:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.commission-upcoming-symbol {
+  display: block;
+  padding-top: 2px;
+}
+.commission-upcoming-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.commission-card--later .commission-card-copy {
+  padding: 0;
+}
+.commission-card--later .commission-card-title {
+  font-size: 21px;
+}
+.commission-card--later .commission-card-description {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.commission-card--later .commission-card-footer {
+  align-self: center;
+  margin: 0;
+  padding: 0;
+}
+.commission-card--later .commission-card-arrow {
+  display: none;
+}
+.page--commissions .footer {
+  width: calc(100% + var(--folio-bleed) + var(--folio-bleed));
+  margin: 0 calc(0px - var(--folio-bleed));
+  padding: 22px var(--site-gutter);
+  background: var(--site-chrome-bg);
+}
+.page--commissions .footer-divider {
+  top: 24px;
+  left: 50%;
+  right: auto;
+  width: 210px;
+  transform: translateX(-50%);
+}
+.page--commissions .footer-divider::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent);
+  background: var(--site-chrome-bg);
+  box-shadow: 0 0 0 8px var(--site-chrome-bg);
+  transform: rotate(45deg);
+}
+.page--commissions .footer-inner {
+  gap: 12px;
+  padding: 28px 0 12px;
+}
+.page--commissions .footer-copy {
+  color: var(--ink-soft);
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-style: normal;
+}
+.page--commissions .footer-note {
+  color: var(--ink-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+.commissions-page :is(a, button, .commission-disclosure-toggle):focus-visible,
+.commission-section-intro h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.commission-card:focus-visible {
+  outline-offset: -4px;
+}
