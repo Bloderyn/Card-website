@@ -14,6 +14,11 @@
       transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--commission-enter-delay, 0ms);
   }
+  /* The intro is the first thing on screen: it slides in without fading, so
+     the browser counts its text as shown right away. */
+  .commissions-intro-copy > [data-commission-reveal="pending"] {
+    opacity: 1;
+  }
   [data-commission-reveal]:focus-within {
     opacity: 1;
     transform: none;
