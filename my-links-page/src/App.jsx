@@ -10,7 +10,10 @@ import { initializeEffects } from "./shared/particles.js";
 
 const tabs = ["home", "portfolio", "commissions"];
 
+// Mirrored in scripts/prerender.mjs, which must know which addresses are home.
 function getTabFromHash() {
+  // The build renders the home page without a browser.
+  if (typeof window === "undefined") return "home";
   const hash = window.location.hash.slice(1);
   if (
     hash === "commission-status" ||

@@ -1,5 +1,4 @@
-import { createTheme, MantineProvider } from "@mantine/core";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 // Only the styles of the Mantine components in use, including the ones they
 // are built on. Using a new component means adding its stylesheet here, in the
 // same order as in @mantine/core/styles.css.
@@ -21,32 +20,15 @@ import "@mantine/core/styles/Button.css";
 import "@mantine/core/styles/Modal.css";
 import "@mantine/core/styles/Tooltip.css";
 import "@mantine/core/styles/Tabs.css";
-import App from "./App.jsx";
+import Root from "./Root.jsx";
 import "./style.css";
 
-const theme = createTheme({
-  primaryColor: "mulberry",
-  colors: {
-    mulberry: [
-      "#f8f0f3",
-      "#eddee4",
-      "#d8bdc9",
-      "#c49baa",
-      "#ae8194",
-      "#987383",
-      "#865e71",
-      "#714e60",
-      "#604252",
-      "#493541",
-    ],
-  },
-  fontFamily: '"Hanken Grotesk", sans-serif',
-  headings: { fontFamily: '"Cormorant Garamond", "Noto Serif", serif' },
-  respectReducedMotion: true,
-});
+const container = document.getElementById("root");
 
-createRoot(document.getElementById("root")).render(
-  <MantineProvider theme={theme} forceColorScheme="dark">
-    <App />
-  </MantineProvider>,
-);
+// The built site arrives with the home page already in it, which React takes
+// over. It is empty on the other tabs and on the dev server.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, <Root />);
+} else {
+  createRoot(container).render(<Root />);
+}
