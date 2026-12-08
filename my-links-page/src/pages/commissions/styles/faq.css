@@ -1,0 +1,150 @@
+/* FAQ and its turnaround table */
+.commission-faq-intro,
+.commission-faq {
+  min-width: 0;
+}
+.commission-faq-contact {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.commission-faq-contact h3 {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.commission-faq-contact p {
+  margin: 12px 0 18px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.commission-faq-group + .commission-faq-group {
+  margin-top: 36px;
+}
+.commission-faq-group h3 {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.commission-faq .commission-disclosure {
+  border-top: 1px solid var(--border);
+}
+:where(.commission-faq) .commission-disclosure {
+  transition: background-color 180ms ease;
+}
+.commission-faq .commission-disclosure[data-open="true"] {
+  background: color-mix(in srgb, var(--accent) 6%, var(--page-bg));
+}
+.commission-faq .commission-disclosure:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.commission-faq .commission-disclosure-toggle {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  list-style: none;
+  cursor: pointer;
+}
+.commission-faq .commission-disclosure-toggle:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.commissions-page .commission-faq .commission-disclosure-toggle:focus-visible {
+  outline-offset: -3px;
+}
+.commission-faq .commission-disclosure-toggle > span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+.commission-faq
+  .commission-disclosure[data-open="true"]
+  .commission-disclosure-toggle
+  > span {
+  transform: rotate(45deg);
+}
+.commission-faq p,
+.commission-faq-checklist {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.commission-faq p {
+  padding: 0 16px 16px;
+}
+.commission-faq strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.commission-faq-checklist {
+  margin: 0 16px 16px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.commission-faq-checklist li + li {
+  margin-top: 5px;
+}
+.commission-faq-checklist li::marker {
+  color: var(--accent);
+}
+.commission-faq a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.commission-faq-table-scroll {
+  overflow-x: auto;
+  margin: 0 16px 16px;
+}
+.commission-faq table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.commission-faq :is(th, td) {
+  padding: 10px 0 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.commission-faq tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.commission-faq th {
+  font-weight: 400;
+}
+.commission-faq thead th {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .commission-faq .commission-disclosure,
+  .commission-faq .commission-disclosure-toggle > span {
+    transition: none;
+  }
+}

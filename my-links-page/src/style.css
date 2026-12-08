@@ -1,14 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+/* The order matters: later files override earlier ones. The Commissions styles
+   are not listed here: they load with that tab, after these. */
 
-@import "./styles/theme.css";
-@import "./styles/base.css";
-@import "./styles/layout.css";
-@import "./styles/avatar.css";
-@import "./styles/title.css";
-@import "./styles/sections.css";
-@import "./styles/gallery.css";
-@import "./styles/commissions.css";
-@import "./styles/cards.css";
-@import "./styles/footer.css";
-@import "./styles/animations.css";
-@import "./styles/responsive.css";
+@import "./shared/styles/theme.css";
+@import "./shared/styles/base.css";
+@import "./shared/styles/layout.css";
+@import "./shared/styles/header.css";
+@import "./shared/styles/footer.css";
+@import "./shared/styles/sections.css";
+
+@import "./pages/home/styles/home.css";
+@import "./pages/home/styles/avatar.css";
+@import "./pages/home/styles/title.css";
+@import "./pages/home/styles/cards.css";
+
+@import "./pages/portfolio/styles/portfolio.css";
+@import "./shared/styles/animations.css";

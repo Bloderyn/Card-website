@@ -1,0 +1,137 @@
+/* Hero, links and studio status */
+.commissions-intro {
+  padding-block: 72px;
+}
+.commissions-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+  gap: 64px;
+  align-items: start;
+}
+.commissions-intro-copy {
+  min-width: 0;
+}
+.commissions-eyebrow,
+.commission-chapter,
+.commission-card-folio {
+  color: var(--accent);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.commissions-eyebrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.commissions-intro h1 {
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: clamp(36px, 4.2vw, 58px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+.commissions-intro-description {
+  max-width: 62ch;
+  margin-top: 24px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.commissions-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+.commissions-secondary-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.commissions-secondary-link img {
+  width: 16px;
+  height: 16px;
+}
+.commissions-secondary-link:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.commissions-secondary-link--primary {
+  border-color: var(--action-bg);
+  background: var(--action-bg);
+  color: var(--action-ink);
+}
+.commissions-secondary-link--primary:hover {
+  background: var(--action-hover);
+  color: var(--action-ink);
+}
+.commission-directory {
+  scroll-margin-top: calc(var(--commissions-header-height) + 32px);
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--folio-band);
+}
+.commission-directory-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.commission-status-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 14px;
+  border-left: 2px solid var(--brass);
+}
+.commission-directory-heading .commission-chapter {
+  color: var(--ink-muted);
+  font-size: 9px;
+}
+.commissions-status {
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.commissions-status-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.commissions-status-date > :first-child {
+  color: var(--ink-muted);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}

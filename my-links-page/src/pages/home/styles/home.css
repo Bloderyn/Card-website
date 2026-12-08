@@ -1,0 +1,116 @@
+/* Home page: hero, link sections and their layout */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  padding: 8px 0 18px;
+}
+
+.hero-flourish {
+  position: absolute;
+  top: 44px;
+  left: 10%;
+  width: 90px;
+  height: 150px;
+  color: var(--brass);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hero-flourish--right {
+  right: 10%;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+}
+
+.links-section {
+  width: 100%;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.links-grid--single,
+.links-section--commissions .links-grid {
+  grid-template-columns: 1fr;
+}
+
+.social-link--wide {
+  grid-column: span 2;
+}
+
+.links-section--social {
+  --section-delay: 0.1s;
+}
+
+.links-section--visual {
+  --section-delay: 0.25s;
+}
+
+.links-section--code {
+  --section-delay: 0.4s;
+}
+
+.links-section--commissions {
+  --section-delay: 0.55s;
+}
+
+.home-content {
+  width: 100%;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .hero-flourish {
+    left: 3%;
+    width: 65px;
+    opacity: 0.45;
+  }
+
+  .hero-flourish--right {
+    right: 3%;
+    left: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-content {
+    gap: 28px;
+  }
+
+  .hero {
+    gap: 16px;
+  }
+
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-link--wide {
+    grid-column: span 1;
+  }
+
+  .links-container {
+    gap: 28px;
+  }
+}

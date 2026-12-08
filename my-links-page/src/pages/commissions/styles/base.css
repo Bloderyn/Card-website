@@ -1,0 +1,123 @@
+/* Page layout, shared rules and colour scopes */
+.page--commissions,
+.commissions-intro,
+.commissions-section,
+.page--commissions .footer,
+.commission-modal,
+.commission-configuration,
+.commission-tooltip {
+  --page-bg: var(--folio-page);
+  --surface: var(--folio-card);
+  --surface-raised: var(--folio-raised);
+  --surface-inset: var(--folio-page);
+  --surface-hover: var(--folio-raised);
+  --ink: var(--folio-ink);
+  --ink-soft: var(--folio-soft);
+  --ink-muted: var(--folio-muted);
+  --accent: var(--folio-accent);
+  --pigment: var(--folio-accent);
+  --brass: var(--folio-brass);
+  --brass-ink: var(--folio-brass-ink);
+  --border: var(--folio-border);
+  --border-strong: var(--folio-accent);
+  --action-bg: var(--folio-button);
+  --action-hover: color-mix(in srgb, var(--folio-button) 85%, var(--folio-ink));
+  --action-ink: var(--folio-button-ink);
+  --mantine-color-text: var(--folio-ink);
+  --mantine-color-dimmed: var(--folio-muted);
+}
+
+.page--commissions {
+  --folio-bleed: 20px;
+  padding-bottom: 0;
+  background: var(--page-bg);
+}
+.page--commissions::before,
+.page--commissions #particles {
+  display: none;
+}
+.page--commissions .content {
+  max-width: none;
+  margin-top: 0;
+  gap: 0;
+}
+.commissions-page {
+  --commissions-header-height: 68px;
+  width: 100%;
+  color: var(--ink);
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+.commission-disclosure-toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.commissions-page :is(h1, h2, h3),
+.commission-card-title,
+.commission-config-title {
+  font-family: var(--heading-font);
+}
+.commissions-intro,
+.commissions-section {
+  --folio-page: var(--folio-purple-page);
+  --folio-band: var(--folio-purple-band);
+  --folio-card: var(--folio-purple-card);
+  --folio-raised: var(--folio-purple-raised);
+  --folio-border: var(--folio-purple-border);
+}
+.commissions-intro,
+.commissions-section {
+  width: calc(100% + var(--folio-bleed) + var(--folio-bleed));
+  margin-inline: calc(0px - var(--folio-bleed));
+  padding: 64px var(--site-gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--page-bg);
+  color: var(--ink);
+}
+.commissions-section--catalog,
+.commissions-section--process,
+.commissions-section--faq {
+  --folio-page: var(--folio-cream-page);
+  --folio-band: var(--folio-cream-band);
+  --folio-card: var(--folio-cream-card);
+  --folio-raised: var(--folio-cream-raised);
+  --folio-border: var(--folio-cream-border);
+  --folio-ink: #493541;
+  --folio-soft: #65525b;
+  --folio-muted: #705e66;
+  --folio-accent: #795469;
+  --folio-button: #795469;
+  --folio-button-ink: #fff9f3;
+  --folio-brass: #a17c49;
+  --folio-brass-ink: #805c2e;
+  color-scheme: light;
+}
+.commission-modal,
+.commission-tooltip {
+  --folio-page: #f2eee8;
+  --folio-band: #e2d7e1;
+  --folio-card: #faf8f4;
+  --folio-raised: #e8e0d9;
+  --folio-border: #cbbdb5;
+  --folio-ink: #30232c;
+  --folio-soft: #5d4854;
+  --folio-muted: #6a5660;
+  --folio-accent: #61475c;
+  --folio-button: #61475c;
+  --folio-button-ink: #fff9f3;
+  --folio-brass: #a17c49;
+  --folio-brass-ink: #805c2e;
+  --checkmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-6.5' fill='none' stroke='%23fff9f3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+.commissions-section-inner {
+  width: 100%;
+  max-width: var(--site-content-width);
+  margin-inline: auto;
+}

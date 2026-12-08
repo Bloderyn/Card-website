@@ -1,0 +1,163 @@
+/* Pop-up columns and artwork details */
+.commission-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.64fr) minmax(0, 1.36fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+.commission-overview,
+.commission-configuration {
+  min-width: 0;
+}
+.commission-overview {
+  --page-bg: #e4ddd4;
+  --surface: color-mix(in srgb, var(--page-bg) 65%, var(--folio-card));
+  padding: 22px;
+  border-right: 1px solid var(--border);
+  background: var(--page-bg);
+}
+.commission-configuration {
+  padding: 28px 30px;
+  background: var(--page-bg);
+  color: var(--ink);
+}
+.commission-config-chapter {
+  margin-bottom: 14px;
+}
+.commission-overview-toggle {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+  list-style: none;
+  cursor: pointer;
+}
+.commission-overview-content {
+  padding-top: 16px;
+}
+.commission-overview-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.commission-overview-state {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+.commission-overview-state svg {
+  transition: transform 240ms ease;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.commission-overview[data-open="true"] .commission-overview-state svg {
+  transition: transform 240ms ease;
+  transform: rotate(180deg);
+}
+
+.commission-carousel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 150px;
+  padding: 22px;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.commission-carousel span:not(.art-gallery-ornament) {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.commission-modal-label {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.commission-modal-label--spaced {
+  margin-top: 24px;
+}
+
+.commission-modal-description {
+  color: var(--ink-soft);
+  font:
+    400 14px / 1.65 "Hanken Grotesk",
+    sans-serif;
+}
+
+.commission-included {
+  margin: 22px 0;
+}
+
+.commission-modal-list {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.commission-included .commission-modal-list {
+  padding: 0;
+  list-style: none;
+}
+
+.commission-included li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.commission-included li::before {
+  content: "\2713";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.commission-more-details {
+  border-top: 1px solid color-mix(in srgb, var(--pigment) 10%, transparent);
+  font-size: 13px;
+}
+
+.commission-more-details .commission-disclosure-toggle {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  color: var(--ink-soft);
+  list-style: none;
+  cursor: pointer;
+}
+
+.commission-more-details .commission-disclosure-toggle span {
+  transition: transform 240ms ease;
+  font-size: 18px;
+}
+.commission-more-details[data-open="true"] .commission-disclosure-toggle span {
+  transform: rotate(45deg);
+}
+.commission-more-details .commission-modal-description {
+  font-size: 14px;
+}

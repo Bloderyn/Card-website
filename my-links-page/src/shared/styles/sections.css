@@ -1,3 +1,5 @@
+/* Section headings (Home and Portfolio) */
+
 .section-header {
   margin-bottom: 16px;
   animation: section-fade-in 0.8s ease-out forwards;
@@ -44,20 +46,4 @@
   color: var(--ink-muted);
   font-size: 12px;
   padding-left: 22px;
-}
-
-.links-section--social {
-  --section-delay: 0.1s;
-}
-
-.links-section--visual {
-  --section-delay: 0.25s;
-}
-
-.links-section--code {
-  --section-delay: 0.4s;
-}
-
-.links-section--commissions {
-  --section-delay: 0.55s;
 }

@@ -1,3 +1,5 @@
+/* Page frame, content spacing and particles */
+
 .page {
   --site-content-width: 1200px;
   --site-gutter: clamp(20px, 6.5vw, 80px);
@@ -48,58 +50,6 @@
   z-index: 10;
 }
 
-.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-items: center;
-  padding: 8px 0 18px;
-}
-
-.hero-flourish {
-  position: absolute;
-  top: 44px;
-  left: 10%;
-  width: 90px;
-  height: 150px;
-  color: var(--brass);
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.hero-flourish--right {
-  right: 10%;
-  left: auto;
-  transform: scaleX(-1);
-}
-
-.links-container {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  width: 100%;
-}
-
-.links-section {
-  width: 100%;
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.links-grid--single,
-.links-section--commissions .links-grid {
-  grid-template-columns: 1fr;
-}
-
-.social-link--wide {
-  grid-column: span 2;
-}
-
 #particles {
   position: absolute;
   inset: 0;
@@ -108,4 +58,58 @@
   pointer-events: none;
   z-index: 2;
   opacity: 0.45;
+}
+
+/* Tab panels, page spacing and the art portfolio */
+.content {
+  gap: 36px;
+}
+
+.site-tab-panel {
+  width: 100%;
+}
+
+.content {
+  margin-inline: auto;
+  margin-top: 40px;
+}
+
+@media (max-width: 520px) {
+  .content {
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .page {
+    justify-content: flex-start;
+    padding: 0 16px 40px;
+  }
+
+  .page--commissions {
+    padding-bottom: 0;
+  }
+}
+
+/* Shown while a tab loads, or if it fails to. The height keeps the footer from
+   jumping up. */
+.tab-status {
+  display: flex;
+  min-height: 70vh;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 64px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.tab-status button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
