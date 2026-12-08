@@ -94,7 +94,8 @@
    jumping up. */
 .tab-status {
   display: flex;
-  min-height: 70vh;
+  /* Keeps the footer off screen, so it does not jump when the tab arrives. */
+  min-height: 100vh;
   flex-direction: column;
   align-items: center;
   gap: 16px;
