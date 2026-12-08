@@ -17,6 +17,9 @@ export function initializeEffects() {
   let width = 0;
   let height = 0;
   let rafId;
+  let lastTime = 0;
+  // 30 frames a second look the same for slow dots, at a much lower cost.
+  const frameDuration = 1000 / 30;
 
   const random = (min, max) => Math.random() * (max - min) + min;
   const reducedMotion = prefersReducedMotion();
@@ -62,13 +65,21 @@ export function initializeEffects() {
     }
   }
 
-  function drawFrame() {
+  function drawFrame(time) {
+    rafId = requestAnimationFrame(drawFrame);
+    const elapsed = time - lastTime;
+    // The slack lets a 60 Hz screen draw every other frame, not every third.
+    if (elapsed < frameDuration - 4) return;
+    lastTime = time;
+    // Speeds are per 60th of a second, so they match on every screen. The cap
+    // stops dots jumping after the tab was in the background.
+    const steps = Math.min(elapsed, 100) / (1000 / 60);
     ctx.clearRect(0, 0, width, height);
 
     for (const point of points) {
-      point.life += 1;
-      point.x += point.vx;
-      point.y += point.vy;
+      point.life += steps;
+      point.x += point.vx * steps;
+      point.y += point.vy * steps;
 
       const halfLife = point.maxLife / 2;
       const opacity =
@@ -90,27 +101,20 @@ export function initializeEffects() {
     }
 
     ctx.globalAlpha = 1;
-    rafId = requestAnimationFrame(drawFrame);
-  }
-
-  function onVisibilityChange() {
-    if (document.hidden) cancelAnimationFrame(rafId);
-    else rafId = requestAnimationFrame(drawFrame);
   }
 
   if (!reducedMotion) {
-    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("resize", resize);
     resize();
     for (let index = 0; index < count; index += 1) {
       points.push(makePoint(true));
     }
-    drawFrame();
+    rafId = requestAnimationFrame(drawFrame);
   }
 
   return () => {
     cancelAnimationFrame(rafId);
-    document.removeEventListener("visibilitychange", onVisibilityChange);
     window.removeEventListener("resize", resize);
+    ctx.clearRect(0, 0, width, height);
   };
 }

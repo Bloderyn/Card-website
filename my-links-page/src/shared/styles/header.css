@@ -15,9 +15,7 @@
   margin: 0 -20px;
   padding: 12px var(--site-gutter);
   border-bottom: 1px solid var(--border);
-  background: var(--site-chrome-bg);
-  backdrop-filter: blur(20px) saturate(1.05);
-  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  background: var(--masthead-bg);
 }
 
 .site-header-inner {

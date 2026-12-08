@@ -32,7 +32,12 @@ export default function App() {
     navTabs.current[value] = node;
   };
 
-  useEffect(() => initializeEffects(), []);
+  // The Commissions tab hides the particles, so they aren't animated there.
+  const showParticles = activeTab !== "commissions";
+  useEffect(
+    () => (showParticles ? initializeEffects() : undefined),
+    [showParticles],
+  );
 
   useEffect(() => {
     // Back and forward don't always fire hashchange, so popstate is needed too
