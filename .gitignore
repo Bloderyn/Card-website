@@ -3,3 +3,6 @@ dist/
 .vite/
 *.local
 pnpm-debug.log*
+
+# Full-size artwork, converted by `pnpm images`
+originals/

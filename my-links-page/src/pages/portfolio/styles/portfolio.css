@@ -52,6 +52,43 @@
   color: var(--ink);
 }
 
+/* Columns keep every artwork in its own shape, without cropping. */
+.art-gallery {
+  columns: 3 260px;
+  column-gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.art-gallery li {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+.art-gallery a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.art-gallery a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.art-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art-gallery-more {
+  margin-top: 8px;
+  text-align: center;
+}
+
 @media (max-width: 520px) {
   .art-gallery-empty {
     min-height: 180px;

@@ -127,6 +127,17 @@
     background 160ms ease,
     color 160ms ease;
 }
+.commission-card-visual:has(img) {
+  position: relative;
+}
+/* The whole artwork shows: cropping would cut into emotes and portraits. */
+.commission-card-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .commission-card:is(:hover, :focus-visible) .commission-card-visual {
   background: #e4d5ca;
   color: var(--ink-soft);

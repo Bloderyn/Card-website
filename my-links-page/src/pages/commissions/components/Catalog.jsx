@@ -1,13 +1,16 @@
 import { useId } from "react";
+import Artwork from "../../../shared/Artwork.jsx";
 import {
   commissionDescriptions,
   commissionPrices,
   commissionTypes,
 } from "../data/catalog.js";
+import { examplesFor } from "../examples.js";
 
 function CommissionItem({ name, category, later, onSelect }) {
   const from = later ? undefined : commissionPrices[name]?.from;
   const id = useId();
+  const [example] = examplesFor(name);
   const icon =
     category === "Emotes & creator assets"
       ? "M4 4h16v10l-6 6H4zM20 14h-6v6M8 9h.01M14 9h.01M8 12c1 2 4 2 5 0"
@@ -38,7 +41,17 @@ function CommissionItem({ name, category, later, onSelect }) {
             </svg>
           </span>
         ) : (
-          <span className="commission-card-visual">Images coming soon</span>
+          <span className="commission-card-visual">
+            {example ? (
+              <Artwork
+                alt=""
+                image={example}
+                sizes="(max-width: 620px) 100vw, 360px"
+              />
+            ) : (
+              "Images coming soon"
+            )}
+          </span>
         )}
         <span className="commission-card-copy">
           <span className="commission-card-title-row">

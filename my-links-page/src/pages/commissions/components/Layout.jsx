@@ -1,10 +1,12 @@
 import { Modal, Text } from "@mantine/core";
 import { useState } from "react";
+import Artwork from "../../../shared/Artwork.jsx";
 import {
   commissionDescriptions,
   commissionDetails,
   commissionIncludes,
 } from "../data/catalog.js";
+import { examplesFor } from "../examples.js";
 import CommissionDisclosure from "./CommissionDisclosure.jsx";
 
 export function CommissionList({ title, lines }) {
@@ -47,6 +49,7 @@ export function CommissionLayout({ name, children, pageMode = false }) {
   );
 
   const Body = pageMode ? "div" : Modal.Body;
+  const examples = examplesFor(name);
 
   return (
     <Body className="commission-modal-body">
@@ -68,12 +71,30 @@ export function CommissionLayout({ name, children, pageMode = false }) {
             </span>
           </summary>
           <div className="commission-overview-content">
-            <div className="commission-carousel">
-              <div>
-                <p>Examples coming soon</p>
-                <span>A little space for future artwork</span>
+            {examples.length ? (
+              <ul
+                aria-label={`${name} examples`}
+                className="commission-examples"
+              >
+                {examples.map((example) => (
+                  <li key={example.key}>
+                    <a href={example.full} rel="noopener" target="_blank">
+                      <Artwork
+                        image={example}
+                        sizes="(max-width: 900px) 80vw, 300px"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="commission-carousel">
+                <div>
+                  <p>Examples coming soon</p>
+                  <span>A little space for future artwork</span>
+                </div>
               </div>
-            </div>
+            )}
             <div className="commission-included">
               <CommissionList
                 lines={commissionIncludes[name]}

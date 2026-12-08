@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "images": "node scripts/images.mjs",
     "lint": "biome lint .",
     "check": "biome check .",
     "format": "biome format . --write"
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.15",
     "@vitejs/plugin-react": "^6.1.2",
+    "sharp": "^0.35.6",
     "vite": "^8.0.12"
   }
 }
