@@ -44,6 +44,10 @@ export default defineConfig({
   base: "./",
   plugins: [react(), preloadCommissionsTab()],
   publicDir: false,
+  build: {
+    // A font written into the CSS would delay the first paint.
+    assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined),
+  },
   resolve: {
     alias: [
       { find: /^react$/, replacement: `${rootNodeModules}react` },
