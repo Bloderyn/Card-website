@@ -1,7 +1,9 @@
 import { FloatingIndicator, Tabs } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
-import { CommissionsInfo } from "./pages/commissions/CommissionsInfo.jsx";
 import { commissionSections } from "./pages/commissions/data/page.js";
+import LazyCommissions, {
+  preloadCommissions,
+} from "./pages/commissions/LazyCommissions.jsx";
 import HomePage from "./pages/home/HomePage.jsx";
 import { ArtPortfolio } from "./pages/portfolio/ArtPortfolio.jsx";
 import { initializeEffects } from "./shared/particles.js";
@@ -105,6 +107,8 @@ export default function App() {
                 className="site-nav-tab"
                 ref={setNavTab("commissions")}
                 value="commissions"
+                onFocus={preloadCommissions}
+                onPointerEnter={preloadCommissions}
               >
                 Commissions
               </Tabs.Tab>
@@ -114,7 +118,10 @@ export default function App() {
 
         <main className="content">
           <Tabs.Panel className="site-tab-panel" value="home">
-            <HomePage onShowCommissions={() => selectTab("commissions")} />
+            <HomePage
+              onPrepareCommissions={preloadCommissions}
+              onShowCommissions={() => selectTab("commissions")}
+            />
           </Tabs.Panel>
 
           <Tabs.Panel className="site-tab-panel" value="portfolio">
@@ -122,7 +129,7 @@ export default function App() {
           </Tabs.Panel>
 
           <Tabs.Panel className="site-tab-panel" value="commissions">
-            <CommissionsInfo drafts={commissionDrafts.current} />
+            <LazyCommissions drafts={commissionDrafts.current} />
           </Tabs.Panel>
 
           <footer className="footer">

@@ -18,6 +18,8 @@ import {
 import { drawingScope, drawingScopeNote } from "./data/terms.js";
 import { getPageCommission, readLinkedDraft } from "./links.js";
 import { attachCommissionReveals } from "./reveals.js";
+// Imported here so the styles are downloaded with the page, not before.
+import "./styles/index.css";
 
 export function CommissionsInfo({ drafts }) {
   const [pageName, setPageName] = useState(getPageCommission);

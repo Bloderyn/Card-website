@@ -1,4 +1,5 @@
-/* The order matters: later files override earlier ones. */
+/* The order matters: later files override earlier ones. The Commissions styles
+   are not listed here: they load with that tab, after these. */
 
 @import "./shared/styles/theme.css";
 @import "./shared/styles/base.css";
@@ -13,5 +14,4 @@
 @import "./pages/home/styles/cards.css";
 
 @import "./pages/portfolio/styles/portfolio.css";
-@import "./pages/commissions/styles/index.css";
 @import "./shared/styles/animations.css";

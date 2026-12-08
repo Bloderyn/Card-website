@@ -23,7 +23,7 @@ function AtelierFlourish({ mirrored = false }) {
   );
 }
 
-export default function HomePage({ onShowCommissions }) {
+export default function HomePage({ onPrepareCommissions, onShowCommissions }) {
   return (
     <div className="home-content">
       <header className="hero">
@@ -93,6 +93,8 @@ export default function HomePage({ onShowCommissions }) {
             <Button
               className="hero-action hero-action--secondary"
               onClick={onShowCommissions}
+              onFocus={onPrepareCommissions}
+              onPointerEnter={onPrepareCommissions}
               variant="default"
             >
               Commission info

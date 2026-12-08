@@ -6,9 +6,43 @@ const rootNodeModules = fileURLToPath(
   new URL("./node_modules/", import.meta.url),
 );
 
+// A link straight to the Commissions tab would otherwise wait for the main
+// script before asking for that tab's files. This asks for them right away.
+function preloadCommissionsTab() {
+  return {
+    name: "preload-commissions-tab",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, { bundle }) {
+        // There is no bundle on the dev server.
+        const chunk = Object.values(bundle ?? {}).find((file) =>
+          file.facadeModuleId?.endsWith("/CommissionsInfo.jsx"),
+        );
+        if (!chunk) return;
+        const links = [
+          ["modulepreload", "", `./${chunk.fileName}`],
+          ...[...chunk.viteMetadata.importedCss].map((file) => [
+            "preload",
+            "style",
+            `./${file}`,
+          ]),
+        ];
+        const children = `if (location.hash.startsWith("#commission")) {
+  for (const [rel, as, href] of ${JSON.stringify(links)}) {
+    const link = Object.assign(document.createElement("link"), { rel, href, crossOrigin: "" });
+    if (as) link.as = as;
+    document.head.append(link);
+  }
+}`;
+        return [{ tag: "script", children, injectTo: "head" }];
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [react(), preloadCommissionsTab()],
   publicDir: false,
   resolve: {
     alias: [
